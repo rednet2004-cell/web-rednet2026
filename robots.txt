@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rednet2004-cell.github.io/web-rednet2026/sitemap.xml

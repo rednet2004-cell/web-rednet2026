@@ -1,0 +1,31 @@
+# Rednet
+
+> Rednet SpA ofrece servicios digitales para pymes en Chile: sitio web, tienda online, hosting, seguridad, SEO y GEO, asistentes con IA, automatizaciones y video. Atención en español con soporte humano.
+
+- Contacto: conversemos@rednetspa.cl · WhatsApp +56 9 4469 6070 (https://wa.me/56944696070)
+- Idioma: español de Chile
+
+## Inicio
+- [Rednet, servicios digitales para pymes](https://rednet2004-cell.github.io/web-rednet2026/v5/): las 7 líneas de trabajo y los 20 servicios.
+
+## Servicios
+- [Hosting](https://rednet2004-cell.github.io/web-rednet2026/productos/hosting-pulido/): Hosting rápido y estable para tu sitio, con una persona que responde si algo falla. Incluye correo @tuempresa.cl, migración sin costo y primer mes gratis.
+- [Sitio/Web Pro](https://rednet2004-cell.github.io/web-rednet2026/productos/diseno-web-pulido/): Diseño de sitios web a medida, serios y rápidos, que reflejan tu negocio. Pide una portada rediseñada de muestra o una auditoría frente a 2 competidores.
+- [Web Administrable](https://rednet2004-cell.github.io/web-rednet2026/productos/wordpress-pulido/): Sitio web en WordPress que editas tú, sin programar. Incluye capacitación de 45 minutos y una guía con tus 5 cambios más frecuentes.
+- [Tienda Online](https://rednet2004-cell.github.io/web-rednet2026/productos/tienda-online-pulido/): Tienda online con pedido, bodega y despacho conectados, medios de pago chilenos y soporte humano. Deja de anotar pedidos a mano y vende 24/7.
+- [WebGuardian Sitio Seguro](https://rednet2004-cell.github.io/web-rednet2026/productos/webguardian-pulido/): Vigilancia constante de tu sitio web: monitoreo, firewall, revisión de malware e informe mensual. Primer mes gratis con informe y mejoras detectadas.
+- [Respaldo de Datos Seguro](https://rednet2004-cell.github.io/web-rednet2026/productos/respaldo-pulido/): Respaldo automático diario de tus archivos y tu sitio web, con pruebas de restauración, para volver atrás si algo falla.
+- [Soporte](https://rednet2004-cell.github.io/web-rednet2026/productos/soporte-pulido/): Cuando algo falla, te responde una persona real del equipo y lo resuelve contigo, sin tecnicismos. Soporte para sitio, correo y sistemas de tu pyme.
+- [SEO+GEO Posiciona Web](https://rednet2004-cell.github.io/web-rednet2026/productos/seo-geo-pulido/): Trabajo constante de SEO y GEO para que tu negocio aparezca en Google y en las respuestas de IA como ChatGPT y Perplexity. Constancia, no promesas vacías.
+- [Publicador Inteligente](https://rednet2004-cell.github.io/web-rednet2026/productos/publicador-ia-pulido/): Contenido que se publica con criterio y constancia en tu sitio o en la app que ya usas. Tú apruebas, el resto corre solo gracias a la IA.
+- [Asistente Virtual](https://rednet2004-cell.github.io/web-rednet2026/productos/asistente-virtual-pulido/): Asistente virtual con IA que atiende por WhatsApp, Telegram o llamada, en tu tono y a cualquier hora, configurado para tu rubro. Pruébalo 7 días en tu web.
+- [Asistente Virtual para Ecommerce](https://rednet2004-cell.github.io/web-rednet2026/productos/asistentes-pulido/): Asistente para tu tienda online: conoce tus productos, responde precios, stock y despacho, sugiere alternativas y lleva al cliente al carrito.
+- [Automatizaciones de Tareas](https://rednet2004-cell.github.io/web-rednet2026/productos/automatizaciones-pulido/): Automatizamos el trabajo repetitivo de punta a punta: facturas, avisos de despacho, recordatorios de pago. Evaluación gratis y reunión de 45 minutos sin costo.
+- [Publicador Web/RRSS](https://rednet2004-cell.github.io/web-rednet2026/productos/rrss-pulido/): Mantenemos al día el blog, las noticias y los destacados de tu sitio y los cruzamos con tus redes sociales. El contenido sale solo, a tiempo.
+- [Apps Móviles](https://rednet2004-cell.github.io/web-rednet2026/productos/apps-pulido/): Apps a medida para Android e iPhone, para tus clientes o tu equipo en terreno. Antes de cotizar te decimos con honestidad si necesitas una app, una web o nada.
+- [Nube Documental](https://rednet2004-cell.github.io/web-rednet2026/productos/documentos-pulido/): Los documentos de tu oficina ordenados y accesibles desde el computador o el celular, con permisos por persona y versiones. 30 días de prueba con tus carpetas.
+- [Mantención Web](https://rednet2004-cell.github.io/web-rednet2026/productos/mantencion-pulido/): Pides un cambio por WhatsApp y lo hacemos. Tu sitio revisado y al día cada mes. Tu primer cambio de contenido es gratis.
+- [Mantención RRSS](https://rednet2004-cell.github.io/web-rednet2026/productos/mantencion-rrss-pulido/): Mantenemos tus redes vivas y consistentes, con tu trabajo ordenado en destacados. Incluye TikTok donde pesa. Presencia constante, sin que te ocupe el día.
+- [Mailing a Contactos](https://rednet2004-cell.github.io/web-rednet2026/productos/mailing-pulido/): Ordenamos tu lista de clientes, diseñamos el correo, lo enviamos con link de baja y te entregamos un informe simple. El mensaje correcto al cliente correcto.
+- [WebMotion Cortos Comerciales](https://rednet2004-cell.github.io/web-rednet2026/productos/webmotion-pulido/): Videos cortos con tu marca y un llamado a la acción, hechos desde tu web, sin grabar nada. En 9:16, 1:1 y 16:9, para tus redes y tus propuestas.
+- [Tutoriales/Manuales Animados](https://rednet2004-cell.github.io/web-rednet2026/productos/tutoriales-pulido/): Videos y slides explicativos para tu aplicación web, cursos, presentaciones y servicios. Paso a paso, con la pantalla real, recuadros y subtítulos.
