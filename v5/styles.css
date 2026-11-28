@@ -577,3 +577,5 @@ nav.abierto{overscroll-behavior:contain;overflow-y:auto}
 .btn-wa{background:#fff;color:#141210;border:1.5px solid #fff;gap:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
 .btn-wa:hover{background:#f3efe9;border-color:#f3efe9;color:#141210}
 .btn .wa-ico,.btn-wa .wa-ico{width:26px;height:26px;flex:none;stroke:none}
+
+[hidden]{display:none!important}

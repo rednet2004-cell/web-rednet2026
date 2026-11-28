@@ -104,7 +104,7 @@ if (!sinVideo) new IntersectionObserver(([en]) => { if (en.isIntersecting){ vCta
 /* Los CTA con motivo o plan preseleccionan el formulario */
 const fQue = $('fQue');
 document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { fQue.value = a.dataset.plan; setTimeout(() => $('fNombre').focus({preventScroll:true}), 600); }));
-/* Formulario (maqueta: valida y confirma, no envía) */
+/* Formulario: envía a conversemos@rednetspa.cl (FormSubmit) */
 const form = $('form'), fErr = $('fError'), fOk = $('fOk');
 form.addEventListener('submit', e => {
 e.preventDefault();
@@ -112,9 +112,12 @@ const nm = form.nombre, c = form.contacto, malos = [nm, c].filter(i => !i.value.
 [nm, c].forEach(i => i.setAttribute('aria-invalid', malos.includes(i)));
 fErr.hidden = !malos.length;
 if (malos.length){ malos[0].focus(); return; }
-const btn = form.querySelector('button[type=submit]');
-btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando…';
-setTimeout(() => { btn.removeAttribute('aria-busy'); btn.disabled = true; btn.textContent = 'Enviado'; fOk.hidden = false; }, 700);   // maqueta: simula el envío
+const btn = form.querySelector('button[type=submit]'), txtBtn = btn.textContent;
+btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Enviando…';
+const datos = Object.fromEntries(new FormData(form)); datos._subject = 'Nuevo contacto desde ' + location.pathname; datos._template = 'table'; datos._captcha = 'false'; datos['Página'] = location.href;
+fetch('https://formsubmit.co/ajax/conversemos@rednetspa.cl', {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body:JSON.stringify(datos)})
+.then(r => r.json()).then(d => { if (d.success !== true && d.success !== 'true') throw new Error('envio'); btn.removeAttribute('aria-busy'); btn.textContent = 'Enviado'; fOk.hidden = false; fErr.hidden = true; })
+.catch(() => { btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = txtBtn; fErr.textContent = 'No pudimos enviar tu mensaje. Escríbenos por WhatsApp al +56 9 4469 6070 o a conversemos@rednetspa.cl.'; fErr.hidden = false; });
 });
 
 if (!hasG || reduce){ ponerPaso(3); pasos.forEach(li => li.classList.add('on')); llena(1); return; }
