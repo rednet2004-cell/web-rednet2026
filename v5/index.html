@@ -19,7 +19,7 @@
 <div class="wrap">
 <a href="#top" class="logo" aria-label="Rednet, inicio"><img src="../v4/logo-rednet-header.png" alt="Rednet" width="250" height="72"></a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navPrincipal"><span></span><span></span><span class="sr">Menú</span></button>
-<nav aria-label="Principal" id="navPrincipal"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#caso">Casos</a><a href="#proyectos">Proyectos</a><a href="#faq">Preguntas</a><a href="#contacto" class="solo-movil">Contacto</a></nav>
+<nav aria-label="Principal" id="navPrincipal"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#caso">Casos</a><!--<a href="#proyectos">Proyectos</a>--><a href="#faq">Preguntas</a><a href="#contacto" class="solo-movil">Contacto</a></nav>
 <a class="btn btn-rojo hdr-cta" href="#contacto">Pide tu presupuesto</a>
 </div>
 </header>
@@ -87,8 +87,10 @@
 </div>
 <div class="cel gris rv"><small>Soporte humano</small><div class="num">24/7</div><p>Hay una persona real del otro lado, y responde.</p></div>
 <div class="cel ocre rv"><small>Soluciones</small><div class="num" data-cuenta="20">20</div><p>Todo lo digital de tu pyme con un solo proveedor.</p></div>
-<div class="cel gris rv"><div class="avs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p style="font-size:15px">“[Cita real de un cliente sobre el soporte o el sitio.]”</p><small>Cliente Rednet</small></div>
-<div class="cel negra rv"><small>Sitios publicados</small><div class="num" style="color:var(--rojo)">[N]</div><p style="color:#bdb5ae">Dato a confirmar.</p></div>
+<div class="cel gris rv"><small>Cotización</small><div class="num">1 día</div><p>Te respondemos el mismo día hábil, por WhatsApp o correo.</p></div>
+<!--OCULTO: <div class="cel gris rv"><div class="avs" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p style="font-size:15px">“[Cita real de un cliente sobre el soporte o el sitio.]”</p><small>Cliente Rednet</small></div>-->
+<div class="cel negra rv"><small>WebGuardian · 1.er mes</small><div class="num" style="color:var(--rojo)">Gratis</div><p style="color:#bdb5ae">Revisamos tu sitio y te entregamos un informe con mejoras, sin costo.</p></div>
+<!--OCULTO: <div class="cel negra rv"><small>Sitios publicados</small><div class="num" style="color:var(--rojo)">[N]</div><p style="color:#bdb5ae">Dato a confirmar.</p></div>-->
 </div>
 </section>
 <!-- 4 ACORDEÓN -->
@@ -144,7 +146,7 @@
 </div>
 </section>
 <!-- 7 PROYECTOS -->
-<section id="proyectos" style="padding-top:0">
+<section id="proyectos" style="padding-top:0" hidden data-oculto="faltan casos reales: quitar hidden para reponer">
 <div class="wrap">
 <div class="cab" style="margin-bottom:0">
 <div><h2>Hecho por Rednet, <span class="g">en distintas áreas</span></h2></div>
@@ -164,7 +166,7 @@
 <div class="galeria-pie"><span>Arrastra para girar</span><span class="puntos" id="puntos" aria-hidden="true"></span><span id="contador">01 / 08</span></div>
 </section>
 <!-- 8 RESEÑAS -->
-<section style="padding-top:0">
+<section style="padding-top:0" hidden data-oculto="faltan reseñas reales: quitar hidden para reponer">
 <div class="wrap">
 <div class="cab">
 <div><h2>Lo que dicen quienes <span class="g">ya trabajan con nosotros</span></h2></div>
@@ -206,7 +208,7 @@
 <details open><summary>¿Necesito saber de tecnología? <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="resp"><p>No. Nosotros nos encargamos y te enseñamos lo justo para que edites lo que quieras.</p></div></details>
 <details><summary>¿Puedo traer mi sitio actual? <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="resp"><p>Sí. Lo migramos a nuestro hosting y lo dejamos protegido y respaldado.</p></div></details>
 <details><summary>¿Qué pasa si algo falla? <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="resp"><p>Hablas con una persona real del equipo, que lo resuelve.</p></div></details>
-<details><summary>¿Cuánto se demora un sitio nuevo? <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="resp"><p>[Plazo a confirmar], según el alcance del proyecto.</p></div></details>
+<details><summary>¿Cuánto se demora un sitio nuevo? <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="resp"><p>Depende del alcance del proyecto. Te damos el plazo por escrito en la cotización.</p></div></details>
 <details><summary>¿El asistente por WhatsApp suena a robot? <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i></summary><div class="resp"><p>No. Lo entrenamos con la información de tu negocio y en tu tono.</p></div></details>
 </div>
 </div>
@@ -228,7 +230,7 @@
 <div class="campo"><label for="fMsg">Cuéntanos un poco <span>(opcional)</span></label><textarea id="fMsg" name="mensaje" rows="3"></textarea></div>
 <p class="error" id="fError" role="alert" hidden>Falta tu nombre y un WhatsApp o correo para responderte.</p>
 <button class="btn btn-rojo" type="submit">Pide tu presupuesto</button>
-<p class="ok" id="fOk" role="status" hidden>Listo, recibimos tu mensaje. Te escribimos hoy mismo. <span>(Maqueta: el formulario todavía no envía datos.)</span></p>
+<p class="ok" id="fOk" role="status" hidden>Listo, recibimos tu mensaje. Te escribimos hoy mismo.</p>
 </form>
 </div>
 </div>
@@ -240,10 +242,10 @@
 <div class="pie">
 <div><a href="#top" class="logo" style="display:inline-flex" aria-label="Rednet"><img src="../v4/logo-rednet-header.png" alt="Rednet" width="250" height="72"></a><p style="margin-top:16px;max-width:30ch">Servicios digitales para pymes: web, hosting, seguridad, IA y automatización.</p></div>
 <div><p class="pie-t">Servicios</p><ul><li><a href="#servicios">Sitios web</a></li><li><a href="#servicios">Ventas online</a></li><li><a href="#servicios">Infraestructura</a></li><li><a href="#servicios">Seguridad y soporte</a></li><li><a href="#servicios">Marketing y visibilidad</a></li><li><a href="#servicios">IA y automatización</a></li><li><a href="#servicios">Video</a></li></ul></div>
-<div><p class="pie-t">Empresa</p><ul><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#caso">Casos</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#faq">Preguntas</a></li></ul></div>
-<div><p class="pie-t">Contacto</p><ul><li>soporte@rednet.cl <span class="marca-ph">¿o @rednetspa.cl?</span></li><li><a href="https://wa.me/56944696070?text=Hola%20Rednet%2C%20quiero%20cotizar" target="_blank" rel="noopener">WhatsApp +56 9 4469 6070</a></li><li>www.rednetspa.cl</li></ul></div>
+<div><p class="pie-t">Empresa</p><ul><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#caso">Casos</a></li><li><!--<a href="#proyectos">Proyectos</a>--></li><li><a href="#faq">Preguntas</a></li></ul></div>
+<div><p class="pie-t">Contacto</p><ul><li><a href="mailto:conversemos@rednetspa.cl">conversemos@rednetspa.cl</a></li><li><a href="https://wa.me/56944696070?text=Hola%20Rednet%2C%20quiero%20cotizar" target="_blank" rel="noopener">WhatsApp +56 9 4469 6070</a></li><li>www.rednetspa.cl</li></ul></div>
 </div>
-<div class="legal"><span>© 2026 Rednet SpA · RUT [por confirmar] · [Dirección por confirmar]</span><span>Maqueta v4-pulido · contenido entre [ ] por confirmar</span></div>
+<div class="legal"><span>© 2026 Rednet SpA</span><!--OCULTO hasta confirmar: RUT [por confirmar] · [Dirección por confirmar]--></div>
 </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

@@ -259,7 +259,7 @@ if (hasG && !mesaMovil.matches){ let z = 10; res.forEach(r => Draggable.create(r
 /* 9 Planes y servicios preseleccionan el formulario */
 const fQue = document.getElementById('fQue');
 document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { fQue.value = a.dataset.plan; setTimeout(() => document.getElementById('fNombre').focus({preventScroll:true}), 600); }));
-/* 11 Formulario (maqueta: valida y confirma, no envía) */
+/* 11 Formulario: envía a conversemos@rednetspa.cl (FormSubmit) */
 const form = document.getElementById('form'), fErr = document.getElementById('fError'), fOk = document.getElementById('fOk');
 form.addEventListener('submit', e => {
 e.preventDefault();
@@ -267,9 +267,12 @@ const n = form.nombre, c = form.contacto, malos = [n, c].filter(i => !i.value.tr
 [n, c].forEach(i => i.setAttribute('aria-invalid', malos.includes(i)));
 fErr.hidden = !malos.length;
 if (malos.length){ malos[0].focus(); return; }
-const btn = form.querySelector('button[type=submit]');
-btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando…';
-setTimeout(() => { btn.removeAttribute('aria-busy'); btn.disabled = true; btn.textContent = 'Enviado'; fOk.hidden = false; }, 700);   // maqueta: simula el envío
+const btn = form.querySelector('button[type=submit]'), txtBtn = btn.textContent;
+btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Enviando…';
+const datos = Object.fromEntries(new FormData(form)); datos._subject = 'Nuevo contacto desde ' + location.pathname; datos._template = 'table'; datos._captcha = 'false'; datos['Página'] = location.href;
+fetch('https://formsubmit.co/ajax/conversemos@rednetspa.cl', {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body:JSON.stringify(datos)})
+.then(r => r.json()).then(d => { if (d.success !== true && d.success !== 'true') throw new Error('envio'); btn.removeAttribute('aria-busy'); btn.textContent = 'Enviado'; fOk.hidden = false; fErr.hidden = true; })
+.catch(() => { btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = txtBtn; fErr.textContent = 'No pudimos enviar tu mensaje. Escríbenos por WhatsApp al +56 9 4469 6070 o a conversemos@rednetspa.cl.'; fErr.hidden = false; });
 });
 /* 9 Período */
 document.querySelectorAll('.periodo button').forEach(b => b.addEventListener('click', () => {
@@ -293,7 +296,7 @@ gsap.fromTo('#manif .w, #manif .ico', {opacity:.18}, {opacity:1, stagger:.08, ea
 /* 3 Bento */
 gsap.from('.rv', {y:24, opacity:0, duration:.6, ease:'power3.out', stagger:.06, scrollTrigger:{trigger:'.bento', start:'top 80%'}});
 const c19 = document.querySelector('[data-cuenta]'); const o = {v:0};
-gsap.to(o, {v:19, duration:.9, ease:'power3.out', scrollTrigger:{trigger:c19, start:'top 85%'}, onUpdate:() => c19.textContent = Math.round(o.v)});
+gsap.to(o, {v:+c19.dataset.cuenta || 20, duration:.9, ease:'power3.out', scrollTrigger:{trigger:c19, start:'top 85%'}, onUpdate:() => c19.textContent = Math.round(o.v)});
 /* 4 Acordeón: avanza con el scroll en desktop */
 /* (v4-impeccable: el acordeón ya no se abre solo con el scroll; lo controla quien lo usa) */
 /* 5 Fondo negro */
