@@ -28,7 +28,7 @@ function rack(r,eq){
   });
   return s+'</svg>';
 }
-function pintar(d){
+function pintar(d){DATA=d;
   var eq=d.equipos,g=peor(eq),n={ok:0,yellow:0,red:0};eq.forEach(function(e){n[e.estado]++});
   var T={ok:['Todo funciona con normalidad','Todos nuestros servidores están operativos.'],yellow:['Algunos servicios van más lentos','Estamos trabajando en ello. Abajo ves qué ocurre y cuánto estimamos demorar.'],red:['Hay un servicio caído','Ya estamos trabajando en la reparación. No hace falta escribirnos: abajo ves el detalle y el tiempo estimado (TER).']}[g];
   $('titulo').innerHTML='<i class="d '+g+'"></i>'+T[0];$('resumen').textContent=T[1]+(g!=='ok'?'  ('+n.red+' caído'+(n.red==1?'':'s')+', '+n.yellow+' con problemas)':'');
@@ -49,5 +49,30 @@ function cargar(){
   if(loc){pintar(loc);return}
   fetch('estado.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(pintar).catch(function(){$('titulo').textContent='No pudimos cargar el estado';$('resumen').textContent='Intenta de nuevo en un minuto o escríbenos por WhatsApp.'});
 }
+
+var DATA=null;
+function dohA(n,t){return fetch('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(n)+'&type='+t,{headers:{accept:'application/dns-json'}}).then(function(r){return r.json()}).then(function(j){return j.Answer||[]})}
+function limpiar(v){v=v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0];return /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(v)?v:''}
+function resolver(dom,tipo){
+  if(tipo==='correo')return dohA(dom,'MX').then(function(m){
+    var hosts=m.filter(function(x){return x.type===15}).map(function(x){return x.data.split(' ')[1].replace(/\.$/,'')});
+    if(!hosts.length)return[];
+    return Promise.all(hosts.map(function(h){return dohA(h,'A')})).then(function(r){return [].concat.apply([],r).filter(function(x){return x.type===1}).map(function(x){return x.data})})});
+  return dohA(dom,'A').then(function(a){return a.filter(function(x){return x.type===1}).map(function(x){return x.data})});
+}
+function mostrar(dom,tipo,ips){
+  var out=$('res');
+  if(!ips.length){out.innerHTML='<div class="r"><b>No encontramos '+(tipo==='correo'?'correo configurado':'un sitio')+' para '+esc(dom)+'.</b><br>Revisa que el dominio esté bien escrito. Si está bien, escríbenos a emergencias@rednetspa.cl.</div>';return}
+  var eq=DATA.equipos.filter(function(e){return e.ips&&e.ips.some(function(i){return ips.indexOf(i)>-1})&&(!DATA.uso||!DATA.uso[e.id]||DATA.uso[e.id]===tipo)});
+  if(!eq.length){out.innerHTML='<div class="r"><b>'+esc(dom)+' apunta a '+esc(ips.join(', '))+'.</b><br>Esa dirección no es de un servidor de Rednet, así que el problema probablemente no está en nuestra plataforma. Si crees que sí, escríbenos a emergencias@rednetspa.cl.</div>';return}
+  out.innerHTML=eq.map(function(e){return '<div class="r '+e.estado+'"><b>'+(tipo==='correo'?'Tu correo':'Tu sitio')+' está en '+esc(e.nombre)+'</b> <span class="pill '+e.estado+'"><i class="d '+e.estado+'"></i>'+ETQ[e.estado]+'</span><br>'+esc(e.detalle)+(e.estado!=='ok'?'<br>TER: '+ter(e).replace(/<[^>]+>/g,' '):'')+'</div>'}).join('');
+  var f=$('f-'+eq[0].id);if(f)f.classList.add('sel');
+}
+$('donde').addEventListener('submit',function(ev){
+  ev.preventDefault();var dom=limpiar($('dom').value),tipo=document.querySelector('input[name=tipo]:checked').value;
+  if(!dom){$('res').innerHTML='<div class="r"><b>Escribe un dominio válido, por ejemplo ejemplo.cl</b></div>';return}
+  $('res').innerHTML='<div class="r">Buscando…</div>';
+  resolver(dom,tipo).then(function(ips){mostrar(dom,tipo,ips)}).catch(function(){$('res').innerHTML='<div class="r"><b>No pudimos consultar el DNS ahora.</b> Escríbenos a emergencias@rednetspa.cl.</div>'});
+});
 $('recargar').addEventListener('click',cargar);cargar();setInterval(cargar,60000);
 })();

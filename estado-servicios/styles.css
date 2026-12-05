@@ -49,3 +49,13 @@ h1 .d{display:inline-block;width:.5em;height:.5em;border-radius:50%;margin-right
 footer{background:var(--negro);color:#B3ABA4;padding-block:22px;font:12px var(--f-mono)}
 @media(max-width:760px){.fila{grid-template-columns:1fr 1fr}.fila.cab{display:none}.fila>:nth-child(3){grid-column:1/-1;order:3}.fila>:nth-child(4){order:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.donde{padding-block:56px;background:var(--fondo)}
+.dform{display:flex;gap:16px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid var(--linea);border-radius:20px;padding:20px}
+.dform>div{flex:1 1 240px}.dform label{font:11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:6px}
+.dform input[type=text],.dform input:not([type=radio]){width:100%;font:16px var(--f-body);padding:12px 14px;border:1px solid var(--linea);border-radius:12px}
+.dform fieldset{border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap;align-items:center}.dform legend{font:11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);padding:0;margin-bottom:6px;float:left;width:100%}
+.dform .op{font:15px var(--f-body);text-transform:none;letter-spacing:0;color:var(--tinta);margin:0;display:flex;gap:6px;align-items:center;cursor:pointer}
+.dform .btn{border:0;cursor:pointer}
+.res{margin-top:16px}.res .r{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--gris);border-radius:16px;padding:16px 20px}
+.res .r.ok{border-left-color:var(--ok)}.res .r.yellow{border-left-color:var(--yellow)}.res .r.red{border-left-color:var(--red)}

@@ -42,10 +42,21 @@
   <p class="nota"><b>TER</b> = Tiempo Estimado de Reparación. Es una estimación y la actualizamos cada vez que sabemos más. No necesitas escribirnos: esta página se actualiza sola cada minuto.</p>
 </div></section>
 
+<section class="donde"><div class="wrap">
+  <h2>¿En qué servidor está mi servicio?</h2>
+  <form id="donde" class="dform" autocomplete="off">
+    <div><label for="dom">Tu dominio</label><input id="dom" name="dom" inputmode="url" placeholder="ejemplo.cl" required maxlength="120"></div>
+    <fieldset><legend>¿Qué está fallando?</legend><label class="op"><input type="radio" name="tipo" value="web" checked> Mi sitio web</label><label class="op"><input type="radio" name="tipo" value="correo"> Mi correo</label></fieldset>
+    <button class="btn btn-rojo" type="submit">Buscar</button>
+  </form>
+  <div id="res" class="res" role="status" aria-live="polite"></div>
+  <p class="nota">Consultamos el DNS de tu dominio para ver a qué máquina apunta. Así sabes si tu problema es nuestro o de otro lado.</p>
+</div></section>
+
 <section class="cierre"><div class="wrap">
   <h2>¿Tu servicio no aparece aquí y falla?</h2>
   <p>Escríbenos con el nombre de tu dominio y te ayudamos.</p>
-  <a class="btn btn-rojo" href="mailto:conversemos@rednetspa.cl">conversemos@rednetspa.cl</a>
+  <a class="btn btn-rojo" href="mailto:emergencias@rednetspa.cl">emergencias@rednetspa.cl</a>
 </div></section>
 </main>
 <footer><div class="wrap">© Rednet · <a href="../v5/">Volver al sitio</a></div></footer>
