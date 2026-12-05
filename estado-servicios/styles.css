@@ -60,3 +60,11 @@ footer{background:var(--negro);color:#B3ABA4;padding-block:22px;font:12px var(--
 .res{margin-top:16px}.res .r{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--gris);border-radius:16px;padding:16px 20px}
 .res .r.ok{border-left-color:var(--ok)}.res .r.yellow{border-left-color:var(--yellow)}.res .r.red{border-left-color:var(--red)}
 [hidden]{display:none!important}
+
+.heroGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.buscador{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:24px;box-shadow:0 12px 40px -24px rgba(14,13,12,.35)}
+.buscador h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:16px}
+.buscador .dform{border:0;padding:0;border-radius:0;flex-direction:column;align-items:stretch}
+.buscador .dform>div{flex:none}.buscador .dform .btn{justify-content:center}
+.buscador .nota{font-size:13px;margin:14px 0 0}
+@media(max-width:900px){.heroGrid{grid-template-columns:1fr}}
