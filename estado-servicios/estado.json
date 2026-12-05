@@ -1,24 +1,28 @@
 {
-  "demo": true,
-  "actualizado": "2026-12-05T14:20:00-03:00",
+  "actualizado": "2026-12-05T16:45:00-03:00",
   "aviso": "",
   "racks": [
     {
       "id": "A",
-      "nombre": "Rack A · Hosting y web",
+      "nombre": "Rack A · Hosting web",
       "unidades": 12
     },
     {
       "id": "B",
-      "nombre": "Rack B · Correo, respaldo y red",
+      "nombre": "Rack B · Correo",
+      "unidades": 12
+    },
+    {
+      "id": "C",
+      "nombre": "Rack C · VPS y automatización",
       "unidades": 12
     }
   ],
   "equipos": [
     {
-      "id": "web1",
-      "nombre": "web-01",
-      "rol": "Hosting web compartido",
+      "id": "rndweb1",
+      "nombre": "rndweb1",
+      "rol": "Hosting web",
       "rack": "A",
       "u": 1,
       "alto": 2,
@@ -27,58 +31,43 @@
       "ter": "",
       "desde": "",
       "ips": [
-        "192.0.2.11"
+        "69.72.136.210"
       ]
     },
     {
-      "id": "web2",
-      "nombre": "web-02",
-      "rol": "Hosting web compartido",
+      "id": "rndweb2",
+      "nombre": "rndweb2",
+      "rol": "Hosting web",
       "rack": "A",
       "u": 3,
       "alto": 2,
-      "estado": "red",
-      "detalle": "El servidor no responde ping. Estamos revisando la máquina y la red del datacenter.",
-      "ter": "2026-12-05T15:30:00-03:00",
-      "desde": "2026-12-05T13:55:00-03:00",
+      "estado": "ok",
+      "detalle": "Operativo.",
+      "ter": "",
+      "desde": "",
       "ips": [
-        "192.0.2.12"
+        "69.72.136.211"
       ]
     },
     {
-      "id": "wp1",
-      "nombre": "wp-01",
-      "rol": "Web Administrable (WordPress)",
+      "id": "rndweb3",
+      "nombre": "rndweb3",
+      "rol": "Hosting web",
       "rack": "A",
       "u": 5,
       "alto": 2,
-      "estado": "yellow",
-      "detalle": "Partición /var al 96%. Liberamos espacio; los sitios siguen arriba pero algunos suben lento.",
-      "ter": "2026-12-05T14:50:00-03:00",
-      "desde": "2026-12-05T14:05:00-03:00",
-      "ips": [
-        "192.0.2.21"
-      ]
-    },
-    {
-      "id": "vps1",
-      "nombre": "vps-01",
-      "rol": "Servidores privados (VPS)",
-      "rack": "A",
-      "u": 8,
-      "alto": 3,
       "estado": "ok",
       "detalle": "Operativo.",
       "ter": "",
       "desde": "",
       "ips": [
-        "192.0.2.31"
+        "192.250.227.21"
       ]
     },
     {
-      "id": "mail1",
-      "nombre": "mail-01",
-      "rol": "Correo corporativo",
+      "id": "correo1",
+      "nombre": "correo1",
+      "rol": "Correo",
       "rack": "B",
       "u": 1,
       "alto": 2,
@@ -87,59 +76,105 @@
       "ter": "",
       "desde": "",
       "ips": [
-        "192.0.2.41"
+        "45.161.109.121"
       ]
     },
     {
-      "id": "bak1",
-      "nombre": "backup-01",
-      "rol": "Respaldo automático",
+      "id": "correo2",
+      "nombre": "correo2",
+      "rol": "Correo",
       "rack": "B",
       "u": 3,
-      "alto": 3,
-      "estado": "ok",
-      "detalle": "Operativo. Último respaldo completo: hoy 03:10.",
-      "ter": "",
-      "desde": "",
-      "ips": [
-        "192.0.2.51"
-      ]
-    },
-    {
-      "id": "dns1",
-      "nombre": "dns-01",
-      "rol": "DNS y panel de clientes",
-      "rack": "B",
-      "u": 7,
-      "alto": 1,
+      "alto": 2,
       "estado": "ok",
       "detalle": "Operativo.",
       "ter": "",
       "desde": "",
       "ips": [
-        "192.0.2.61"
+        "45.161.109.122"
       ]
     },
     {
-      "id": "fw1",
-      "nombre": "firewall-01",
-      "rol": "Red y seguridad (WebGuardian)",
+      "id": "correo3",
+      "nombre": "correo3",
+      "rol": "Correo",
       "rack": "B",
-      "u": 9,
-      "alto": 1,
+      "u": 5,
+      "alto": 2,
       "estado": "ok",
       "detalle": "Operativo.",
       "ter": "",
       "desde": "",
       "ips": [
-        "192.0.2.71"
+        "45.161.109.123"
       ]
+    },
+    {
+      "id": "lucas",
+      "nombre": "lucas",
+      "rol": "Servidor lucas",
+      "rack": "B",
+      "u": 8,
+      "alto": 2,
+      "estado": "ok",
+      "detalle": "Operativo.",
+      "ter": "",
+      "desde": "",
+      "ips": [
+        "45.161.109.120"
+      ]
+    },
+    {
+      "id": "rndvps1",
+      "nombre": "rndvps1",
+      "rol": "Servidor privado (VPS)",
+      "rack": "C",
+      "u": 1,
+      "alto": 2,
+      "estado": "ok",
+      "detalle": "Operativo.",
+      "ter": "",
+      "desde": "",
+      "ips": [
+        "45.161.109.126"
+      ]
+    },
+    {
+      "id": "rndn8n",
+      "nombre": "rndn8n",
+      "rol": "Automatizaciones (n8n)",
+      "rack": "C",
+      "u": 3,
+      "alto": 2,
+      "estado": "ok",
+      "detalle": "Operativo.",
+      "ter": "",
+      "desde": "",
+      "ips": [
+        "68.183.103.61"
+      ]
+    },
+    {
+      "id": "vps2",
+      "nombre": "vps (pendiente)",
+      "rol": "Por definir",
+      "rack": "C",
+      "u": 5,
+      "alto": 2,
+      "estado": "ok",
+      "detalle": "Pendiente de configurar.",
+      "ter": "",
+      "desde": "",
+      "ips": [],
+      "oculto": true
     }
   ],
   "uso": {
-    "web1": "web",
-    "web2": "web",
-    "wp1": "web",
-    "mail1": "correo"
+    "rndweb1": "web",
+    "rndweb2": "web",
+    "rndweb3": "web",
+    "correo1": "correo",
+    "correo2": "correo",
+    "correo3": "correo"
   }
 }
