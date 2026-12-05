@@ -59,3 +59,4 @@ footer{background:var(--negro);color:#B3ABA4;padding-block:22px;font:12px var(--
 .dform .btn{border:0;cursor:pointer}
 .res{margin-top:16px}.res .r{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--gris);border-radius:16px;padding:16px 20px}
 .res .r.ok{border-left-color:var(--ok)}.res .r.yellow{border-left-color:var(--yellow)}.res .r.red{border-left-color:var(--red)}
+[hidden]{display:none!important}
