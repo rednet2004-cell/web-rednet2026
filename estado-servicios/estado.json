@@ -9,7 +9,7 @@
     },
     {
       "id": "B",
-      "nombre": "Rack B · Correo",
+      "nombre": "Rack B · Correo y DNS",
       "unidades": 12
     },
     {
@@ -77,7 +77,8 @@
       "desde": "",
       "ips": [
         "45.161.109.121"
-      ]
+      ],
+      "vpn": true
     },
     {
       "id": "correo2",
@@ -92,7 +93,8 @@
       "desde": "",
       "ips": [
         "45.161.109.122"
-      ]
+      ],
+      "vpn": true
     },
     {
       "id": "correo3",
@@ -107,12 +109,13 @@
       "desde": "",
       "ips": [
         "45.161.109.123"
-      ]
+      ],
+      "vpn": true
     },
     {
-      "id": "lucas",
-      "nombre": "lucas",
-      "rol": "Servidor lucas",
+      "id": "dns1",
+      "nombre": "dns1",
+      "rol": "DNS 1 (Domain Name Server 1)",
       "rack": "B",
       "u": 8,
       "alto": 2,
@@ -122,7 +125,8 @@
       "desde": "",
       "ips": [
         "45.161.109.120"
-      ]
+      ],
+      "vpn": true
     },
     {
       "id": "rndvps1",
@@ -137,7 +141,8 @@
       "desde": "",
       "ips": [
         "45.161.109.126"
-      ]
+      ],
+      "vpn": true
     },
     {
       "id": "rndn8n",
@@ -166,7 +171,9 @@
       "ter": "",
       "desde": "",
       "ips": [],
-      "oculto": true
+      "oculto": true,
+      "vpn": true,
+      "so": "windows"
     }
   ],
   "uso": {
