@@ -17,13 +17,24 @@
   <a class="btn btn-claro" href="https://wa.me/56944696070" rel="noopener">Escríbenos por WhatsApp</a>
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
-  <span class="etq">Estado de servidores</span>
+<section class="hero"><div class="wrap heroGrid"><div class="heroTxt">
+  <span class="etq">Estado de servicios</span>
   <h1 id="titulo">Revisando el estado…</h1>
   <p id="resumen" class="lead"></p>
   <p class="meta"><span id="actualizado"></span> · <button class="lnk" id="recargar" type="button">Actualizar ahora</button></p>
   <div id="aviso" class="aviso" role="status" hidden></div>
   <div id="demo" class="demo" hidden>Datos de ejemplo de la maqueta.</div>
+</div>
+<aside class="buscador" aria-labelledby="bt">
+  <h2 id="bt">¿En qué servidor está mi servicio?</h2>
+  <form id="donde" class="dform" autocomplete="off">
+    <div><label for="dom">Tu dominio</label><input id="dom" name="dom" inputmode="url" placeholder="ejemplo.cl" required maxlength="120"></div>
+    <fieldset><legend>¿Qué está fallando?</legend><label class="op"><input type="radio" name="tipo" value="web" checked> Mi sitio web</label><label class="op"><input type="radio" name="tipo" value="correo"> Mi correo</label></fieldset>
+    <button class="btn btn-rojo" type="submit">Buscar</button>
+  </form>
+  <div id="res" class="res" role="status" aria-live="polite"></div>
+  <p class="nota">Consultamos el DNS de tu dominio para ver a qué máquina apunta, y así sabes si el problema es nuestro o de otro lado.</p>
+</aside>
 </div></section>
 
 <section class="sala"><div class="wrap">
@@ -40,17 +51,6 @@
     <div id="filas"></div>
   </div>
   <p class="nota"><b>TER</b> = Tiempo Estimado de Reparación. Es una estimación y la actualizamos cada vez que sabemos más. No necesitas escribirnos: esta página se actualiza sola cada minuto.</p>
-</div></section>
-
-<section class="donde"><div class="wrap">
-  <h2>¿En qué servidor está mi servicio?</h2>
-  <form id="donde" class="dform" autocomplete="off">
-    <div><label for="dom">Tu dominio</label><input id="dom" name="dom" inputmode="url" placeholder="ejemplo.cl" required maxlength="120"></div>
-    <fieldset><legend>¿Qué está fallando?</legend><label class="op"><input type="radio" name="tipo" value="web" checked> Mi sitio web</label><label class="op"><input type="radio" name="tipo" value="correo"> Mi correo</label></fieldset>
-    <button class="btn btn-rojo" type="submit">Buscar</button>
-  </form>
-  <div id="res" class="res" role="status" aria-live="polite"></div>
-  <p class="nota">Consultamos el DNS de tu dominio para ver a qué máquina apunta. Así sabes si tu problema es nuestro o de otro lado.</p>
 </div></section>
 
 <section class="cierre"><div class="wrap">
