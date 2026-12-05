@@ -28,7 +28,7 @@ function rack(r,eq){
   });
   return s+'</svg>';
 }
-function pintar(d){DATA=d;
+function pintar(d){d.equipos=d.equipos.filter(function(e){return !e.oculto});DATA=d;
   var eq=d.equipos,g=peor(eq),n={ok:0,yellow:0,red:0};eq.forEach(function(e){n[e.estado]++});
   var T={ok:['Todo funciona con normalidad','Todos nuestros servidores están operativos.'],yellow:['Algunos servicios van más lentos','Estamos trabajando en ello. Abajo ves qué ocurre y cuánto estimamos demorar.'],red:['Hay un servicio caído','Ya estamos trabajando en la reparación. No hace falta escribirnos: abajo ves el detalle y el tiempo estimado (TER).']}[g];
   $('titulo').innerHTML='<i class="d '+g+'"></i>'+T[0];$('resumen').textContent=T[1]+(g!=='ok'?'  ('+n.red+' caído'+(n.red==1?'':'s')+', '+n.yellow+' con problemas)':'');
