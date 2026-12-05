@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Estado de servidores</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.adm{padding-block:32px}.card{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:20px;margin-bottom:16px}
+.card.red{border-left:6px solid var(--red)}.card.yellow{border-left:6px solid var(--yellow)}.card.ok{border-left:6px solid var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+label{font:11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:4px}
+input,select,textarea{font:15px var(--f-body);padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:#fff;width:100%}
+textarea{min-height:68px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{font:12px var(--f-mono);border:1px solid var(--linea);background:var(--fondo);border-radius:99px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--tinta)}
+.est{display:flex;gap:8px}.est button{flex:1;font:13px var(--f-mono);padding:10px;border-radius:12px;border:2px solid var(--linea);background:#fff;cursor:pointer}
+.est button[aria-pressed=true].ok{border-color:var(--ok);background:#E3F5EB}.est button[aria-pressed=true].yellow{border-color:var(--yellow);background:#FFF1C9}.est button[aria-pressed=true].red{border-color:var(--red);background:#FDE3E4}
+.barra{position:sticky;bottom:0;background:var(--fondo);padding:14px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--linea)}
+.btn{border:0;cursor:pointer}#msg{font:13px var(--f-mono)}
+@media(max-width:600px){.g2{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="wrap bar"><span class="logo">Rednet<span>.</span> <small style="font:12px var(--f-mono);opacity:.7">admin de estado</small></span><a class="btn btn-claro" href="../" style="border:1px solid #444">Ver página pública</a></div></header>
+<main class="wrap adm">
+<div class="card"><label for="tok">Token de administración</label><div class="row" style="margin:0"><input id="tok" type="password" placeholder="Tu token (se guarda solo en esta pestaña)" style="max-width:420px"><button class="btn btn-claro" id="cargar" type="button">Cargar</button></div>
+<p class="meta" id="modo" style="margin-top:10px">Sin token: modo borrador (no publica; solo prueba en tu navegador).</p></div>
+<div class="card"><label for="aviso">Aviso general (opcional, aparece arriba de todo)</label><input id="aviso" placeholder="Ej: Mantención programada esta noche 02:00–03:00"></div>
+<div id="eq"></div>
+<div class="barra"><button class="btn btn-rojo" id="guardar" type="button">Publicar cambios</button><button class="btn btn-claro" id="todo-ok" type="button">Marcar todo operativo</button><button class="chip" id="bajar" type="button">Descargar JSON</button><span id="msg" role="status"></span></div>
+</main>
+<script src="admin.js"></script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estado de servidores · Rednet</title>
+<meta name="description" content="Revisa en vivo el estado de los servidores de Rednet, qué está pasando y el tiempo estimado de reparación (TER).">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,700;112,800;100,400;100,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="../v5/" aria-label="Rednet, volver al sitio">Rednet<span>.</span></a>
+  <a class="btn btn-claro" href="https://wa.me/56944696070" rel="noopener">Escríbenos por WhatsApp</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <span class="etq">Estado de servidores</span>
+  <h1 id="titulo">Revisando el estado…</h1>
+  <p id="resumen" class="lead"></p>
+  <p class="meta"><span id="actualizado"></span> · <button class="lnk" id="recargar" type="button">Actualizar ahora</button></p>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <div id="demo" class="demo" hidden>Datos de ejemplo de la maqueta.</div>
+</div></section>
+
+<section class="sala"><div class="wrap">
+  <div class="leyenda" aria-label="Leyenda">
+    <span><i class="d ok"></i>Operativo</span><span><i class="d yellow"></i>Con problemas</span><span><i class="d red"></i>Caído</span>
+  </div>
+  <div id="racks" class="racks"></div>
+</div></section>
+
+<section class="lista"><div class="wrap">
+  <h2>Detalle por equipo</h2>
+  <div class="tabla" role="table" aria-label="Estado por equipo">
+    <div class="fila cab" role="row"><span role="columnheader">Equipo</span><span role="columnheader">Estado</span><span role="columnheader">Qué está pasando</span><span role="columnheader">TER</span></div>
+    <div id="filas"></div>
+  </div>
+  <p class="nota"><b>TER</b> = Tiempo Estimado de Reparación. Es una estimación y la actualizamos cada vez que sabemos más. No necesitas escribirnos: esta página se actualiza sola cada minuto.</p>
+</div></section>
+
+<section class="cierre"><div class="wrap">
+  <h2>¿Tu servicio no aparece aquí y falla?</h2>
+  <p>Escríbenos con el nombre de tu dominio y te ayudamos.</p>
+  <a class="btn btn-rojo" href="mailto:conversemos@rednetspa.cl">conversemos@rednetspa.cl</a>
+</div></section>
+</main>
+<footer><div class="wrap">© Rednet · <a href="../v5/">Volver al sitio</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
