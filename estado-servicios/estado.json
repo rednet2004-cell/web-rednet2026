@@ -4,12 +4,12 @@
   "racks": [
     {
       "id": "A",
-      "nombre": "Rack A · Hosting web",
+      "nombre": "Rack A · Web y VPS",
       "unidades": 12
     },
     {
       "id": "B",
-      "nombre": "Rack B · Correo y DNS",
+      "nombre": "Rack B · Correo, respaldo y red",
       "unidades": 12
     },
     {
@@ -21,7 +21,7 @@
   "equipos": [
     {
       "id": "rndweb1",
-      "nombre": "rndweb1",
+      "nombre": "web-01",
       "rol": "Hosting web",
       "rack": "A",
       "u": 1,
@@ -36,7 +36,7 @@
     },
     {
       "id": "rndweb2",
-      "nombre": "rndweb2",
+      "nombre": "web-02",
       "rol": "Hosting web",
       "rack": "A",
       "u": 3,
@@ -51,7 +51,7 @@
     },
     {
       "id": "rndweb3",
-      "nombre": "rndweb3",
+      "nombre": "web-03",
       "rol": "Hosting web",
       "rack": "A",
       "u": 5,
@@ -65,8 +65,39 @@
       ]
     },
     {
+      "id": "rndvps1",
+      "nombre": "vps-01",
+      "rol": "Servidor privado (VPS)",
+      "rack": "A",
+      "u": 8,
+      "alto": 2,
+      "estado": "ok",
+      "detalle": "Operativo.",
+      "ter": "",
+      "desde": "",
+      "ips": [
+        "45.161.109.126"
+      ],
+      "vpn": true
+    },
+    {
+      "id": "rndn8n",
+      "nombre": "n8n-01",
+      "rol": "Automatizaciones (n8n)",
+      "rack": "A",
+      "u": 10,
+      "alto": 2,
+      "estado": "ok",
+      "detalle": "Operativo.",
+      "ter": "",
+      "desde": "",
+      "ips": [
+        "68.183.103.61"
+      ]
+    },
+    {
       "id": "correo1",
-      "nombre": "correo1",
+      "nombre": "mail-01",
       "rol": "Correo",
       "rack": "B",
       "u": 1,
@@ -82,7 +113,7 @@
     },
     {
       "id": "correo2",
-      "nombre": "correo2",
+      "nombre": "mail-02",
       "rol": "Correo",
       "rack": "B",
       "u": 3,
@@ -98,7 +129,7 @@
     },
     {
       "id": "correo3",
-      "nombre": "correo3",
+      "nombre": "mail-03",
       "rol": "Correo",
       "rack": "B",
       "u": 5,
@@ -114,11 +145,11 @@
     },
     {
       "id": "dns1",
-      "nombre": "dns1",
+      "nombre": "dns-01",
       "rol": "DNS 1 (Domain Name Server 1)",
       "rack": "B",
-      "u": 8,
-      "alto": 2,
+      "u": 10,
+      "alto": 1,
       "estado": "ok",
       "detalle": "Operativo.",
       "ter": "",
@@ -129,35 +160,30 @@
       "vpn": true
     },
     {
-      "id": "rndvps1",
-      "nombre": "rndvps1",
-      "rol": "Servidor privado (VPS)",
-      "rack": "C",
-      "u": 1,
+      "id": "bak1",
+      "nombre": "backup-01",
+      "rol": "Respaldo automático",
+      "rack": "B",
+      "u": 8,
       "alto": 2,
       "estado": "ok",
       "detalle": "Operativo.",
       "ter": "",
       "desde": "",
-      "ips": [
-        "45.161.109.126"
-      ],
-      "vpn": true
+      "ips": []
     },
     {
-      "id": "rndn8n",
-      "nombre": "rndn8n",
-      "rol": "Automatizaciones (n8n)",
-      "rack": "C",
-      "u": 3,
-      "alto": 2,
+      "id": "fw1",
+      "nombre": "firewall-01",
+      "rol": "Red y seguridad",
+      "rack": "B",
+      "u": 11,
+      "alto": 1,
       "estado": "ok",
       "detalle": "Operativo.",
       "ter": "",
       "desde": "",
-      "ips": [
-        "68.183.103.61"
-      ]
+      "ips": []
     },
     {
       "id": "vps2",
