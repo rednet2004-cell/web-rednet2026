@@ -1,0 +1,19 @@
+{
+  "demo": true,
+  "actualizado": "2026-12-05T14:20:00-03:00",
+  "aviso": "",
+  "racks": [
+    {"id":"A","nombre":"Rack A · Hosting y web","unidades":12},
+    {"id":"B","nombre":"Rack B · Correo, respaldo y red","unidades":12}
+  ],
+  "equipos": [
+    {"id":"web1","nombre":"web-01","rol":"Hosting web compartido","rack":"A","u":1,"alto":2,"estado":"ok","detalle":"Operativo.","ter":"","desde":""},
+    {"id":"web2","nombre":"web-02","rol":"Hosting web compartido","rack":"A","u":3,"alto":2,"estado":"red","detalle":"El servidor no responde ping. Estamos revisando la máquina y la red del datacenter.","ter":"2026-12-05T15:30:00-03:00","desde":"2026-12-05T13:55:00-03:00"},
+    {"id":"wp1","nombre":"wp-01","rol":"Web Administrable (WordPress)","rack":"A","u":5,"alto":2,"estado":"yellow","detalle":"Partición /var al 96%. Liberamos espacio; los sitios siguen arriba pero algunos suben lento.","ter":"2026-12-05T14:50:00-03:00","desde":"2026-12-05T14:05:00-03:00"},
+    {"id":"vps1","nombre":"vps-01","rol":"Servidores privados (VPS)","rack":"A","u":8,"alto":3,"estado":"ok","detalle":"Operativo.","ter":"","desde":""},
+    {"id":"mail1","nombre":"mail-01","rol":"Correo corporativo","rack":"B","u":1,"alto":2,"estado":"ok","detalle":"Operativo.","ter":"","desde":""},
+    {"id":"bak1","nombre":"backup-01","rol":"Respaldo automático","rack":"B","u":3,"alto":3,"estado":"ok","detalle":"Operativo. Último respaldo completo: hoy 03:10.","ter":"","desde":""},
+    {"id":"dns1","nombre":"dns-01","rol":"DNS y panel de clientes","rack":"B","u":7,"alto":1,"estado":"ok","detalle":"Operativo.","ter":"","desde":""},
+    {"id":"fw1","nombre":"firewall-01","rol":"Red y seguridad (WebGuardian)","rack":"B","u":9,"alto":1,"estado":"ok","detalle":"Operativo.","ter":"","desde":""}
+  ]
+}
