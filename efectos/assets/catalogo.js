@@ -161,6 +161,11 @@ window.EFECTOS = [
     resumen: 'La foto se ondula como agua donde pasa el mouse, con separación de color en los bordes.',
     usar: 'Hero con foto del cliente que se siente "viva". Funciona con cualquier imagen.',
     peso: 'medio', movil: true, etiquetas: ['distorsion', 'imagen', 'rgb shift', 'agua'], agregado: '2026-11-24' }
+,{ slug: 'codrops-ambient', nombre: 'Codrops: Ambient Canvas Backgrounds (5 fondos)', categoria: 'fondos', libreria: 'Canvas 2D + SimplexNoise', estilo: 'Paquete Codrops · Sean Free',
+    fuente: { texto: 'Codrops / AmbientCanvasBackgrounds', url: 'https://github.com/codrops/AmbientCanvasBackgrounds' },
+    resumen: 'Cinco fondos de partículas y rayos con ruido simplex y brillo: Swirl, Pipeline, Shift, Coalesce y Aurora. Cambia entre ellos arriba.',
+    usar: 'Hero oscuro con mucha vida (tecnología, seguridad, hosting). Ya se usó Swirl adaptado en el hero de Web Guardian. LICENCIA: libre en proyectos personales o comerciales adaptado; NO republicar ni vender el paquete tal cual; mención y enlace si se publica algo gratuito derivado. Detalle en demos/codrops-ambient/LICENCIA.md.',
+    peso: 'medio', movil: true, etiquetas: ['codrops', 'swirl', 'pipeline', 'shift', 'coalesce', 'aurora', 'canvas', 'simplex', 'particulas', 'hero'], agregado: '2026-12-06' }
 ];
 
 /* Sitios y librerías de referencia. tipo: "libreria" (se instala) | "galeria" (se copia/adapta) | "editor" (se diseña y se incrusta) */
@@ -175,6 +180,7 @@ window.FUENTES = [
   { nombre: 'Aceternity UI', url: 'https://ui.aceternity.com/', tipo: 'galeria', licencia: 'Gratis + Pro de pago', para: 'Componentes Tailwind/React con efectos: tarjetas 3D, beams, auroras.' },
   { nombre: 'Magic UI', url: 'https://magicui.design/', tipo: 'galeria', licencia: 'MIT (Pro de pago)', para: 'Componentes shadcn animados: bordes de luz, dock, marquee, partículas.' },
   { nombre: 'Shadertoy', url: 'https://www.shadertoy.com/', tipo: 'galeria', licencia: 'Por defecto CC BY-NC-SA (no comercial)', para: 'Inspiración de shaders. Para clientes, escribir uno propio o pedir permiso al autor.' },
+  { nombre: 'Codrops (Ambient Canvas Backgrounds)', url: 'https://github.com/codrops/AmbientCanvasBackgrounds', tipo: 'galeria', licencia: 'Libre adaptado en proyectos propios/comerciales; no redistribuir tal cual', para: 'Cinco fondos canvas con ruido simplex; Swirl ya adaptado en Web Guardian.' },
   { nombre: 'Spline', url: 'https://spline.design/', tipo: 'editor', licencia: 'Freemium', para: '3D diseñado a mano en un editor visual y pegado en la web con un componente.' },
   { nombre: 'Unicorn Studio', url: 'https://www.unicorn.studio/', tipo: 'editor', licencia: 'Freemium', para: 'Efectos WebGL sobre imágenes y texto sin programar; se exporta como script.' }
 ];

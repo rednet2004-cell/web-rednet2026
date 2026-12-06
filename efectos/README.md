@@ -15,3 +15,6 @@ gsap, ScrollTrigger, SplitText, lenis, anime.js v4 (UMD), three r170 (módulo, v
 
 ## React Three Fiber
 La demo `r3f-escena` se compila desde `fuentes/r3f-escena/app.jsx` (comando en la cabecera del archivo).
+
+## Paquetes (varios fondos en una ficha)
+`demos/codrops-ambient/`: 5 fondos de Codrops (Swirl, Pipeline, Shift, Coalesce, Aurora) en una sola ficha con selector; scripts originales en `lib/`, licencia en `LICENCIA.md`.
