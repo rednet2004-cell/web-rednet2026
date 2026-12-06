@@ -75,8 +75,6 @@ $('donde').addEventListener('submit',function(ev){
   resolver(dom,tipo).then(function(ips){mostrar(dom,tipo,ips)}).catch(function(){$('res').innerHTML='<div class="r"><b>No pudimos consultar el DNS ahora.</b> Escríbenos a emergencias@rednetspa.cl.</div>'});
 });
 
-function tab(n){[1,2].forEach(function(i){$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n})}
-$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
 $('reporte').addEventListener('submit',function(ev){
   ev.preventDefault();var f=ev.target,o={};new FormData(f).forEach(function(v,k){o[k]=v});
   if(o._honey)return;delete o._honey;o._subject='Reporte de cliente desde Estado de servicios: '+o.problema;o._template='table';

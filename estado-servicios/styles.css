@@ -77,3 +77,6 @@ footer{background:var(--negro);color:#B3ABA4;padding-block:22px;font:12px var(--
 .escribanos{background:var(--negro);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);text-align:center}
 .escribanos h2{margin-bottom:12px}.escribanos p{color:#B3ABA4;margin:0 0 24px}
 .acc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.escribanos .btn-claro{background:#fff;color:var(--negro)}
+
+.salaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.rackWrap{display:contents}.reporte{align-self:start}
