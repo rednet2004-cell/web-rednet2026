@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" data-slug="codrops-ambient">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<style>
+html,body{margin:0;height:100%;background:#050510;color:#f2f0ec;font-family:Geist,system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.ctrl{position:fixed;z-index:3;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:calc(100% - 32px);max-width:560px}
+.ctrl button{all:unset;cursor:pointer;font:500 13px/1 Geist,system-ui;padding:9px 13px;border-radius:999px;background:rgba(14,13,12,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.ctrl button[aria-pressed=true]{background:#f2f0ec;color:#0e0d0c}
+.cred{position:fixed;z-index:3;bottom:74px;left:0;right:0;text-align:center;font:400 11px Geist,system-ui;opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="f" title="Fondo animado" src="swirl.html"></iframe>
+<div class="ctrl" id="ctrl"></div>
+<div class="cred">Ambient Canvas Backgrounds · Sean Free / Codrops · SimplexNoise de Jonas Wagner</div>
+<script>
+var names=['Swirl','Pipeline','Shift','Coalesce','Aurora'],ctrl=document.getElementById('ctrl'),f=document.getElementById('f');
+function go(n){f.src=n.toLowerCase()+'.html';history.replaceState(null,'','#'+n.toLowerCase());[].forEach.call(ctrl.children,function(b){b.setAttribute('aria-pressed',b.textContent===n)})}
+names.forEach(function(n){var b=document.createElement('button');b.textContent=n;b.onclick=function(){go(n)};ctrl.appendChild(b)});
+var h=(location.hash||'').slice(1);go(names.find(function(n){return n.toLowerCase()===h})||'Swirl');
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
