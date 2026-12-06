@@ -85,3 +85,7 @@ $('reporte').addEventListener('submit',function(ev){
 });
 $('recargar').addEventListener('click',cargar);cargar();setInterval(cargar,60000);
 })();
+
+(function(){
+var v=document.getElementById('vc');if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){v.play().catch(function(){})}else v.pause()})}).observe(v)}
+})();
