@@ -10,7 +10,7 @@ h1{font-size:clamp(34px,5.4vw,68px)}h2{font-size:clamp(26px,3.4vw,40px);margin-b
 .btn{display:inline-flex;align-items:center;font:12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:13px 20px;transition:transform .25s}
 .btn:hover{transform:translateY(-2px)}.btn-rojo{background:var(--rojo);color:#fff}.btn-claro{background:var(--negro);color:#fff}
 :focus-visible{outline:2px solid var(--ocre);outline-offset:3px}
-.top{background:var(--negro);color:#fff}.bar{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.top{position:relative;overflow:hidden;background:#040410;color:#fff;border-bottom:1px solid rgba(232,163,61,.25)}.top #brasas{position:absolute;inset:0;width:100%;height:100%}.top .bar{position:relative}.bar{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
 .logo{font:800 22px var(--f-display);font-stretch:112%;text-decoration:none}.logo span{color:var(--rojo)}
 .hero{padding-block:clamp(48px,7vw,96px) 24px}.lead{font-size:clamp(17px,2vw,21px);color:var(--gris-texto);max-width:60ch;margin:18px 0 0}
 .meta{font:12px var(--f-mono);color:var(--gris);margin:18px 0 0}.lnk{background:none;border:0;padding:0;font:inherit;color:var(--tinta);text-decoration:underline;cursor:pointer}
@@ -74,9 +74,17 @@ footer{background:var(--negro);color:#B3ABA4;padding-block:22px;font:12px var(--
 .tabs button[aria-selected=true]{background:var(--negro);color:#fff}
 .dform select{width:100%;font:16px var(--f-body);padding:12px 14px;border:1px solid var(--linea);border-radius:12px;background:#fff}
 .buscador .dform{gap:12px}
-.escribanos{background:var(--negro);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);text-align:center}
-.escribanos h2{margin-bottom:12px}.escribanos p{color:#B3ABA4;margin:0 0 24px}
-.acc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.escribanos .btn-claro{background:#fff;color:var(--negro)}
+.escribanos{background:#fff;color:var(--tinta);box-shadow:0 30px 80px -30px rgba(0,0,0,.7);border-radius:24px;padding:clamp(28px,5vw,56px);text-align:center}
+.escribanos h2{margin-bottom:12px}.escribanos p{color:var(--gris-texto);margin:0 0 24px}
+.acc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn-negro{background:var(--negro);color:#fff}
 
 .salaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
 .rackWrap{display:contents}.reporte{align-self:start}
+
+.top .logo{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex}.top .logo img{display:block;height:34px;width:auto}
+.top .btn-claro{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.cierre{position:relative;overflow:hidden;background:#040410;padding-block:clamp(64px,9vw,120px)}
+.cierre-fondo{position:absolute;inset:0}.cierre-fondo video{width:100%;height:100%;object-fit:cover;opacity:.85}
+.cierre-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,16,.55),rgba(4,4,16,.25))}
+.cierre .wrap{position:relative;max-width:760px}
+footer{background:#040410}
