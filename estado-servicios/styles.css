@@ -68,3 +68,12 @@ footer{background:var(--negro);color:#B3ABA4;padding-block:22px;font:12px var(--
 .buscador .dform>div{flex:none}.buscador .dform .btn{justify-content:center}
 .buscador .nota{font-size:13px;margin:14px 0 0}
 @media(max-width:900px){.heroGrid{grid-template-columns:1fr}}
+
+.tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--fondo);padding:4px;border-radius:999px}
+.tabs button{flex:1;font:12px var(--f-mono);letter-spacing:.04em;padding:10px 8px;border:0;border-radius:999px;background:transparent;cursor:pointer;color:var(--gris-texto)}
+.tabs button[aria-selected=true]{background:var(--negro);color:#fff}
+.dform select{width:100%;font:16px var(--f-body);padding:12px 14px;border:1px solid var(--linea);border-radius:12px;background:#fff}
+.buscador .dform{gap:12px}
+.escribanos{background:var(--negro);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);text-align:center}
+.escribanos h2{margin-bottom:12px}.escribanos p{color:#B3ABA4;margin:0 0 24px}
+.acc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.escribanos .btn-claro{background:#fff;color:var(--negro)}

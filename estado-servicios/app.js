@@ -74,5 +74,16 @@ $('donde').addEventListener('submit',function(ev){
   $('res').innerHTML='<div class="r">Buscando…</div>';
   resolver(dom,tipo).then(function(ips){mostrar(dom,tipo,ips)}).catch(function(){$('res').innerHTML='<div class="r"><b>No pudimos consultar el DNS ahora.</b> Escríbenos a emergencias@rednetspa.cl.</div>'});
 });
+
+function tab(n){[1,2].forEach(function(i){$('t'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n})}
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+$('reporte').addEventListener('submit',function(ev){
+  ev.preventDefault();var f=ev.target,o={};new FormData(f).forEach(function(v,k){o[k]=v});
+  if(o._honey)return;delete o._honey;o._subject='Reporte de cliente desde Estado de servicios: '+o.problema;o._template='table';
+  var b=f.querySelector('button');b.disabled=true;$('rres').innerHTML='<div class="r">Enviando…</div>';
+  fetch('https://formsubmit.co/ajax/emergencias@rednetspa.cl',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){f.reset();$('rres').innerHTML='<div class="r ok"><b>Recibimos tu reporte.</b> Te contactaremos al celular que indicaste. Mientras, revisa el estado de tus servidores en esta página.</div>'})
+   .catch(function(){$('rres').innerHTML='<div class="r red"><b>No pudimos enviar el reporte.</b> Escríbenos a emergencias@rednetspa.cl o por WhatsApp.</div>'}).then(function(){b.disabled=false});
+});
 $('recargar').addEventListener('click',cargar);cargar();setInterval(cargar,60000);
 })();
