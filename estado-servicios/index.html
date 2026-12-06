@@ -25,8 +25,9 @@
   <div id="aviso" class="aviso" role="status" hidden></div>
   <div id="demo" class="demo" hidden>Datos de ejemplo de la maqueta.</div>
 </div>
-<aside class="buscador" aria-labelledby="bt">
-  <h2 id="bt">¿En qué servidor está mi servicio?</h2>
+<aside class="buscador">
+  <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">¿En qué servidor estoy?</button><button role="tab" id="t2" aria-selected="false" aria-controls="p2" type="button">Reportar un problema</button></div>
+  <div id="p1" role="tabpanel" aria-labelledby="t1">
   <form id="donde" class="dform" autocomplete="off">
     <div><label for="dom">Tu dominio</label><input id="dom" name="dom" inputmode="url" placeholder="ejemplo.cl" required maxlength="120"></div>
     <fieldset><legend>¿Qué está fallando?</legend><label class="op"><input type="radio" name="tipo" value="web" checked> Mi sitio web</label><label class="op"><input type="radio" name="tipo" value="correo"> Mi correo</label></fieldset>
@@ -34,6 +35,19 @@
   </form>
   <div id="res" class="res" role="status" aria-live="polite"></div>
   <p class="nota">Consultamos el DNS de tu dominio para ver a qué máquina apunta, y así sabes si el problema es nuestro o de otro lado.</p>
+  </div>
+  <div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+  <form id="reporte" class="dform" autocomplete="on">
+    <div><label for="rn">Nombre</label><input id="rn" name="nombre" required maxlength="80" autocomplete="name"></div>
+    <div><label for="re">Empresa</label><input id="re" name="empresa" maxlength="80" autocomplete="organization"></div>
+    <div><label for="rc">Celular</label><input id="rc" name="celular" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></div>
+    <div><label for="rp">Problema</label><select id="rp" name="problema" required><option value="">Elige una opción…</option><option>Mi sitio no funciona</option><option>Mi correo no funciona</option><option>No puedo configurar mi correo</option><option>Necesito los accesos al cPanel</option><option>Quiero modificar mi sitio web</option><option>Quiero actualizar mi sitio</option></select></div>
+    <div><label for="rd">Dominio (opcional)</label><input id="rd" name="dominio" maxlength="120" placeholder="ejemplo.cl"></div>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn btn-rojo" type="submit">Enviar reporte</button>
+  </form>
+  <div id="rres" class="res" role="status" aria-live="polite"></div>
+  </div>
 </aside>
 </div></section>
 
@@ -54,9 +68,11 @@
 </div></section>
 
 <section class="cierre"><div class="wrap">
-  <h2>¿Tu servicio no aparece aquí y falla?</h2>
-  <p>Escríbenos con el nombre de tu dominio y te ayudamos.</p>
-  <a class="btn btn-rojo" href="mailto:emergencias@rednetspa.cl">emergencias@rednetspa.cl</a>
+  <div class="escribanos">
+    <h2>Escríbanos</h2>
+    <p>¿Tu servicio no aparece aquí y falla? Cuéntanos tu dominio y te ayudamos.</p>
+    <div class="acc"><a class="btn btn-rojo" href="mailto:emergencias@rednetspa.cl">emergencias@rednetspa.cl</a><a class="btn btn-claro" href="https://wa.me/56944696070" rel="noopener">WhatsApp</a></div>
+  </div>
 </div></section>
 </main>
 <footer><div class="wrap">© Rednet · <a href="../v5/">Volver al sitio</a></div></footer>
