@@ -96,3 +96,4 @@ footer{background:#040410}
 .hero .buscador{color:var(--tinta)}.hero .buscador h2{color:var(--tinta)}
 .hero{padding-bottom:clamp(48px,6vw,88px)}
 .hero h1,.hero .lead,.hero .meta,.hero .etq{text-shadow:0 2px 18px rgba(4,4,16,.85)}
+.btn-video{gap:10px;margin-top:22px;box-shadow:0 8px 24px rgba(227,6,19,.35)}
