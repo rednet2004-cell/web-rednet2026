@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" data-slug="rednet-nubes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<!-- Efecto 13 del catálogo de video de Rednet: nubes en ventana de avión.
+     Shader propio (WebGL puro, sin librerías). El mismo shader genera los clips
+     13-nubes*.mp4 del catálogo de video. -->
+<style>
+html,body{margin:0;height:100%;background:#111214;color:#fff;font-family:Geist,system-ui,sans-serif;overflow:hidden}
+.cabina{position:fixed;inset:0;display:grid;place-items:center;padding:72px 24px 28px;box-sizing:border-box;
+  background:linear-gradient(#2a2b2e,#17181a 18%,#0e0f10)}
+.marco{position:relative;width:100%;height:100%;max-width:1280px;border-radius:clamp(80px,14vw,240px);padding:clamp(14px,2.4vw,34px);box-sizing:border-box;
+  background:#121315 radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.6px) 0 0/14px 14px;
+  box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(255,255,255,.07);transition:border-radius .5s,padding .5s}
+.vidrio{position:relative;width:100%;height:100%;border-radius:calc(clamp(80px,14vw,240px) - clamp(14px,2.4vw,34px));overflow:hidden;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.6);transition:border-radius .5s}
+.vidrio::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 60px rgba(0,10,30,.45);
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 34%,rgba(255,255,255,.02) 42%,transparent 46%)}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(28px,8%,110px);pointer-events:none;
+  text-shadow:0 2px 24px rgba(20,60,130,.35)}
+.hero small{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(34px,6vw,84px);line-height:.98;letter-spacing:-.04em;margin:14px 0 0;font-weight:700;max-width:12ch}
+.hero p{max-width:440px;margin:18px 0 0;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(255,255,255,.92)}
+.hero .cta{margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero .cta span{display:inline-block;background:#fff;color:#111;font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px;text-shadow:none}
+.hero .cta em{font-style:normal;font-weight:600;font-size:15px}
+.modo{position:fixed;z-index:3;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(0,0,0,.45);padding:4px;border-radius:999px;backdrop-filter:blur(6px)}
+.modo button{all:unset;cursor:pointer;white-space:nowrap;font:500 12px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:999px;color:#ddd}
+.modo button[aria-pressed=true]{background:#fff;color:#111}
+.modo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.libre .cabina{padding:0}
+body.libre .marco{max-width:none;border-radius:0;padding:0;background:none;box-shadow:none}
+body.libre .vidrio{border-radius:0}
+body.libre .vidrio::after{display:none}
+@media (max-width:700px){
+  .cabina{padding:64px 12px 16px}
+  .marco{border-radius:120px}
+  .vidrio{border-radius:106px}
+  .hero{justify-content:center;padding:0 28px}
+  .hero p{display:none}
+}
+</style>
+</head>
+<body>
+<div class="cabina"><div class="marco"><div class="vidrio">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="hero"><small>Shader propio · sin librerías</small>
+    <h1>Tu web, por encima de las nubes</h1>
+    <p>Cielo con nubes de verdad que pasan por la ventana. Mueve el mouse y el avión se inclina contigo.</p>
+    <div class="cta"><span>Cotizar mi web</span><em>Ver proyectos →</em></div>
+  </div>
+</div></div></div>
+<div class="modo" role="group" aria-label="Vista"><button aria-pressed="true" data-m="ventana">Ventana</button><button aria-pressed="false" data-m="libre">Pantalla completa</button></div>
+
+<script>
+(function(){
+const FS=`precision highp float;
+uniform float uT; uniform vec2 uRes; uniform vec2 uCam;
+float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float noise(vec2 p){ vec2 i=floor(p),f=fract(p); vec2 u=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y); }
+const mat2 R=mat2(1.6,1.2,-1.2,1.6);
+float fbm(vec2 p,float t,int oct){ float a=.5,s=0.;
+  for(int i=0;i<6;i++){ if(i>=oct) break; s+=a*noise(p); p=R*p+vec2(t*.06,-t*.02); a*=.5; } return s; }
+float dens(vec2 p,float t,float cov,int oct){
+  float base=fbm(p*.55,t*.3,3); base=(base-.47)*2.2+.47;
+  float det=fbm(p*2.1+3.1,t,oct);
+  return smoothstep(0.,.22,base-cov+(det-.5)*.45); }
+vec4 layer(vec2 uv,float sc,float speed,float cov,float seed,int oct,float t){
+  vec2 p=uv*sc+vec2(t*speed+seed,seed*.37);
+  float d=dens(p,t,cov,oct); if(d<.003) return vec4(0.);
+  vec2 sun=normalize(vec2(-.55,.8))*.22;
+  float occl=dens(p+sun,t,cov,3)*.65+dens(p+sun*2.4,t,cov,3)*.45;
+  float light=exp(-occl*1.05);
+  vec3 col=mix(vec3(.66,.73,.84),vec3(1.,1.,.99),.3+.7*light);
+  col=mix(col,vec3(.86,.92,1.),(1.-d)*.25);
+  return vec4(col,d); }
+void main(){
+  vec2 frag=gl_FragCoord.xy/uRes;
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y+uCam;
+  float t=uT;
+  vec3 sky=mix(vec3(.56,.78,1.),vec3(.25,.52,.95),smoothstep(-.1,1.05,frag.y*.85+(1.-frag.x)*.35));
+  sky+=vec3(.10,.08,.04)*exp(-length(frag-vec2(.05,1.05))*3.);
+  vec3 col=sky; vec4 c;
+  c=layer(uv*1.,3.4,.045,.52,11.,5,t); c.rgb=mix(c.rgb,sky,.45); col=mix(col,c.rgb,c.a*.75);
+  c=layer(uv+uCam*.6+vec2(0.,.08),1.9,.085,.60,47.,5,t); c.rgb=mix(c.rgb,sky,.15); col=mix(col,c.rgb,c.a*.92);
+  c=layer(uv+uCam*1.4+vec2(0.,-.25),1.25,.16,.68,91.,5,t); col=mix(col,c.rgb,c.a);
+  col*=1.-.12*pow(length(frag-.5)*1.25,2.);
+  col+=(hash(gl_FragCoord.xy+fract(t)*100.)-.5)/255.*2.;
+  gl_FragColor=vec4(col,1.); }`;
+
+const cv=document.getElementById('c');
+const gl=cv.getContext('webgl',{antialias:false});
+if(!gl){cv.style.background='linear-gradient(160deg,#4085f2,#8fc7ff)';return}
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const a=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+const uT=gl.getUniformLocation(p,'uT'),uR=gl.getUniformLocation(p,'uRes'),uC=gl.getUniformLocation(p,'uCam');
+// las nubes son suaves: se dibujan a media resolución y el navegador las escala (rinde bien en celular)
+const ESC=.5;
+function size(){const w=Math.max(1,cv.clientWidth*ESC|0),h=Math.max(1,cv.clientHeight*ESC|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let m=[0,0],tm=[0,0];
+addEventListener('pointermove',e=>{tm=[(e.clientX/innerWidth-.5)*.08,-(e.clientY/innerHeight-.5)*.05]});
+const marco=document.querySelector('.marco');
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+const t0=performance.now();
+function frame(now){
+  if(!reduce)requestAnimationFrame(frame);
+  if(!vis)return;size();
+  const t=reduce?6:(now-t0)/1000;
+  m[0]+=(tm[0]-m[0])*.04;m[1]+=(tm[1]-m[1])*.04;
+  // vaivén del avión + inclinación con el mouse
+  const sx=.012*Math.sin(t*.9)+.006*Math.sin(t*2.3)+m[0],sy=.01*Math.sin(t*.7+1.3)+m[1];
+  gl.uniform1f(uT,t);gl.uniform2f(uR,cv.width,cv.height);gl.uniform2f(uC,sx,sy);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!reduce&&!document.body.classList.contains('libre'))marco.style.transform='rotate('+(m[0]*-12).toFixed(3)+'deg)';
+}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>{if(reduce)requestAnimationFrame(frame)});
+document.querySelectorAll('.modo button').forEach(b=>b.addEventListener('click',()=>{
+  document.body.classList.toggle('libre',b.dataset.m==='libre');marco.style.transform='';
+  document.querySelectorAll('.modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(reduce)setTimeout(()=>requestAnimationFrame(frame),550);
+}));
+})();
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
