@@ -87,8 +87,11 @@ p{margin:0}
 .menu-movil.is-visible li:nth-child(4) a{transition-delay:.15s}
 
 /* Hero */
-.hero{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,4vw,4rem);align-items:center;padding:calc(8.5rem + 2vw) var(--pad) clamp(3rem,6vw,5rem);max-width:90rem;margin:0 auto;position:relative}
+.hero{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,4vw,4rem);align-items:center;padding:calc(8.5rem + 2vw) var(--pad) clamp(3rem,6vw,5rem);max-width:90rem;margin:0 auto;position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;width:55vw;height:55vw;right:-15vw;top:-10vw;border-radius:50%;background:radial-gradient(closest-side,rgba(208,175,148,.35),transparent);z-index:-1}
+.aurora{position:absolute;inset:-6rem calc(50% - 50vw) -2rem;z-index:-1;pointer-events:none;opacity:.7;-webkit-mask-image:radial-gradient(120% 90% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(120% 90% at 50% 45%,#000 55%,transparent 100%)}
+.aurora canvas{width:100%;height:100%;display:block}
+.hero__texto,.hero__figura{position:relative;z-index:1}
 .hero__titulo{font-size:clamp(2.9rem,4.7vw,5.4rem);font-weight:300;max-width:26ch;line-height:1}
 .hero__bajada{margin-top:1.8rem;max-width:38rem;font-size:clamp(1.05rem,1.3vw,1.2rem);color:var(--tinta-2)}
 .hero__acciones{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.4rem}
@@ -167,7 +170,7 @@ p{margin:0}
 .agenda h2{font-size:clamp(3rem,7vw,6rem);font-weight:300}
 .agenda h2 em{color:var(--dorado-cla)}
 .agenda__intro p{margin-top:1.2rem;color:var(--marfil-3);max-width:34rem}
-.agenda__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,5rem);max-width:90rem;margin:0 auto;position:relative}
+.agenda__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,5rem);max-width:90rem;margin:0 auto;position:relative;isolation:isolate}
 .formulario{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem;align-content:start}
 .campo{display:flex;flex-direction:column;gap:.45rem}
 .campo--ancho{grid-column:1/-1}
