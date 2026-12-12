@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" data-slug="rednet-ondas-luz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<!-- Efecto Rednet: Ondas de luz violeta.
+     Canvas 2D propio, sin librerías. Es la versión web del clip de video de stock
+     "03-ondas-de-luz-violeta" (mismo dibujo, hecho con HyperFrames). Todo el movimiento es
+     periódico (ciclo de 10 s), así que también sirve como loop perfecto. -->
+<style>
+html,body{margin:0;height:100%;background:#050310;color:#fff;font-family:Geist,system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hero{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:72px clamp(24px,8%,120px) 28px;pointer-events:none;transition:opacity .4s}
+.hero small{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hero h1{font-size:clamp(34px,6vw,84px);line-height:.98;letter-spacing:-.04em;margin:14px 0 0;font-weight:700;max-width:13ch;text-wrap:balance}
+.hero p{max-width:460px;margin:18px 0 0;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(255,255,255,.88)}
+.hero .cta{margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero .cta span{display:inline-block;background:#fff;color:#111;font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px}
+.hero .cta em{font-style:normal;font-weight:600;font-size:15px}
+
+.modo{position:fixed;z-index:3;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(0,0,0,.45);padding:4px;border-radius:999px;backdrop-filter:blur(6px)}
+.modo button{all:unset;cursor:pointer;white-space:nowrap;font:500 12px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:9px 13px;border-radius:999px;color:#ddd}
+.modo button[aria-pressed=true]{background:#fff;color:#111}
+.modo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.libre .hero{opacity:0}
+@media (max-width:700px){.hero{padding:64px 24px 24px}.hero p{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="hero"><small>Canvas propio · sin librerías</small>
+  <h1>Tecnología con elegancia</h1>
+  <p>Cientos de hilos de luz que ondulan en degradé violeta a cian. El mouse cambia la amplitud.</p>
+  <div class="cta"><span>Cotizar mi web</span><em>Ver proyectos →</em></div>
+</div>
+<div class="modo" role="group" aria-label="Vista">
+  <button type="button" data-m="texto" aria-pressed="true">Con texto</button>
+  <button type="button" data-m="libre" aria-pressed="false">Solo fondo</button>
+</div>
+<script>
+(function(){
+const T=10, TAU=Math.PI*2; let W=1920, H=1080;
+const cv=document.getElementById('c'), c=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=matchMedia('(max-width:700px)').matches;
+resizeEarly();
+function resizeEarly(){const w=innerWidth,h=innerHeight;if(w>=h){H=1080;W=1080*w/h;}else{W=720;H=720*h/w;}}
+let s=33; function rnd(){s=(s*1664525+1013904223)%4294967296;return s/4294967296;}
+// mouse: mx,my en -1..1 (suavizado); px,py en coordenadas del lienzo virtual 1920x1080
+let mx=0,my=0,tmx=0,tmy=0,px=-9999,py=-9999,scale=1,ox=0,oy=0;
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2), w=innerWidth, h=innerHeight;
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  // lienzo virtual con el lado corto = 1080, asi en celular vertical se ve igual de denso
+  if(w>=h){H=1080;W=1080*w/h;}else{W=720;H=720*h/w;}
+  scale=w/W; ox=0; oy=0;
+  c.setTransform(dpr*scale,0,0,dpr*scale,dpr*ox,dpr*oy);
+}
+addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;px=(e.clientX-ox)/scale;py=(e.clientY-oy)/scale;});
+addEventListener('pointerleave',()=>{tmx=0;tmy=0;px=-9999;py=-9999;});
+
+function draw(t){
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#120827');g.addColorStop(1,'#050310');c.fillStyle=g;c.fillRect(-W,-H,W*3,H*3);
+  c.globalCompositeOperation='lighter';
+  const L=small?32:46, amp=170*(1+my*0.35), step=small?18:12;
+  for(let k=0;k<L;k++){const u=k/(L-1);
+    const hue=270-110*u;
+    c.strokeStyle='hsla('+hue.toFixed(1)+',90%,62%,'+(0.18+0.25*Math.sin(Math.PI*u)).toFixed(3)+')';
+    c.lineWidth=1.6;c.beginPath();
+    for(let x=-W*0.6;x<=W*1.6;x+=step){const X=x/W;
+      const y=H*0.5+Math.sin(TAU*(X*1.2)+TAU*t/T+u*2.2+mx*0.8)*amp*Math.sin(Math.PI*Math.min(Math.max(X,0),1)+0.2)+Math.sin(TAU*(X*2.3)-TAU*2*t/T+u*4)*60+(u-0.5)*220;
+      x<=-W*0.6?c.moveTo(x,y):c.lineTo(x,y);}
+    c.stroke();}
+  c.globalCompositeOperation='source-over';
+}
+resize();
+function frame(now){
+  mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
+  const t=reduce?2.5:((now||0)/1000)%T;
+  c.save(); draw(t); c.restore();
+  if(!reduce) requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{resize(); if(reduce) frame(0);});
+document.querySelectorAll('.modo button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.body.classList.toggle('libre',b.dataset.m==='libre');
+}));
+requestAnimationFrame(frame);
+})();
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

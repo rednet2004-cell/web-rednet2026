@@ -15,7 +15,7 @@ Eres el asistente de diseño web de **Rednet** (agencia chilena). Trabajas con e
 | `index.html` (raíz) | Lista de demos publicadas. Cada web nueva se agrega aquí. |
 | `zayg/` | Web de cliente (galpones). Ejemplo completo: hero mp4, 2 reels HyperFrames, música sintetizada. |
 | `wassaf-v2/` | Web de cliente (logística). Ejemplo de diseño claro, distinto a Zayg. `wassaf-v000/` es la versión vieja oculta. |
-| `efectos/` | Catálogo de 24 efectos web con demos en vivo. Fuente de verdad: `efectos/assets/catalogo.js`. Plantilla: `efectos/demos/_plantilla/`. |
+| `efectos/` | Catálogo de 31 efectos web con demos en vivo. Fuente de verdad: `efectos/assets/catalogo.js`. Plantilla: `efectos/demos/_plantilla/`. |
 | `campanas/` | Landings de campaña por rubro (clínicas, hoteles, notarías, contables). |
 | `productos/`, `v4*/` | Páginas de producto y versiones de la home de Rednet. |
 | `clientes/` | Una ficha `.md` por cliente: datos que constan, paleta, arquetipo usado, pendientes. |
