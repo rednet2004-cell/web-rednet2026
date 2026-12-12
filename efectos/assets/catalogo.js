@@ -27,6 +27,7 @@
 */
 
 window.CATEGORIAS = [
+  { id: 'rednet', nombre: 'Efectos Rednet', breve: 'Rednet', desc: 'Efectos propios de Rednet, escritos desde cero: se pueden usar en webs y videos de clientes sin pagar licencias.' },
   { id: 'fondos', nombre: 'Fondos interactivos', breve: 'Fondos', desc: 'Lo que va detrás del hero: shaders, partículas, auroras y grillas que responden al mouse.' },
   { id: 'scroll', nombre: 'Efectos de scroll y texto', breve: 'Scroll y texto', desc: 'Títulos que aparecen, textos que se pintan, secciones que se fijan y galerías que avanzan con la rueda.' },
   { id: 'ui', nombre: 'Componentes UI 3D y hover', breve: 'UI y hover', desc: 'Tarjetas con inclinación, botones magnéticos, bordes de luz y detalles que premian el mouse.' },
@@ -34,6 +35,13 @@ window.CATEGORIAS = [
 ];
 
 window.EFECTOS = [
+  /* ───────── EFECTOS REDNET ───────── */
+  { slug: 'rednet-nubes', nombre: 'Nubes en ventana de avión', categoria: 'rednet', libreria: 'WebGL puro (GLSL)', estilo: 'Estilo Aceternity',
+    fuente: { texto: 'Inspirado en Aceternity: Plane Window Hero', url: 'https://ui.aceternity.com/' },
+    resumen: 'Cielo azul con tres capas de nubes iluminadas que pasan a distinta velocidad, vistas por la ventana de un avión que se mece. El mouse inclina la vista. Trae botón para verlo a pantalla completa, sin ventana.',
+    usar: 'Turismo, viajes, aerolíneas, logística, o cualquier hero claro que quiera transmitir "despegar". Código propio de Rednet (no copia el de Aceternity), libre para clientes. También existe en video: clips 13-nubes del catálogo de videos.',
+    peso: 'medio', movil: true, etiquetas: ['nubes', 'cielo', 'avion', 'ventana', 'shader', 'glsl', 'viajes', 'hero', 'rednet'], agregado: '2026-12-12' },
+
   /* ───────── FONDOS ───────── */
   { slug: 'vanta', nombre: 'Vanta.js: 8 fondos animados', categoria: 'fondos', libreria: 'Vanta.js + Three.js r134',
     fuente: { texto: 'vantajs.com', url: 'https://www.vantajs.com/' },
