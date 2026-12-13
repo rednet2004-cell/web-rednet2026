@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-card-flip-reveal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "card-flip-reveal" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f3f0ea;display:flex;align-items:center;justify-content:center;gap:40px;perspective:1600px}
+.fc{position:relative;width:320px;height:400px;transform-style:preserve-3d}
+.fc>div{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-sizing:border-box;padding:30px}
+.fr{background:#fff;border:1px solid #e3ddd2;color:#1a1814;box-shadow:0 20px 50px rgba(30,20,10,.12)}
+.fr .ic{width:56px;height:56px;border-radius:14px;background:#ff5a3c}
+.fr h4{font:650 30px/1.1 Geist,sans-serif;letter-spacing:-.02em;margin:26px 0 12px}
+.fr i{display:block;height:12px;border-radius:6px;background:#e9e4da;margin-top:12px}
+.bk{transform:rotateY(180deg);background:#17161a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.bk b{font:700 92px/.9 Geist,sans-serif;letter-spacing:-.05em;color:#ffb199;white-space:nowrap}
+.bk span{font:400 22px/1.3 Geist,sans-serif;opacity:.8;margin-top:14px}
+.sh{position:absolute;inset:0;border-radius:24px;pointer-events:none;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: card-flip-reveal
+
+var D=[['Reservas en línea','+38 %','más reservas'],['Respuesta automática','2 min','tiempo de respuesta'],['Pagos integrados','x3','pagos al mes']];
+var html='<div class="sc">'+D.map(function(d,i){return '<div class="fc"><div class="fr"><div class="ic" style="filter:hue-rotate('+(i*70)+'deg)"></div><h4>'+d[0]+'</h4><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div><div class="bk"><b>'+d[1]+'</b><span>'+d[2]+' (dato de ejemplo)</span></div><div class="sh"></div></div>'}).join('')+'</div>';
+VS.shot({variantes:[{nombre:'card-flip-reveal',etiqueta:'',dur:5,quieto:1.45,html:html,
+ init:function(f){return {c:VS.$$('.fc',f),s:VS.$$('.sh',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.sc.style.opacity=VS.fade(t,5,.35);
+  c.c.forEach(function(el,i){
+   var a=.9+i*.4, pre=VS.prog(t,a,a+.13), sp=VS.spring(t-a-.13,95,.5);
+   var ang=t<a+.13?-8*Math.sin(pre*Math.PI/2):sp*180-8*(1-Math.min(1,(t-a-.13)*6));
+   var lift=Math.sin(VS.clamp(sp)*Math.PI)*-30;
+   el.style.transform='translateY('+lift+'px) rotateY('+ang+'deg)';
+   var e=Math.abs(Math.sin(ang*Math.PI/180)), x=50+50*Math.cos(ang*Math.PI/180);
+   c.s[i].style.background='linear-gradient(90deg,transparent '+(x-25)+'%,rgba(255,255,255,'+(e*.55)+') '+x+'%,transparent '+(x+25)+'%)';
+   c.s[i].style.transform='rotateY('+(ang>90?180:0)+'deg)';
+  });
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -24,6 +24,14 @@
     movil       true si funciona bien en celular
     etiquetas   palabras para el buscador
     agregado    fecha AAAA-MM-DD (los que se sumen después de la primera tanda muestran "Nuevo" por 30 días)
+
+  Campos extra de la categoría "video" (shots de video-shotcraft):
+    shot        nombre exacto del shot en el skill, para pedirlo: "usa el shot X de video-shotcraft"
+    variantes   (opcional) nombres de las variantes del shot que trae la demo (selector arriba)
+    vsCategoria id de la categoría original del skill (ver VS_CATEGORIAS)
+    enVideo     para qué sirve dentro de un video (apertura, énfasis, cierre…)
+    produccion  'Video / Remotion': en producción se genera con el skill, no es un efecto web
+    aproximada  (opcional) true si la demo HTML es una versión simplificada (audio, ritmo, etc.)
 */
 
 window.CATEGORIAS = [
@@ -31,8 +39,26 @@ window.CATEGORIAS = [
   { id: 'fondos', nombre: 'Fondos interactivos', breve: 'Fondos', desc: 'Lo que va detrás del hero: shaders, partículas, auroras y grillas que responden al mouse.' },
   { id: 'scroll', nombre: 'Efectos de scroll y texto', breve: 'Scroll y texto', desc: 'Títulos que aparecen, textos que se pintan, secciones que se fijan y galerías que avanzan con la rueda.' },
   { id: 'ui', nombre: 'Componentes UI 3D y hover', breve: 'UI y hover', desc: 'Tarjetas con inclinación, botones magnéticos, bordes de luz y detalles que premian el mouse.' },
-  { id: '3d', nombre: 'Escenas y objetos 3D', breve: 'Escenas 3D', desc: 'Three.js y React Three Fiber: vidrio, globos, recorridos de cámara e imágenes con distorsión.' }
+  { id: '3d', nombre: 'Escenas y objetos 3D', breve: 'Escenas 3D', desc: 'Three.js y React Three Fiber: vidrio, globos, recorridos de cámara e imágenes con distorsión.' },
+  { id: 'video', nombre: 'Video / Motion (video-shotcraft)', breve: 'Video / Motion', desc: 'Shots para videos de producto del skill video-shotcraft. La demo es HTML liviano hecho desde cero que imita el movimiento; en producción el shot se genera con el skill (Remotion), no es un efecto web.' }
 ];
+
+/* Categorías originales de video-shotcraft (filtro secundario dentro de "Video / Motion") */
+window.VS_CATEGORIAS = [
+  { id: 'opening', nombre: 'Opening & Brand', es: 'Apertura y marca' },
+  { id: 'camera', nombre: 'Camera & Space', es: 'Cámara y espacio' },
+  { id: 'transition', nombre: 'Transitions', es: 'Transiciones' },
+  { id: 'typography', nombre: 'Typography & Title Cards', es: 'Tipografía' },
+  { id: 'ui-entrance', nombre: 'UI Entrance & Showcase', es: 'Entrada de UI' },
+  { id: 'interaction', nombre: 'Interaction & Feature Demo', es: 'Interacción' },
+  { id: 'data', nombre: 'Data & Metrics', es: 'Datos' },
+  { id: 'effects', nombre: 'Light & Emphasis', es: 'Luz y énfasis' },
+  { id: 'rhythm', nombre: 'Rhythm & Montage', es: 'Ritmo' },
+  { id: 'outro', nombre: 'Outro', es: 'Cierre' }
+];
+
+/* enlace a la receta de un shot en el repo de video-shotcraft */
+function VSF(r){ return { texto: 'video-shotcraft (Apache-2.0) · receta ' + r.split('/').pop().replace('.md', ''), url: 'https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/' + r }; }
 
 window.EFECTOS = [
   /* ───────── EFECTOS REDNET ───────── */
@@ -199,7 +225,98 @@ window.EFECTOS = [
     fuente: { texto: 'Codrops / AmbientCanvasBackgrounds', url: 'https://github.com/codrops/AmbientCanvasBackgrounds' },
     resumen: 'Cinco fondos de partículas y rayos con ruido simplex y brillo: Swirl, Pipeline, Shift, Coalesce y Aurora. Cambia entre ellos arriba.',
     usar: 'Hero oscuro con mucha vida (tecnología, seguridad, hosting). Ya se usó Swirl adaptado en el hero de Web Guardian. LICENCIA: libre en proyectos personales o comerciales adaptado; NO republicar ni vender el paquete tal cual; mención y enlace si se publica algo gratuito derivado. Detalle en demos/codrops-ambient/LICENCIA.md.',
-    peso: 'medio', movil: true, etiquetas: ['codrops', 'swirl', 'pipeline', 'shift', 'coalesce', 'aurora', 'canvas', 'simplex', 'particulas', 'hero'], agregado: '2026-12-06' }
+    peso: 'medio', movil: true, etiquetas: ['codrops', 'swirl', 'pipeline', 'shift', 'coalesce', 'aurora', 'canvas', 'simplex', 'particulas', 'hero'], agregado: '2026-12-06' },
+  /* ───────── VIDEO / MOTION (video-shotcraft) · Transitions ───────── */
+  { slug: 'vs-transition-bottom-push-stack-wipe', nombre: 'Capítulos que empujan desde abajo', categoria: 'video', vsCategoria: 'transition', shot: 'bottom-push-stack-wipe', produccion: 'Video / Remotion', libreria: 'CSS + JS (demo propia)',
+    fuente: VSF('transition/bottom-push-stack-wipe.md'),
+    resumen: 'Cada capítulo entra desde abajo con su propio color y empuja fuera al anterior, como hojas que se apilan.',
+    usar: 'Videos con varios puntos de venta, uno por capítulo y un color por capítulo.',
+    enVideo: 'Cambio de capítulo con ritmo de "pasar página" a lo largo de todo el video.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'capitulos', 'empuje', 'color', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-card-flip-reveal', nombre: 'Tarjetas que giran y muestran el resultado', categoria: 'video', vsCategoria: 'transition', shot: 'card-flip-reveal', produccion: 'Video / Remotion', libreria: 'CSS 3D + JS (demo propia)',
+    fuente: VSF('transition/card-flip-reveal.md'),
+    resumen: 'Una fila de tarjetas de funciones gira 180° una tras otra; al reverso aparece una cifra grande. Un brillo cruza el canto al girar.',
+    usar: 'Contar "función → resultado": cada servicio con su número.',
+    enVideo: 'Pasar de lo que hace el producto a lo que logra, tarjeta por tarjeta.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'tarjetas', 'giro', 'flip', '3d', 'cifras', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-card-flock-tumble', nombre: 'Bandada de tarjetas que explota en una palabra', categoria: 'video', vsCategoria: 'transition', shot: 'card-flock-tumble', produccion: 'Video / Remotion', libreria: 'CSS 3D + filtro SVG (demo propia)',
+    fuente: VSF('transition/card-flock-tumble.md'),
+    resumen: 'Tres pantallas llegan girando en 3D y quedan en escalera; se succionan al centro, sale un anillo de humo y cruza una palabra gigante.',
+    usar: 'Clímax de un video oscuro: varias pantallas que se resumen en un lema.',
+    enVideo: 'Punto alto de energía: de "muchas funciones" a una sola frase de marca.',
+    peso: 'medio', movil: true, etiquetas: ['transicion', 'tarjetas', '3d', 'humo', 'lema', 'oscuro', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-circle-match-iris', nombre: 'Iris que empalma dos círculos', categoria: 'video', vsCategoria: 'transition', shot: 'circle-match-iris', produccion: 'Video / Remotion', libreria: 'CSS clip-path + JS (demo propia)',
+    fuente: VSF('transition/circle-match-iris.md'),
+    resumen: 'Un círculo se abre desde un avatar y deja ver la escena nueva, donde un gráfico de dona nace exactamente del mismo círculo.',
+    usar: 'Unir dos escenas que tienen algo redondo: avatar, ícono, botón, gráfico circular.',
+    enVideo: 'Transición con sentido: el ojo sigue el círculo y no nota el cambio de escena.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'iris', 'circulo', 'dona', 'grafico', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-gradient-transition', nombre: 'Fondo que pasa por tres degradados', categoria: 'video', vsCategoria: 'transition', shot: 'gradient-transition', produccion: 'Video / Remotion', libreria: 'CSS (degradados) + JS',
+    fuente: VSF('transition/gradient-transition.md'),
+    resumen: 'El fondo cambia suave de degradado lineal a radial y a cónico; ángulo, centro y colores se mueven sin saltos.',
+    usar: 'Fondos de tarjetas de texto que no deben verse quietos.',
+    enVideo: 'Capa de fondo "viva" bajo títulos o entre secciones.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'degradado', 'fondo', 'color', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-line-carry-transition', nombre: 'Línea que lleva a la escena siguiente', categoria: 'video', vsCategoria: 'transition', shot: 'line-carry-transition', produccion: 'Video / Remotion', libreria: 'SVG + JS (demo propia)',
+    fuente: VSF('transition/line-carry-transition.md'),
+    resumen: 'Una barra de progreso se llena, sigue de largo fuera de la tarjeta, la cámara la acompaña y la línea dibuja el marco de la escena nueva. Sin cortes.',
+    usar: 'Pasar de "procesando" a "listo" o unir dos escenas con una línea en común.',
+    enVideo: 'Transición insignia del video, de una sola toma.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'linea', 'progreso', 'svg', 'camara', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-mosaic-reframe', nombre: 'Mosaico que cambia de diseño', categoria: 'video', vsCategoria: 'transition', shot: 'mosaic-reframe', produccion: 'Video / Remotion', libreria: 'CSS + JS (demo propia)',
+    fuente: VSF('transition/mosaic-reframe.md'),
+    resumen: 'Doce mosaicos pasan de grilla a mosaico destacado y a cascada diagonal; cada uno con un pequeño desfase.',
+    usar: 'Portafolios, catálogos, galerías de plantillas o de fotos.',
+    enVideo: 'Mostrar el mismo contenido de varias formas sin cortar.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'mosaico', 'grilla', 'galeria', 'layout', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-page-turn-transitions', nombre: 'Puertas que se abren a la página nueva', categoria: 'video', vsCategoria: 'transition', shot: 'page-turn-transitions', variantes: ['barn-door-split'], produccion: 'Video / Remotion', libreria: 'CSS 3D + JS (demo propia)',
+    fuente: VSF('transition/page-turn-transitions.md'),
+    resumen: 'La página actual se parte al medio y las dos mitades se abren como puertas; detrás aparece la página nueva.',
+    usar: 'Cambio entre dos bloques grandes del video, con algo de ceremonia.',
+    enVideo: 'Cambio de capítulo ("damos vuelta la página").',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'puertas', 'pagina', 'capitulo', '3d', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-print-texture-transitions', nombre: 'Mancha de tinta que cubre la escena', categoria: 'video', vsCategoria: 'transition', shot: 'print-texture-transitions', variantes: ['ink-bleed-reveal'], produccion: 'Video / Remotion', libreria: 'CSS + filtro SVG (demo propia)',
+    fuente: VSF('transition/print-texture-transitions.md'),
+    resumen: 'Manchas de tinta de borde fibroso se expanden sobre papel hasta cubrir todo; ahí aparece la escena nueva.',
+    usar: 'Marcas con estética de papel, imprenta o artesanal.',
+    enVideo: 'Transición con textura de papel y tinta entre dos escenas.',
+    peso: 'medio', movil: true, etiquetas: ['transicion', 'tinta', 'papel', 'imprenta', 'mancha', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-shot-transitions', nombre: 'Tres formas de unir tomas', categoria: 'video', vsCategoria: 'transition', shot: 'shot-transitions', variantes: ['flash-cut', 'whip-pan', 'mask-wipe'], produccion: 'Video / Remotion', libreria: 'CSS + JS + filtro SVG (demo propia)',
+    fuente: VSF('transition/shot-transitions.md'),
+    resumen: 'Destello: la cámara empuja y un flash blanco tapa el corte. Barrido: la toma se va de lado con desenfoque y frena suave. Portal: una tarjeta crece hasta ser la pantalla y la escena nueva nace adentro.',
+    usar: 'Cualquier unión entre dos tomas; elige la variante según la energía.',
+    enVideo: 'Unir tomas sin corte seco: destello para pasar al detalle, barrido para ritmo rápido, portal para "entrar" a una función.',
+    peso: 'medio', movil: true, etiquetas: ['transicion', 'flash', 'barrido', 'whip', 'portal', 'corte', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-tear-streak-transitions', nombre: 'Falla digital que rasga la pantalla', categoria: 'video', vsCategoria: 'transition', shot: 'tear-streak-transitions', variantes: ['glitch-displace'], produccion: 'Video / Remotion', libreria: 'CSS + JS (demo propia)',
+    fuente: VSF('transition/tear-streak-transitions.md'),
+    resumen: 'La pantalla se divide en 16 franjas que se desplazan y tiemblan con separación de color; en medio del ruido cambia a la versión nueva.',
+    usar: 'Tecnología, ciberseguridad, "antes y después" con energía alta.',
+    enVideo: 'Cambio de alta energía con estética de falla digital.',
+    peso: 'medio', movil: true, etiquetas: ['transicion', 'glitch', 'falla', 'franjas', 'rgb', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-transition-hidden-cut', nombre: 'Cortes escondidos', categoria: 'video', vsCategoria: 'transition', shot: 'transition-hidden-cut', variantes: ['invisible-cut', 'versus-slam', 'light-leak-burn'], produccion: 'Video / Remotion', libreria: 'CSS + JS (demo propia)',
+    fuente: VSF('transition/transition-hidden-cut.md'),
+    resumen: 'Corte oculto: un objeto oscuro pasa pegado a la cámara y tapa el cambio. Choque: dos paneles chocan con flash y sello "VS". Fuga de luz: una luz cálida cruza y el corte ocurre en su punto más brillante.',
+    usar: 'Cuando el cambio de escena no se debe notar, o para comparar dos opciones.',
+    enVideo: 'Esconder el corte detrás de un objeto, un golpe o un destello cálido.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'corte', 'oculto', 'versus', 'comparacion', 'luz', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-transition-travel', nombre: 'Entrar por dentro de una letra', categoria: 'video', vsCategoria: 'transition', shot: 'transition-travel', produccion: 'Video / Remotion', libreria: 'SVG (máscara) + JS',
+    fuente: VSF('transition/transition-travel.md'),
+    resumen: 'Un título gigante deja ver la escena siguiente dentro de sus letras; la cámara acelera hacia una letra y atraviesa el trazo.',
+    usar: 'Pasar de un título de capítulo a su contenido.',
+    enVideo: 'Cambio de escena "a través" del título.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'tipografia', 'mascara', 'zoom', 'letra', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-white-flash-logo-simplify-cut', nombre: 'Logo metálico que se vuelve plano', categoria: 'video', vsCategoria: 'transition', shot: 'white-flash-logo-simplify-cut', produccion: 'Video / Remotion', libreria: 'CSS + JS (demo propia)',
+    fuente: VSF('transition/white-flash-logo-simplify-cut.md'),
+    resumen: 'Un logotipo con brillo de metal líquido se carga, estalla en un destello blanco y, al bajar la luz, queda la versión plana.',
+    usar: 'Cierre de un bloque de marca antes del mensaje formal.',
+    enVideo: 'Pasar del logo vistoso al logo limpio de cierre.',
+    peso: 'liviano', movil: true, etiquetas: ['transicion', 'logo', 'flash', 'metal', 'marca', 'video', 'remotion'], agregado: '2026-12-13' },
+  { slug: 'vs-transition-wipe-transitions', nombre: 'Persiana de láminas 3D', categoria: 'video', vsCategoria: 'transition', shot: 'wipe-transitions', variantes: ['blinds-slice'], produccion: 'Video / Remotion', libreria: 'CSS 3D + JS (demo propia)',
+    fuente: VSF('transition/wipe-transitions.md'),
+    resumen: 'Doce láminas verticales giran en ola, cada vez más rápido; al frente la página A, al reverso la página B, con luz y sombra según el ángulo.',
+    usar: 'Transición genérica que sirve en cualquier composición.',
+    enVideo: 'Cambiar de página con sensación de avance horizontal.',
+    peso: 'medio', movil: true, etiquetas: ['transicion', 'persiana', 'laminas', 'wipe', '3d', 'video', 'remotion'], agregado: '2026-12-13' }
 ];
 
 /* Sitios y librerías de referencia. tipo: "libreria" (se instala) | "galeria" (se copia/adapta) | "editor" (se diseña y se incrusta) */
@@ -216,5 +333,6 @@ window.FUENTES = [
   { nombre: 'Shadertoy', url: 'https://www.shadertoy.com/', tipo: 'galeria', licencia: 'Por defecto CC BY-NC-SA (no comercial)', para: 'Inspiración de shaders. Para clientes, escribir uno propio o pedir permiso al autor.' },
   { nombre: 'Codrops (Ambient Canvas Backgrounds)', url: 'https://github.com/codrops/AmbientCanvasBackgrounds', tipo: 'galeria', licencia: 'Libre adaptado en proyectos propios/comerciales; no redistribuir tal cual', para: 'Cinco fondos canvas con ruido simplex; Swirl ya adaptado en Web Guardian.' },
   { nombre: 'Spline', url: 'https://spline.design/', tipo: 'editor', licencia: 'Freemium', para: '3D diseñado a mano en un editor visual y pegado en la web con un componente.' },
+  { nombre: 'video-shotcraft', url: 'https://github.com/Vincentwei1021/video-shotcraft', tipo: 'libreria', licencia: 'Apache-2.0 (mantener aviso de licencia y atribución)', para: 'Skill de Claude Code que arma videos de producto con Remotion: 150 shots de cámara, transiciones, tipografía y UI. Las demos de "Video / Motion" lo imitan desde cero.' },
   { nombre: 'Unicorn Studio', url: 'https://www.unicorn.studio/', tipo: 'editor', licencia: 'Freemium', para: 'Efectos WebGL sobre imágenes y texto sin programar; se exporta como script.' }
 ];

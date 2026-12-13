@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-print-texture-transitions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "print-texture-transitions" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efe6d6}
+.ink{position:absolute;inset:-40px;filter:url(#vs-ink)}
+.ink i{position:absolute;border-radius:50%;background:#1d2340;will-change:transform}
+.pb{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f3eadb;opacity:0}
+.pb small{font:500 18px/1 "Geist Mono",monospace;letter-spacing:.16em;color:#ffb199}
+.pb h2{font:700 112px/.95 Geist,sans-serif;letter-spacing:-.05em;margin:18px 0 14px}
+.pb p{font:400 24px/1.4 Geist,sans-serif;color:#b9bdd6;margin:0}
+.paper{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: print-texture-transitions
+
+var A=VS.ui({tema:'arena',titulo:'cuaderno.app',h:'Borrador',tipo:'lista'});
+// manchas de tinta: centro (x,y), radio final y retraso
+var BL=[[420,330,520,0],[780,420,480,.12],[600,180,420,.2],[1050,250,420,.3],[230,560,380,.28],[1000,620,400,.38],[120,140,340,.45],[1240,90,320,.5],[640,700,360,.42]];
+var html='<div class="sc"><svg width="0" height="0" style="position:absolute"><filter id="vs-ink" x="-10%" y="-10%" width="120%" height="120%">'
+  +'<feTurbulence type="fractalNoise" baseFrequency=".018 .05" numOctaves="3" seed="4" result="n"/>'
+  +'<feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter></svg>'
+  +'<div class="pa" style="position:absolute;inset:0">'+A+'</div><div class="ink">'+BL.map(function(){return '<i></i>'}).join('')+'</div>'
+  +'<div class="pb" id="pb"><small>CAPÍTULO 2</small><h2>Tinta nueva</h2><p>La escena siguiente aparece cuando la tinta cubre todo.</p></div><div class="paper"></div></div>';
+VS.shot({variantes:[{nombre:'print-texture-transitions · ink-bleed-reveal',etiqueta:'',dur:4.8,quieto:1.7,html:html,
+ init:function(f){return {i:VS.$$('.ink i',f),pb:VS.$('#pb',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.i.forEach(function(el,k){
+   var b=BL[k], p=VS.ease.outC(VS.prog(t,1+b[3],2.6+b[3])), r=b[2]*1.25*p;
+   el.style.cssText='left:'+(b[0]+40-r)+'px;top:'+(b[1]+40-r)+'px;width:'+(2*r)+'px;height:'+(2*r)+'px';
+  });
+  var pb=VS.ease.outC(VS.prog(t,2.6,3.4));c.pb.style.opacity=pb;c.pb.style.transform='translateY('+(1-pb)*20+'px)';
+  c.sc.style.opacity=VS.fade(t,4.8,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-wipe-transitions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "wipe-transitions" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#120d0a}
+.base{position:absolute;inset:0}
+.bl{position:absolute;top:0;bottom:0;perspective:1900px}
+.lf{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.fc{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc .in{position:absolute;top:0;width:1280px;height:720px}
+.fc.bk{transform:rotateY(180deg)}
+.fc .sh{position:absolute;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: wipe-transitions
+
+var N=12,SW=1280/N,
+    A=VS.ui({tema:'claro',titulo:'pagina-a.app',h:'Página A'}),
+    B=VS.ui({tema:'arena',titulo:'pagina-b.app',h:'Página B',tipo:'lista'});
+var html='<div class="sc"><div class="base" id="pa">'+A+'</div><div class="base" id="pb" style="visibility:hidden">'+B+'</div>';
+for(var i=0;i<N;i++)html+='<div class="bl" style="left:'+(i*SW)+'px;width:'+SW+'px;perspective-origin:'+(640-i*SW)+'px 50%"><div class="lf">'
+  +'<div class="fc"><div class="in" style="left:'+(-i*SW)+'px">'+A+'</div><div class="sh"></div></div>'
+  +'<div class="fc bk"><div class="in" style="left:'+(-i*SW)+'px">'+B+'</div><div class="sh"></div></div></div></div>';
+html+='</div>';
+// cada lámina arranca con un retraso que se acorta (la ola acelera) y gira con un resorte
+function start(i){return .8+.93*Math.pow(i/(N-1),.78)}
+VS.shot({variantes:[{nombre:'wipe-transitions · blinds-slice',etiqueta:'',dur:4.6,quieto:1.45,html:html,
+ init:function(f){return {bl:VS.$$('.bl',f),lf:VS.$$('.lf',f),sh:VS.$$('.sh',f),pa:VS.$('#pa',f),pb:VS.$('#pb',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var done=t>start(N-1)+1.3, pre=t<start(0);
+  c.pa.style.visibility=pre?'visible':'hidden';c.pb.style.visibility=done?'visible':'hidden';
+  c.lf.forEach(function(el,i){
+   c.bl[i].style.visibility=(pre||done)?'hidden':'visible';
+   var th=180*VS.spring(t-start(i),75,.6), s=Math.abs(Math.sin(th*Math.PI/180));
+   el.style.transform='rotateY('+th+'deg)';
+   // cara que se aleja de la luz se oscurece; un brillo cruza cerca de 35°
+   var hl=Math.max(0,1-Math.abs(th-35)/20)*.35;
+   c.sh[i*2].style.background='linear-gradient(90deg,rgba(0,0,0,'+(.5*s)+'),rgba(0,0,0,'+(.2*s)+')),rgba(255,240,220,'+hl+')';
+   c.sh[i*2+1].style.background='linear-gradient(-90deg,rgba(0,0,0,'+(.5*s)+'),rgba(0,0,0,'+(.2*s)+'))';
+  });
+  c.sc.style.opacity=VS.fade(t,4.6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

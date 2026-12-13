@@ -21,3 +21,8 @@ La demo `r3f-escena` se compila desde `fuentes/r3f-escena/app.jsx` (comando en l
 
 ## Efectos Rednet en canvas (versión web de clips de video)
 `rednet-plexus`, `rednet-globo-datos`, `rednet-ondas-luz`, `rednet-grafico-financiero` y `rednet-bokeh-dorado` son Canvas 2D propio, sin librerías. Son el mismo dibujo que los clips de video de stock hechos con HyperFrames (ciclo de 10 s, movimiento periódico = loop perfecto). El lienzo virtual tiene el lado corto fijo (1080 en horizontal, 720 en vertical) para que se vean igual de densos en celular; `prefers-reduced-motion` deja un cuadro fijo.
+
+## Video / Motion (video-shotcraft)
+Categoría `video`: una demo por tarjeta de [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache-2.0), en `demos/vs-<categoria>-<tarjeta>/`. En producción el shot se genera con el skill (Remotion); la demo es HTML propio que imita el movimiento, sin copiar código del repo.
+- Motor común: `assets/vs.js` + `assets/vs.css` (lienzo 1280×720 escalado, loop, pausa/repetir, selector de variantes, cuadro fijo con `prefers-reduced-motion`, `VS.ui()` para pantallas de muestra neutras).
+- Ficha: campos extra `shot`, `variantes`, `vsCategoria`, `enVideo`, `produccion`, `aproximada` (ver cabecera de `catalogo.js`). El índice suma un filtro secundario con las categorías del skill.

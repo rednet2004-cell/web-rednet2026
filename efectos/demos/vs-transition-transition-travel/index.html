@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-transition-travel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "transition-travel" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000}
+.bg{position:absolute;inset:0;will-change:transform}
+.ov{position:absolute;left:0;top:0;width:1280px;height:720px;will-change:transform}
+.ov svg{display:block}
+.cap{position:absolute;left:0;right:0;top:120px;text-align:center;font:500 18px/1 "Geist Mono",monospace;letter-spacing:.2em;color:#8b867e}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: transition-travel
+
+// el título gigante es una ventana: dentro de sus letras se ve la escena B y la cámara entra por la "I"
+var B=VS.ui({tema:'noche',titulo:'capitulo-2.app',h:'Capítulo 2',tipo:'grafico',semilla:3});
+var html='<div class="sc"><div class="bg" id="bg">'+B+'</div><div class="ov" id="ov"><svg width="1280" height="720" viewBox="0 0 1280 720">'
+ +'<defs><mask id="vs-tm" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720"><rect width="1280" height="720" fill="#fff"/>'
+ +'<text id="tx" x="640" y="470" text-anchor="middle" font-family="Geist,system-ui,sans-serif" font-weight="800" font-size="330" letter-spacing="-12" fill="#000">VIAJE</text></mask></defs>'
+ +'<rect width="1280" height="720" fill="#f4f1eb" mask="url(#vs-tm)"/></svg><div class="cap" id="cap">CAPÍTULO 2</div></div></div>';
+VS.shot({variantes:[{nombre:'transition-travel',etiqueta:'',dur:5,quieto:2.05,html:html,
+ init:function(f){
+  var tx=VS.$('#tx',f),o={x:560,y:360};
+  try{var b=tx.getExtentOfChar(1);o={x:b.x+b.width/2,y:b.y+b.height*.62}}catch(e){} // centro del trazo de la "I"
+  return {ov:VS.$('#ov',f),bg:VS.$('#bg',f),cap:VS.$('#cap',f),o:o,sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var intro=VS.ease.outC(VS.prog(t,0,.9));
+  var dive=VS.ease.inExpo(VS.prog(t,1.4,2.6));                       // la cámara acelera hacia la letra
+  var s=(1.0+.06*VS.prog(t,0,1.4))*Math.pow(60,dive);
+  c.ov.style.transformOrigin=c.o.x+'px '+c.o.y+'px';
+  c.ov.style.transform='scale('+s+')';c.ov.style.opacity=t<2.6?1:0;
+  c.cap.style.opacity=1-VS.prog(t,1.3,1.6);
+  var bp=VS.ease.outC(VS.prog(t,1.6,3.2));
+  c.bg.style.transform='scale('+(1.35-.35*bp)+')';c.bg.style.transformOrigin=c.o.x+'px '+c.o.y+'px';
+  c.sc.style.opacity=VS.fade(t,5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

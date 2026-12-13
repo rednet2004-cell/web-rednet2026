@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-mosaic-reframe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "mosaic-reframe" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116}
+.tl{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden;will-change:transform,width,height}
+.tl span{position:absolute;left:14px;bottom:12px;font:500 14px/1 "Geist Mono",monospace;color:rgba(255,255,255,.85)}
+.lb{position:absolute;left:60px;top:34px;font:500 16px/1 "Geist Mono",monospace;letter-spacing:.12em;color:#8d8a95}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: mosaic-reframe
+
+var N=12,G=['#ff5a3c,#ffb347','#2f5bff,#7c8cff','#13a37a,#7be3b5','#c13cff,#ff7ad9','#ffcc4d,#ff8a3c','#38d6c4,#2f5bff'];
+// tres diseños: [x,y,w,h] en px dentro del área 60..1220 × 80..680
+function grid(){var r=[],w=(1160-3*20)/4,h=(600-2*20)/3;for(var i=0;i<N;i++)r.push([60+(i%4)*(w+20),80+Math.floor(i/4)*(h+20),w,h]);return r}
+function mosaic(){var r=[[60,80,560,600]],w=(580-2*20)/3,h=(600-3*20)/4;for(var i=1;i<N;i++){var k=i-1;r.push([640+(k%3)*(w+20),80+Math.floor(k/3)*(h+20),w,h])}return r}
+function diag(){var r=[];for(var i=0;i<N;i++)r.push([60+i*78,80+i*36,300,200]);return r}
+var LZ=[grid(),mosaic(),diag(),grid()],TT=[[.8,2.0],[3.2,4.4],[5.6,6.8]],NAMES=['GRILLA','MOSAICO DESTACADO','CASCADA DIAGONAL','GRILLA'];
+var html='<div class="sc"><div class="lb" id="lb"></div>';
+for(var i=0;i<N;i++)html+='<div class="tl" style="background:linear-gradient(135deg,'+G[i%6]+')"><span>'+String(i+1).padStart(2,'0')+'</span></div>';
+html+='</div>';
+VS.shot({variantes:[{nombre:'mosaic-reframe',etiqueta:'',dur:8,quieto:1.45,html:html,
+ init:function(f){return {t:VS.$$('.tl',f),lb:VS.$('#lb',f)}},
+ render:function(t,c){
+  var seg=0;for(var s=0;s<3;s++)if(t>=TT[s][0])seg=s+1;   // tramo actual (0 = antes del primer cambio)
+  c.t.forEach(function(el,i){
+   var A=LZ[0],B=LZ[0],p=0;
+   if(seg>0){A=LZ[seg-1];B=LZ[seg];p=VS.ease.inOutC(VS.prog(t,TT[seg-1][0]+i*.035,TT[seg-1][1]+i*.035))}
+   var r=A[i].map(function(v,k){return VS.lerp(v,B[i][k],p)});
+   var sc=1,op=1;
+   if(t<.8){op=VS.prog(t,i*.03,.3+i*.03);sc=.85+.15*VS.ease.outBack(VS.prog(t,i*.03,.5+i*.03))}
+   el.style.transform='translate3d('+r[0]+'px,'+r[1]+'px,0) scale('+sc+')';
+   el.style.width=r[2]+'px';el.style.height=r[3]+'px';el.style.zIndex=i;el.style.opacity=op;
+  });
+  var shown=seg;if(seg>0&&t<TT[seg-1][1])shown=seg-1;
+  c.lb.textContent=NAMES[shown];
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-circle-match-iris">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "circle-match-iris" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.a{background:#f4f1eb;color:#1a1814}
+.pf{position:absolute;left:160px;top:170px;width:560px;height:380px;background:#fff;border:1px solid #e3ddd2;border-radius:28px;box-shadow:0 30px 70px rgba(30,20,10,.12);padding:40px 44px;box-sizing:border-box}
+.av{position:absolute;left:104px;top:104px;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1c2,#ff5a3c 70%);box-shadow:0 0 0 6px #fff,0 8px 24px rgba(255,90,60,.35)}
+.pf h4{margin:150px 0 8px 0;font:650 34px/1.1 Geist,sans-serif;letter-spacing:-.02em}
+.pf i{display:block;height:12px;border-radius:6px;background:#ebe6dc;margin-top:12px}
+.b{background:#101522;color:#eef2ff}
+.dn{position:absolute;left:300px;top:240px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%}
+.b .tx{position:absolute;left:640px;top:190px;width:480px}
+.b .tx small{font:500 18px/1 "Geist Mono",monospace;color:#8d97b8;letter-spacing:.1em}
+.b .tx b{display:block;font:700 110px/.95 Geist,sans-serif;letter-spacing:-.05em;margin:16px 0}
+.b .tx p{font:400 24px/1.35 Geist,sans-serif;color:#b8c0dc;margin:0}
+.b .lg{display:flex;gap:18px;margin-top:30px;font:500 16px/1 Geist,sans-serif;color:#b8c0dc}
+.b .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: circle-match-iris
+
+var CX=104+160,CY=104+170; // centro del avatar en el cuadro
+VS.shot({variantes:[{nombre:'circle-match-iris',etiqueta:'',dur:5.5,quieto:2.25,
+ html:'<div class="sc a"><div class="pf"><div class="av"></div><h4>Camila Rojas</h4><i style="width:70%"></i><i style="width:50%"></i></div></div>'
+  +'<div class="sc b" id="b"><div class="dn" id="dn"></div><div class="tx"><small>CLIENTES ACTIVOS</small><b>72 %</b><p>Distribución por canal (datos de ejemplo).</p><div class="lg"><span><i style="background:#ff5a3c"></i>Web</span><span><i style="background:#38d6c4"></i>WhatsApp</span><span><i style="background:#7c8cff"></i>Tienda</span></div></div></div>',
+ init:function(f){var b=VS.$('#b',f),dn=VS.$('#dn',f);dn.style.left=CX+'px';dn.style.top=CY+'px';return {a:VS.$('.pf',f),av:VS.$('.av',f),b:b,dn:dn}},
+ render:function(t,c){
+  var pre=VS.prog(t,1.25,1.5), open=VS.ease.inOutC(VS.prog(t,1.5,2.75));
+  c.av.style.transform='scale('+(1-.08*Math.sin(pre*Math.PI))+')';
+  c.a.style.transform='scale('+(1+open*.25)+')';c.a.style.transformOrigin='104px 104px';
+  var r=t<1.5?0:60+open*1500;
+  c.b.style.clipPath='circle('+r+'px at '+CX+'px '+CY+'px)';
+  // la dona nace del mismo círculo del avatar (r=60) y crece a su tamaño (r=150)
+  var dr=VS.lerp(60,150,VS.ease.outC(VS.prog(t,1.5,2.4)));
+  c.dn.style.transform='scale('+(dr/150)+')';
+  var sw=VS.ease.outC(VS.prog(t,1.9,3.2))*360;
+  var a1=Math.min(sw,180),a2=Math.min(Math.max(sw-180,0),100),a3=Math.max(sw-280,0);
+  c.dn.style.background='radial-gradient(circle,#101522 54%,transparent 55%),conic-gradient(#ff5a3c 0 '+a1+'deg,#38d6c4 '+a1+'deg '+(a1+a2)+'deg,#7c8cff '+(a1+a2)+'deg '+(a1+a2+a3)+'deg,#1d2438 '+(a1+a2+a3)+'deg)';
+  var tx=VS.ease.outC(VS.prog(t,2.3,3.1));VS.$('.tx',c.b).style.cssText='opacity:'+tx+';transform:translateX('+(1-tx)*40+'px)';
+  c.b.parentNode.style.opacity=VS.fade(t,5.5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

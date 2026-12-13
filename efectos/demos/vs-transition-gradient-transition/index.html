@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-gradient-transition">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "gradient-transition" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.g{position:absolute;inset:0}
+.tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.tt small{font:500 20px/1 "Geist Mono",monospace;letter-spacing:.14em;opacity:.85}
+.tt h2{font:700 120px/.95 Geist,sans-serif;letter-spacing:-.05em;margin:18px 0 0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: gradient-transition
+
+VS.shot({variantes:[{nombre:'gradient-transition',etiqueta:'',dur:7.5,quieto:2.2,
+ html:'<div class="g" id="l"></div><div class="g" id="r"></div><div class="g" id="c"></div><div class="tt"><small id="k">LINEAR</small><h2>Fondo vivo</h2></div>',
+ init:function(f){return {l:VS.$('#l',f),r:VS.$('#r',f),c:VS.$('#c',f),k:VS.$('#k',f)}},
+ render:function(t,c){
+  var s=VS.ease.inOutSine, L=VS.lerp;
+  var a=L(120,250,s(VS.prog(t,0,2.6)));
+  c.l.style.background='linear-gradient('+a+'deg,#ff5a3c,#ffb347 '+L(45,60,s(VS.prog(t,0,2.6)))+'%,#7c3aed)';
+  var rx=L(30,70,s(VS.prog(t,1.9,4.6))),ry=L(70,35,s(VS.prog(t,1.9,4.6))),rr=L(40,85,s(VS.prog(t,1.9,4.6)));
+  c.r.style.background='radial-gradient(circle at '+rx+'% '+ry+'%,#38d6c4,#2f5bff '+rr*.5+'%,#120d2a '+rr+'%)';
+  var ca=L(0,220,s(VS.prog(t,4.1,7.2)));
+  c.c.style.background='conic-gradient(from '+ca+'deg at 50% 50%,#ff5a3c,#ffcc4d,#13a37a,#2f5bff,#c13cff,#ff5a3c)';
+  var oR=VS.prog(t,1.9,2.6),oC=VS.prog(t,4.1,4.8),back=VS.prog(t,6.9,7.5);
+  c.r.style.opacity=oR*(1-back); c.c.style.opacity=oC*(1-back);
+  c.k.textContent=t<2.25?'LINEAR':t<4.45?'RADIAL':t<7.2?'CONIC':'LINEAR';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
