@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-icon-field-colorize">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "icon-field-colorize" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116}
+.ic{position:absolute;width:54px;height:54px;border-radius:14px;display:grid;place-items:center}
+.ic i{display:block;background:#fff;opacity:.92}
+.bd{position:absolute;left:-10%;width:120%;height:90px;filter:blur(18px);opacity:0;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: icon-field-colorize
+/*META {"nombre":"Campo de íconos que se enciende","resumen":"Una grilla de íconos grises aparece de a poco hasta llenar la pantalla; tras una pausa, varias franjas de color de marca bajan muy rápido y los pintan a todos.","usar":"Mostrar todas las funciones o integraciones y \"encender\" la marca de un golpe.","enVideo":"Apertura o cierre que muestra la amplitud del producto.","etiquetas":["apertura","iconos","grilla","color","marca","funciones"]} META*/
+
+var COL=['#ff5a3c','#ffb347','#13a37a','#2f5bff','#c13cff','#38d6c4'],SH=['border-radius:50%;width:22px;height:22px','width:22px;height:22px;border-radius:5px','width:26px;height:8px;border-radius:4px','width:0;height:0;background:none!important;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:22px solid #fff'];
+var h='<div class="sc">',n=0;for(var y=0;y<8;y++)for(var x=0;x<15;x++){h+='<div class="ic" style="left:'+(42+x*82)+'px;top:'+(32+y*84)+'px"><i style="'+SH[(x*3+y)%4]+'"></i></div>';n++}
+COL.slice(0,4).forEach(function(c){h+='<div class="bd" style="background:'+c+'"></div>'});h+='</div>';
+VS.shot({variantes:[{nombre:'icon-field-colorize',etiqueta:'',dur:6,quieto:3.15,html:h,
+ init:function(f){return {ic:VS.$$('.ic',f),bd:VS.$$('.bd',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.ic.forEach(function(el,i){var x=i%15,y=Math.floor(i/15),a=.1+VS.rnd(i)*1.4,p=VS.ease.outBack(VS.prog(t,a,a+.35));
+   el.style.opacity=VS.clamp(p);el.style.transform='scale('+(.6+.4*p)+')';
+   // cada franja pinta la fila al pasar; queda el color de la última franja que la cruzó
+   var cy=32+y*84+27,col='#2a2830',k;
+   for(k=0;k<4;k++){var by=VS.lerp(-120,840,VS.ease.inOutSine(VS.prog(t,2.6+k*.14,3.3+k*.14)));if(by>cy)col=COL[(x+k*2+y)%6]}
+   el.style.background=col;
+  });
+  c.bd.forEach(function(el,k){var p=VS.prog(t,2.6+k*.14,3.3+k*.14);el.style.top=VS.lerp(-120,840,VS.ease.inOutSine(p))-45+'px';el.style.opacity=p>0&&p<1?.55:0});
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

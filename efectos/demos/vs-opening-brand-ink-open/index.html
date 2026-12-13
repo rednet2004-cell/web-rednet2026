@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-brand-ink-open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "brand-ink-open" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f3eee4;color:#1a1612}
+svg.x{position:absolute;left:0;top:0}
+svg.x line{stroke:#1a1612;stroke-width:2}
+.wm{position:absolute;left:0;right:0;top:290px;text-align:center;font:800 120px/1 Geist,sans-serif;letter-spacing:-.04em}
+.wm span{display:inline-block}
+.sub{position:absolute;left:0;right:0;top:440px;text-align:center;font:500 24px/1 "Geist Mono",monospace;letter-spacing:.08em;color:#6b5f52;white-space:pre}
+.grp{position:absolute;inset:0;will-change:transform}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: brand-ink-open
+/*META {"nombre":"Apertura de marca con tinta","resumen":"Una cruz de tinta se dibuja en el centro, el logotipo se estampa letra por letra, el subtítulo aparece a máquina y, tras un segundo quieto, todo sube y se desvanece.","usar":"Apertura de marca de cualquier video: primero el nombre, después el producto.","enVideo":"Primer plano del video: presentar la marca antes de mostrar el producto.","etiquetas":["apertura","marca","logo","tinta","estampar","maquina de escribir"]} META*/
+
+var W='tumarca',SUB='Diseño · Web · Video';
+var html='<div class="sc"><div class="grp" id="g"><svg class="x" width="1280" height="720"><line id="h" x1="340" y1="360" x2="940" y2="360"/><line id="v" x1="640" y1="200" x2="640" y2="520"/><circle id="ci" cx="640" cy="360" r="190" fill="none" stroke="#1a1612" stroke-width="1.5"/></svg>'
+ +'<div class="wm">'+W.split('').map(function(ch){return '<span>'+ch+'</span>'}).join('')+'</div><div class="sub" id="s"></div></div></div>';
+VS.shot({variantes:[{nombre:'brand-ink-open',etiqueta:'',dur:6,quieto:3.3,html:html,
+ init:function(f){var c=VS.$('#ci',f),L=2*Math.PI*190;c.style.strokeDasharray=L;return {g:VS.$('#g',f),h:VS.$('#h',f),v:VS.$('#v',f),ci:c,L:L,sp:VS.$$('.wm span',f),s:VS.$('#s',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var d=VS.ease.inOutC(VS.prog(t,.2,1.1)),fade=1-VS.prog(t,1.4,1.9);
+  c.h.setAttribute('x1',640-300*d);c.h.setAttribute('x2',640+300*d);c.v.setAttribute('y1',360-160*d);c.v.setAttribute('y2',360+160*d);
+  c.ci.style.strokeDashoffset=c.L*(1-VS.ease.inOutC(VS.prog(t,.5,1.4)));
+  [c.h,c.v,c.ci].forEach(function(e){e.style.opacity=.85*fade});
+  c.sp.forEach(function(el,i){var a=1.3+i*.09,p=VS.prog(t,a,a+.12);el.style.opacity=p>0?1:0;el.style.transform='scale('+(1.5-.5*VS.ease.outC(p))+')';el.style.filter='blur('+(1-p)*4+'px)'});
+  c.s.textContent=VS.typed(SUB,t,2.2,24);
+  var out=VS.ease.inC(VS.prog(t,4.6,5.5));c.g.style.transform='translateY('+(-60*out)+'px)';c.g.style.opacity=1-out;
+  c.sc.style.opacity=VS.fade(t,6,.2);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

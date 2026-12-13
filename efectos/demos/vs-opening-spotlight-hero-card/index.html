@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-spotlight-hero-card">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "spotlight-hero-card" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#050507}
+.cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.gd{position:absolute;inset:0;padding:90px 110px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;background:#1a1918}
+.gd>div{position:relative;border-radius:18px;background:#f4f1eb;padding:22px;color:#1a1814;font:650 22px/1.2 Geist,sans-serif}
+.gd>div b{display:block;height:90px;border-radius:12px;margin-bottom:14px}.gd>div i{display:block;height:9px;border-radius:5px;background:#e3ddd2;margin-top:9px}
+.dark{position:absolute;inset:0;pointer-events:none;will-change:background}
+.beam{position:absolute;left:0;top:-200px;width:300px;height:900px;transform-origin:150px 0;background:linear-gradient(rgba(255,236,200,.0),rgba(255,236,200,.16));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);filter:blur(6px);pointer-events:none}
+svg.rim{position:absolute;overflow:visible;pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: spotlight-hero-card
+/*META {"nombre":"Foco de teatro que elige una tarjeta","resumen":"En un teatro a oscuras, un foco con haz de luz barre la página y se detiene sobre una tarjeta; la cámara se acerca, la tarjeta se eleva, una luz dorada recorre su borde dos veces y vuelve a su lugar.","usar":"Presentar al protagonista: un producto, un plan o un módulo clave.","enVideo":"Apertura con un solo protagonista para todo el video.","libreria":"CSS + SVG + JS (demo propia)","peso":"medio","etiquetas":["apertura","foco","teatro","tarjeta","protagonista","luz"]} META*/
+
+var C=['#ff5a3c','#2f5bff','#13a37a','#c13cff','#ffb347','#38d6c4','#ff7ad9','#7c8cff'],N=['Básico','Pro','Equipo','Empresa','Tienda','Agenda','Pagos','Reportes'];
+var h='<div class="sc"><div class="cam" id="c"><div class="gd">'+N.map(function(n,i){return '<div><b style="background:'+C[i]+'"></b>'+n+'<i></i><i style="width:60%"></i></div>'}).join('')+'</div><div class="dark" id="dk"></div><div class="beam" id="bm"></div></div></div>';
+// tarjeta elegida: índice 5 (fila 2, col 2) → caja aprox. x 383..628, y 373..630
+var TX=505,TY=500;
+VS.shot({variantes:[{nombre:'spotlight-hero-card',etiqueta:'',dur:7,quieto:2.6,html:h,
+ init:function(f){var gd=VS.$$('.gd>div',f),k=gd[5];var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','rim');
+  k.appendChild(s);s.setAttribute('width','100%');s.setAttribute('height','100%');s.style.left=0;s.style.top=0;s.style.width='100%';s.style.height='100%';
+  s.innerHTML='<rect x="1" y="1" width="99%" height="99%" rx="18" fill="none" stroke="#f3d9a4" stroke-width="3" pathLength="100" stroke-dasharray="18 82" style="filter:drop-shadow(0 0 6px #f3d9a4)"/>';
+  return {c:VS.$('#c',f),dk:VS.$('#dk',f),bm:VS.$('#bm',f),k:k,r:s.firstChild,sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  // el foco barre de izquierda a derecha y vuelve a la tarjeta elegida
+  var sx=VS.kf(t,[[0,{x:150,y:250}],[1.2,{x:1150,y:300}],[2.0,{x:TX,y:TY}],[7,{x:TX,y:TY}]],VS.ease.inOutSine);
+  var lit=VS.ease.inOutC(VS.prog(t,2.0,2.4)),r=VS.lerp(190,170,lit);
+  c.dk.style.background='radial-gradient(circle '+r+'px at '+sx.x+'px '+sx.y+'px,rgba(0,0,0,0) 60%,rgba(0,0,0,.88) 100%)';
+  c.bm.style.transform='translateX('+(sx.x-150)+'px) rotate('+((640-sx.x)*.04)+'deg)';c.bm.style.opacity=1-VS.prog(t,3.8,4.4);
+  var push=VS.ease.inOutC(VS.prog(t,2.2,3.4)),z=VS.lerp(1,1.6,push)*(1)-VS.lerp(0,.6,VS.ease.inOutC(VS.prog(t,5.6,6.6)));
+  var cx=VS.lerp(640,TX,push),cy=VS.lerp(360,TY,push);
+  c.c.style.transform='translate(640px,360px) scale('+z+') rotateZ('+(-2*push)+'deg) translate('+(-cx)+'px,'+(-cy)+'px)';
+  var up=VS.spring(t-3.2,140,.5)*(1-VS.ease.inOutC(VS.prog(t,5.3,5.9)));
+  c.k.style.transform='translateY('+(-24*up)+'px) scale('+(1+.06*up)+')';c.k.style.boxShadow='0 '+(30*up)+'px '+(60*up)+'px rgba(0,0,0,.6)';c.k.style.zIndex=3;
+  var rim=VS.prog(t,3.5,5.3);c.r.style.strokeDashoffset=-rim*200;c.r.style.opacity=rim>0&&rim<1?1:0;
+  c.sc.style.opacity=VS.fade(t,7,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

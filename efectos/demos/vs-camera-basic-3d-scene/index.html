@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-basic-3d-scene">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "basic-3d-scene" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 40%,#1c1a2e,#0a0a10 70%);perspective:1200px}
+.wd{position:absolute;left:640px;top:360px;transform-style:preserve-3d;will-change:transform}
+.st{position:absolute;width:520px;height:320px;margin:-160px 0 0 -260px;border-radius:24px;background:#f6f4f0;color:#17161a;padding:34px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.st small{font:500 16px/1 "Geist Mono",monospace;color:#ff5a3c;letter-spacing:.12em}
+.st h3{font:700 54px/1 Geist,sans-serif;letter-spacing:-.04em;margin:16px 0 14px}
+.st p{font:400 20px/1.4 Geist,sans-serif;color:#6d675f;margin:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: basic-3d-scene
+/*META {"nombre":"Presentación en el espacio 3D","resumen":"Cuatro tarjetas repartidas en el espacio con distinta posición, giro y tamaño; la cámara vuela de una a otra y al final se aleja para ver todo el recorrido.","usar":"Explicar un proceso de pasos, una hoja de ruta o un método de tres pasos.","enVideo":"Reemplaza las láminas planas: cada paso se ve desde un ángulo distinto.","libreria":"CSS 3D + JS (demo propia)","etiquetas":["camara","3d","pasos","impress","recorrido","espacio"]} META*/
+
+// pose de cada estación: posición, giro y escala dentro del mundo
+var S=[{x:0,y:0,z:0,rx:0,ry:0,rz:0,s:1},{x:900,y:-200,z:-300,rx:0,ry:-35,rz:0,s:1},{x:300,y:700,z:-600,rx:40,ry:0,rz:-12,s:1.4},{x:-700,y:400,z:-200,rx:0,ry:30,rz:8,s:.9}];
+var TX=[['PASO 1','Escuchar','Entendemos qué necesita tu negocio.'],['PASO 2','Diseñar','Armamos la propuesta y la probamos.'],['PASO 3','Lanzar','Publicamos y medimos resultados.'],['PASO 4','Mejorar','Ajustamos con datos reales.']];
+var html='<div class="sc"><div class="wd" id="w">'+S.map(function(p,i){return '<div class="st" style="transform:translate3d('+p.x+'px,'+p.y+'px,'+p.z+'px) rotateX('+p.rx+'deg) rotateY('+p.ry+'deg) rotateZ('+p.rz+'deg) scale('+p.s+')"><small>'+TX[i][0]+'</small><h3>'+TX[i][1]+'</h3><p>'+TX[i][2]+'</p></div>'}).join('')+'</div></div>';
+// la cámara toma la pose inversa de cada estación; la última es la vista general
+var OV={x:-100,y:-230,z:-1900,rx:0,ry:0,rz:0,s:1};
+var K=[[0,S[0]],[1.1,S[0]],[2.0,S[1]],[3.1,S[1]],[4.1,S[2]],[5.2,S[2]],[6.2,S[3]],[7.2,S[3]],[8.2,OV],[9.4,OV]];
+function inv(p){return 'scale('+(1/p.s)+') rotateZ('+(-p.rz)+'deg) rotateY('+(-p.ry)+'deg) rotateX('+(-p.rx)+'deg) translate3d('+(-p.x)+'px,'+(-p.y)+'px,'+(-p.z)+'px)'}
+VS.shot({variantes:[{nombre:'basic-3d-scene',etiqueta:'',dur:9.8,quieto:1.55,html:html,
+ init:function(f){return {w:VS.$('#w',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){var p=VS.kf(t,K,VS.ease.inOutC);c.w.style.transform=inv(p);c.sc.style.opacity=VS.fade(t,9.8,.3)}}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

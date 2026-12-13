@@ -30,6 +30,12 @@
   /* resorte amortiguado normalizado (0→1 con sobrepaso), t en segundos */
   VS.spring=function(t,k,z){if(t<=0)return 0;k=k||170;z=z||.55;var w=Math.sqrt(k),wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))};
   VS.fade=function(t,d,a){a=a||.3;return VS.clamp(Math.min(t/a,(d-t)/a))}; // fundido de entrada/salida para el loop
+  /* fotogramas clave: VS.kf(t,[[0,{x:0}],[1,{x:100}]],VS.ease.inOutC) → {x:…} interpolado tramo a tramo */
+  VS.kf=function(t,K,e){e=e||VS.ease.inOutC;if(t<=K[0][0])return Object.assign({},K[0][1]);
+    for(var i=1;i<K.length;i++){if(t<=K[i][0]){var a=K[i-1],b=K[i],p=e((t-a[0])/(b[0]-a[0])),o={};for(var k in b[1])o[k]=VS.lerp(a[1][k]!=null?a[1][k]:b[1][k],b[1][k],p);return o}}
+    return Object.assign({},K[K.length-1][1])};
+  /* texto que se escribe: VS.typed('hola',t,t0,cps) */
+  VS.typed=function(s,t,t0,cps){var n=Math.max(0,Math.floor((t-t0)*(cps||22)));return s.slice(0,n)};
   VS.rnd=function(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}; // pseudoaleatorio estable
   VS.$=function(s,r){return (r||document).querySelector(s)};
   VS.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};

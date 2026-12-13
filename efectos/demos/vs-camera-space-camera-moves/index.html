@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-space-camera-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "space-camera-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 40%,#1b2238,#090b12 70%);perspective:1500px}
+.ex{position:absolute;left:240px;top:110px;width:800px;height:500px;transform-style:preserve-3d;will-change:transform}
+.ex>div{position:absolute;border-radius:16px;will-change:transform}
+.L0{inset:0;background:#f6f4f0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.L1{left:0;top:0;width:150px;height:500px;background:#ebe6dc;border-radius:16px 0 0 16px!important}
+.L2{left:180px;top:30px;width:590px;height:60px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.L3{left:180px;top:110px;width:180px;height:110px;background:#ff5a3c}.L4{left:385px;top:110px;width:180px;height:110px;background:#2f5bff}.L5{left:590px;top:110px;width:180px;height:110px;background:#13a37a}
+.L6{left:180px;top:240px;width:590px;height:230px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.ttl{position:absolute;left:0;right:0;bottom:60px;text-align:center;font:700 54px/1 Geist,sans-serif;letter-spacing:-.03em;color:#fff;opacity:0}
+.city{position:absolute;left:50%;top:50%;width:4000px;height:4000px;margin:-2000px 0 0 -2000px;will-change:transform;
+ background:repeating-linear-gradient(0deg,rgba(124,140,255,.12) 0 2px,transparent 2px 200px),repeating-linear-gradient(90deg,rgba(124,140,255,.12) 0 2px,transparent 2px 200px),#0b0f1c}
+.city .k{position:absolute;border-radius:8px;background:#1b2440;border:1px solid #2a3762}
+.city .tg{position:absolute;left:1840px;top:1910px;width:320px;height:180px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #38d6c4,0 0 50px rgba(56,214,196,.5)}
+.city .tg .in{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(.25);transform-origin:0 0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: space-camera-moves
+/*META {"nombre":"Página que se desarma en 3D","variantes":["exploded-view","drone-dive-landing"],"resumen":"Despiece: la página se inclina y sus partes se separan en capas hacia la cámara, flotan un momento y vuelven a armarse. Picada: desde muy arriba, la cámara baja en picada como un dron y aterriza sobre la pantalla.","usar":"Momentos de lucimiento: mostrar de qué está hecha una página o llegar a ella con fuerza.","enVideo":"Toma \"wow\" del video; úsala una o dos veces como máximo.","libreria":"CSS 3D + JS (demo propia)","peso":"medio","etiquetas":["camara","3d","despiece","capas","dron","picada"]} META*/
+
+var Z=[0,60,120,190,240,290,160];
+var vEx={nombre:'space-camera-moves · exploded-view',etiqueta:'Despiece',dur:6,quieto:2.4,
+ html:'<div class="sc"><div class="ex" id="ex">'+Z.map(function(z,i){return '<div class="L'+i+'"></div>'}).join('')+'</div><div class="ttl" id="tt">Hecho por capas</div></div>',
+ init:function(f){return {ex:VS.$('#ex',f),L:VS.$$('#ex>div',f),tt:VS.$('#tt',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var tilt=VS.ease.inOutC(VS.prog(t,.3,1.4)),open=VS.ease.outBack(VS.prog(t,1.0,2.2),1.2)*(1-VS.ease.inOutC(VS.prog(t,3.4,4.3))),back=VS.ease.inOutC(VS.prog(t,4.2,5));
+  c.ex.style.transform='rotateX('+(tilt*(1-back)*50)+'deg) rotateZ('+(tilt*(1-back)*-28)+'deg) translateY('+(tilt*(1-back)*-40)+'px)';
+  c.L.forEach(function(el,i){el.style.transform='translateZ('+(Z[i]*1.6*open+(i?1:0))+'px)'});
+  c.tt.style.opacity=VS.ease.outC(VS.prog(t,4.6,5.2));c.sc.style.opacity=VS.fade(t,6,.3);
+ }};
+var ch='<div class="sc"><div class="city" id="ct">';for(var i=0;i<140;i++){var x=Math.floor(VS.rnd(i)*20)*200+30,y=Math.floor(VS.rnd(i+50)*20)*200+30;if(Math.abs(x-1840)<300&&Math.abs(y-1910)<260)continue;ch+='<div class="k" style="left:'+x+'px;top:'+y+'px;width:'+(80+VS.rnd(i+7)*90)+'px;height:'+(60+VS.rnd(i+3)*110)+'px"></div>'}
+ch+='<div class="tg"><div class="in">'+VS.ui({tema:'noche',titulo:'destino.app',h:'Aterrizaste aquí',tipo:'grafico'})+'</div></div></div></div>';
+var vDr={nombre:'space-camera-moves · drone-dive-landing',etiqueta:'Picada de dron',dur:5,quieto:2.0,html:ch,
+ init:function(f){return {ct:VS.$('#ct',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var p=VS.ease.inOutC(VS.prog(t,.4,2.8)),land=VS.ease.outC(VS.prog(t,2.6,3.4));
+  var s=VS.lerp(.22,4,Math.pow(p,1.6))*(1)+0, rz=VS.lerp(35,0,p), rx=VS.lerp(0,0,p);
+  // el destino (2000,2000) queda en el centro; la cámara gira mientras baja
+  c.ct.style.transform='rotateX('+VS.lerp(30,0,p)+'deg) rotateZ('+rz+'deg) scale('+s+')';
+  c.sc.style.opacity=VS.fade(t,5,.3);
+ }};
+VS.shot({variantes:[vEx,vDr]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

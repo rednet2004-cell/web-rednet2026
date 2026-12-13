@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-cursor-flyover">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "cursor-flyover" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0b0e}
+.cam{position:absolute;inset:0;will-change:transform;transform-origin:0 0}
+.cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:4;will-change:transform;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.rp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #ff5a3c;opacity:0;z-index:3}
+.on{box-shadow:0 0 0 3px #ff5a3c inset}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: cursor-flyover
+/*META {"nombre":"Recorrido guiado por un cursor","resumen":"Se ve la página completa; la cámara visita cuatro zonas una por una mientras un cursor llega primero, hace clic, deja una onda y la interfaz responde. Al final vuelve a la vista general.","usar":"Mostrar en pocos segundos las funciones principales de una web o app.","enVideo":"Tour de producto en una sola toma, con el cursor como \"dedo guía\".","etiquetas":["camara","cursor","clic","recorrido","tour","zoom"]} META*/
+
+var html='<div class="sc"><div class="cam" id="c">'+VS.ui({tema:'claro',titulo:'panel.app',h:'Resumen del mes'})+'<div class="rp" id="rp"></div></div>'
+ +'<svg class="cur" id="cu" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#17161a" stroke-width="1.6" stroke-linejoin="round"/></svg></div>';
+// estaciones: centro (x,y) en el cuadro, zoom y punto de clic
+var P=[{x:100,y:153,z:2.6},{x:400,y:165,z:2.6},{x:740,y:330,z:1.8},{x:740,y:595,z:2.2}];
+VS.shot({variantes:[{nombre:'cursor-flyover',etiqueta:'',dur:9,quieto:2.1,html:html,
+ init:function(f){var el=[VS.$('.ui-side span.on',f),VS.$$('.ui-kpis div',f)[0],VS.$('.ui-chart',f),VS.$$('.ui-rows div',f)[1]];return {c:VS.$('#c',f),cu:VS.$('#cu',f),rp:VS.$('#rp',f),el:el,sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var K=[[0,{x:640,y:360,z:1}],[.8,{x:640,y:360,z:1}]],i;
+  for(i=0;i<4;i++){var a=.8+i*1.75;K.push([a+.7,P[i]]);K.push([a+1.75,P[i]])}
+  K.push([8.2,{x:640,y:360,z:1}]);
+  var k=VS.kf(t,K,VS.ease.inOutC);
+  c.c.style.transform='translate(640px,360px) scale('+k.z+') translate('+(-k.x)+'px,'+(-k.y)+'px)';
+  // el cursor apunta a la estación hacia la que va la cámara (llega antes que ella)
+  var st=Math.min(3,Math.max(0,Math.floor((t-.8+.0)/1.75))),tp=P[st];
+  var sx=640+(tp.x-k.x)*k.z,sy=360+(tp.y-k.y)*k.z,g=VS.ease.inOutC(VS.prog(t,.2,.9));
+  c.cu.style.transform='translate('+VS.lerp(1150,sx,g)+'px,'+VS.lerp(720,sy,g)+'px)';
+  c.cu.style.opacity=t>8?1-VS.prog(t,8,8.4):1;
+  var ct=.8+st*1.75+.95,u=t-ct;                       // clic en cada estación
+  c.rp.style.left=tp.x+'px';c.rp.style.top=tp.y+'px';
+  c.rp.style.opacity=u>0&&u<.5?1-u/.5:0;c.rp.style.transform='scale('+(1+u*6)+')';
+  c.cu.style.transform+=' scale('+(u>0&&u<.12?.85:1)+')';
+  c.el.forEach(function(e,j){e.classList.toggle('on',j<st||(j===st&&u>0))});
+  if(t<.8||t>8.2)c.el.forEach(function(e){e.classList.remove('on')});
+  c.sc.style.opacity=VS.fade(t,9,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

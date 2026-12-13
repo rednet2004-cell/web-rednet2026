@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-letterspace-materialize">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "letterspace-materialize" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 60%,#2a2118,#0d0a08 70%)}
+.glow{position:absolute;left:50%;top:50%;width:900px;height:300px;margin:-150px 0 0 -450px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,179,71,.18),transparent);filter:blur(10px)}
+svg{position:absolute;inset:0}
+text{font:300 120px Geist,sans-serif;letter-spacing:46px}
+.sub{position:absolute;left:0;right:0;top:450px;text-align:center;font:500 16px/1 "Geist Mono",monospace;letter-spacing:.5em;color:#c9b79c;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: letterspace-materialize
+/*META {"nombre":"Logotipo espaciado que se dibuja","resumen":"Un logotipo de letras muy separadas se dibuja trazo a trazo: todas las letras empiezan y terminan al mismo tiempo, como escritas a mano, y al final se rellenan sobre un fondo suave.","usar":"Logotipo de marca al inicio o al cierre del video.","enVideo":"Aparición elegante del nombre de la marca.","libreria":"SVG + JS (demo propia)","etiquetas":["apertura","logo","trazo","dibujar","espaciado","elegante"]} META*/
+
+VS.shot({variantes:[{nombre:'letterspace-materialize',etiqueta:'',dur:6,quieto:3.6,
+ html:'<div class="sc"><div class="glow" id="gl"></div><svg width="1280" height="720"><text id="tx" x="663" y="400" text-anchor="middle" fill="#f3e6d2" fill-opacity="0" stroke="#f3e6d2" stroke-width="1.6">NORTE</text></svg><div class="sub" id="sb">ESTUDIO DE EJEMPLO</div></div>',
+ init:function(f){var tx=VS.$('#tx',f);tx.style.strokeDasharray='900';return {tx:tx,gl:VS.$('#gl',f),sb:VS.$('#sb',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var d=VS.ease.inOutSine(VS.prog(t,.5,3.0));                       // todas las letras a la vez
+  c.tx.style.strokeDashoffset=900*(1-d);
+  c.tx.setAttribute('fill-opacity',VS.ease.inOutC(VS.prog(t,2.7,3.5)));
+  c.gl.style.opacity=.4+.6*VS.prog(t,1,3.5);c.gl.style.transform='scale('+(1+.05*Math.sin(t*1.5))+')';
+  c.sb.style.opacity=VS.ease.outC(VS.prog(t,3.4,4.2));
+  c.sc.style.opacity=VS.fade(t,6,.4);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

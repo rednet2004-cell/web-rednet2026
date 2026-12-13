@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-fracture">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "fracture" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0a10;perspective:1400px}
+.pz{position:absolute;left:340px;top:60px;width:600px;height:600px;transform-style:preserve-3d}
+.tl{position:absolute;width:120px;height:120px;overflow:hidden;will-change:transform;backface-visibility:hidden}
+.tl .in{position:absolute;width:600px;height:600px;background:linear-gradient(150deg,#ff5a3c,#c13cff 55%,#2f5bff);}
+.tl .in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 40%)}
+.tt{position:absolute;left:340px;top:60px;width:600px;height:600px;display:grid;place-content:center;text-align:center;color:#fff;pointer-events:none}
+.tt small{font:500 18px/1 "Geist Mono",monospace;letter-spacing:.2em;opacity:.85}
+.tt h2{font:800 110px/.9 Geist,sans-serif;letter-spacing:-.05em;margin:14px 0 0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: fracture
+/*META {"nombre":"Fragmentos que forman un afiche","resumen":"Veinticinco fragmentos dispersos en 3D se juntan en ondas desde el centro hasta formar un afiche; se enciende el título y luego todo estalla girando hacia afuera.","usar":"Primer plano de una apertura: \"del caos a la forma\". La segunda mitad sirve como transición fuerte.","enVideo":"Revelar un afiche, una portada o el logo de la marca.","libreria":"CSS 3D + JS (demo propia)","etiquetas":["apertura","fragmentos","mosaico","3d","afiche","explosion"]} META*/
+
+var h='<div class="sc"><div class="pz" id="pz">';for(var i=0;i<25;i++){var x=(i%5)*120,y=Math.floor(i/5)*120;h+='<div class="tl" style="left:'+x+'px;top:'+y+'px"><div class="in" style="left:'+(-x)+'px;top:'+(-y)+'px"></div></div>'}
+h+='</div><div class="tt" id="tt"><small>TEMPORADA 2027</small><h2>Nuevo</h2></div></div>';
+VS.shot({variantes:[{nombre:'fracture',etiqueta:'',dur:6,quieto:2.6,html:h,
+ init:function(f){return {tl:VS.$$('.tl',f),tt:VS.$('#tt',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.tl.forEach(function(el,i){
+   var cx=(i%5)-2,cy=Math.floor(i/5)-2,r=Math.sqrt(cx*cx+cy*cy);
+   var a=.3+r*.22, p=VS.ease.outC(VS.prog(t,a,a+1));           // se juntan en anillos desde el centro
+   var ex=VS.ease.inC(VS.prog(t,3.7+r*.03,4.9+r*.03));            // estallido hacia afuera
+   var s=VS.rnd(i),dx=(cx||(s-.5))*(1-p)*260+(cx||(s-.5))*ex*700,dy=(cy||(s-.5))*(1-p)*260+(cy||(s-.5))*ex*700,dz=(1-p)*(-600+s*1200)+ex*500;
+   var rot=(1-p)*(s*360-180)+ex*(s>.5?1:-1)*540;
+   el.style.transform='translate3d('+dx+'px,'+dy+'px,'+dz+'px) rotateX('+rot*.6+'deg) rotateY('+rot+'deg)';
+   el.style.opacity=VS.clamp(p*2)*(1-VS.prog(t,4.4,5));
+  });
+  var tl=VS.prog(t,2.4,2.8)*(1-VS.prog(t,3.6,3.8));c.tt.style.opacity=tl;c.tt.style.transform='scale('+(1.06-.06*tl)+')';
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

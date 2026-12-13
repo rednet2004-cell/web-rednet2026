@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-crane-rise-reveal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "crane-rise-reveal" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0b0e}
+.cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.tb{position:absolute;inset:0;background:#f6f4f0;padding:60px 80px;box-sizing:border-box;font-family:Geist,sans-serif;color:#17161a}
+.tb h3{margin:0 0 24px;font:650 36px/1 Geist,sans-serif;letter-spacing:-.02em}
+.rw{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;align-items:center;height:52px;border-bottom:1px solid #e6e1d8;font-size:19px;will-change:transform}
+.rw b{font-weight:600}.rw span:last-child{color:#13a37a;font-weight:600}
+.rw.hd{color:#8b867e;font:500 14px/1 "Geist Mono",monospace;letter-spacing:.08em}
+.rw.k{background:#fff3ee;color:#17161a}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: crane-rise-reveal
+/*META {"nombre":"Grúa que sube y revela el panel","resumen":"Empieza pegada a una sola fila de datos; la cámara sube frenando y se aleja mientras entran más filas, hasta mostrar el panel completo.","usar":"Abrir \"del detalle al todo\": un dato concreto que se vuelve el panel entero.","enVideo":"Plano de apertura que ubica al espectador en el producto.","etiquetas":["apertura","camara","grua","panel","datos","revelar"]} META*/
+
+var N=['Plan Inicio','Plan Pro','Plan Empresa','Sitio web','Tienda online','Mantención','Hosting','Respaldo','Correo'];
+var h='<div class="sc"><div class="cam" id="c"><div class="tb"><h3>Ventas por producto · datos de ejemplo</h3><div class="rw hd"><span>PRODUCTO</span><span>UNIDADES</span><span>INGRESO</span><span>VAR.</span></div>';
+N.forEach(function(n,i){h+='<div class="rw'+(i===4?' k':'')+'"><b>'+n+'</b><span>'+(20+Math.round(VS.rnd(i)*180))+'</span><span>$'+(1+Math.round(VS.rnd(i+5)*9))+'.'+(100+Math.round(VS.rnd(i+2)*800))+'.000</span><span>+'+(2+Math.round(VS.rnd(i+8)*30))+' %</span></div>'});
+h+='</div></div></div>';
+// fila clave: índice 4 → centro y≈ 60+36+24+52+4*52+26 = 406
+VS.shot({variantes:[{nombre:'crane-rise-reveal',etiqueta:'',dur:6,quieto:2.0,html:h,
+ init:function(f){return {c:VS.$('#c',f),r:VS.$$('.rw:not(.hd)',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var p=VS.ease.outC(VS.prog(t,.6,3.6)),z=VS.lerp(3.4,1,p),cy=VS.lerp(406,360,p),cx=VS.lerp(330,640,p);
+  c.c.style.transform='translate(640px,'+(360+VS.lerp(40,0,p))+'px) scale('+z+') translate('+(-cx)+'px,'+(-cy)+'px)';
+  c.r.forEach(function(el,i){var d=Math.abs(i-4),a=.5+d*.28,q=i===4?1:VS.ease.outC(VS.prog(t,a,a+.6));el.style.opacity=q;el.style.transform='translateY('+((1-q)*(i<4?-30:30))+'px)'});
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-crash-zoom-punch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "crash-zoom-punch" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0b0e}
+.cam{position:absolute;inset:0;will-change:transform;transform-origin:0 0}
+.lb{position:absolute;left:24px;top:20px;font:500 15px/1 "Geist Mono",monospace;color:#8d8a95;z-index:3;letter-spacing:.1em}
+.hl{position:absolute;border:3px solid var(--acc,#ff5a3c);border-radius:14px;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: crash-zoom-punch
+/*META {"nombre":"Zoom de golpe a un detalle","resumen":"Desde el plano general, la cámara se clava en una tarjeta en una fracción de segundo. La primera vez llega con rebote; la segunda, con frenazo y sacudida.","usar":"Señalar una función o un dato clave sin flechas ni círculos.","enVideo":"El \"mira esto\" del video: lleva la vista de golpe al módulo importante.","etiquetas":["camara","zoom","golpe","enfasis","sacudida","detalle"]} META*/
+
+var html='<div class="sc"><div class="cam" id="c">'+VS.ui({tema:'claro',titulo:'panel.app',h:'Resumen del mes'})+'</div><div class="lb" id="lb"></div></div>';
+// objetivo: el KPI del centro (aprox. 740,165 en el cuadro)
+var TG={x:740,y:165},Z=3.2;
+function cam(z,ox,oy){return 'translate('+ox+'px,'+oy+'px) translate(640px,360px) scale('+z+') translate('+(-TG.x)+'px,'+(-TG.y)+'px)'}
+VS.shot({variantes:[{nombre:'crash-zoom-punch',etiqueta:'',dur:6,quieto:1.3,html:html,
+ init:function(f){return {c:VS.$('#c',f),lb:VS.$('#lb',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var z=1,ox=0,oy=0,lb='PLANO GENERAL';
+  // 1) rebote: 0,2 s de empuje + resorte con sobrepaso
+  if(t>=1&&t<3.1){var u=t-1;z=1+(Z-1)*VS.spring(u,420,.32);lb='LLEGADA CON REBOTE'}
+  if(t>=2.6&&t<3.1){z=VS.lerp(Z,1,VS.ease.inOutC(VS.prog(t,2.6,3.1)))}
+  // 2) golpe: llegada seca y sacudida que se apaga
+  if(t>=3.9){var u2=t-3.9,p=VS.ease.inExpo(VS.prog(u2,0,.2));z=1+(Z-1)*p;lb='LLEGADA CON GOLPE';
+   if(u2>.2){var k=u2-.2,a=22*Math.exp(-k/.09);ox=a*Math.sin(k*95);oy=a*.6*Math.cos(k*120)}}
+  if(z===1&&t<3.9){c.c.style.transform='none'}else{
+   // el cuadro sigue centrado en el objetivo: interpolamos el centro desde el centro de pantalla
+   var f=VS.clamp((z-1)/(Z-1)),cx=VS.lerp(640,TG.x,f),cy=VS.lerp(360,TG.y,f);
+   c.c.style.transform='translate('+ox+'px,'+oy+'px) translate(640px,360px) scale('+z+') translate('+(-cx)+'px,'+(-cy)+'px)'}
+  c.lb.textContent=lb;c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
