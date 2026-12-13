@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-word-relay-filmstrip">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "word-relay-filmstrip" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#e9e5dd;font-family:Geist,sans-serif;overflow:hidden}
+.col{position:absolute;left:120px;top:0;width:340px}
+.pg{position:absolute;left:0;width:340px;height:220px;border-radius:16px;padding:22px;box-sizing:border-box}
+.pg.b{background:#17161a}.pg.w{background:#fff}
+.pg i{display:block;height:10px;border-radius:5px;margin-bottom:12px;background:currentColor;opacity:.25}
+.pg.b{color:#fff}.pg.w{color:#17161a}
+.wd{position:absolute;left:560px;top:270px;font:400 104px/1.05 Georgia,serif;color:#17161a;letter-spacing:-.02em}
+.wd em{color:#ff5a3c}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: word-relay-filmstrip
+/*META {"nombre":"Tira de páginas y relevo de palabras","resumen":"A la izquierda, una columna de tarjetas de página blancas y negras avanza de a una (la del foco nítida, las vecinas desenfocadas y oscuras); a la derecha, una gran palabra con serifa se releva en su lugar: el sustantivo se mantiene y el verbo cambia, y la tira solo avanza justo en cada cambio.","usar":"Encadenar acciones de un mismo producto: diseña, publica, mide.","enVideo":"Relevo editorial que une imagen y verbo.","etiquetas":["tipografia","tira","relevo","verbos","serifa","paginas"]} META*/
+
+var pg='';for(var i=0;i<7;i++)pg+='<div class="pg '+(i%2?'b':'w')+'"><i style="width:60%"></i><i style="width:85%"></i><i style="width:40%"></i></div>';
+var V=['Diseña','Publica','Mide','Mejora'];
+var h='<div class="sc"><div class="col">'+pg+'</div><div class="wd"><em id="v">Diseña</em><br>tu web.</div></div>';
+VS.shot({variantes:[{nombre:'word-relay-filmstrip',etiqueta:'',dur:4.4,quieto:3.8,html:h,
+ init:function(f){return {pg:VS.$$('.pg',f),v:VS.$('#v',f)}},
+ render:function(t,c){
+  var pos=0,k=0;[1,2,3].forEach(function(x,i){var p=VS.ease.inOutC(VS.prog(t,x,x+.3));pos+=p;if(t>=x+.15)k=i+1});
+  c.v.textContent=V[k];
+  c.pg.forEach(function(el,i){var d=i-1-pos,ad=Math.abs(d);el.style.top=(250+d*250)+'px';el.style.filter='blur('+Math.min(6,ad*3.5)+'px) brightness('+(1-Math.min(.45,ad*.3))+')';el.style.transform='scale('+(1-Math.min(.12,ad*.08))+')'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

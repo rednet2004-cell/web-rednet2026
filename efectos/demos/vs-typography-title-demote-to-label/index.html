@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-title-demote-to-label">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "title-demote-to-label" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.tt{position:absolute;left:0;top:0;font:800 200px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.05em;white-space:nowrap;transform-origin:0 0}
+.bk{position:absolute;border-radius:16px;background:#fff;transform-origin:0 50%}
+.bk.a{background:#17161a}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: title-demote-to-label
+/*META {"nombre":"Título que se vuelve etiqueta de sección","resumen":"Un título grande aparece al centro, se queda quieto un instante para que se lea y luego se achica a un cuarto y viaja a la esquina superior izquierda, donde queda como etiqueta; mientras tanto el contenido crece debajo, bloque por bloque.","usar":"Abrir una sección de tutorial o una parte de la presentación.","enVideo":"Transición de «título de capítulo» a contenido.","etiquetas":["tipografia","titulo","etiqueta","seccion","tutorial","contenido"]} META*/
+
+var B=[[60,140,1160,90,'a'],[60,250,560,200,''],[640,250,580,200,''],[60,470,370,190,''],[450,470,370,190,''],[840,470,380,190,'']],bk='';
+B.forEach(function(b){bk+='<div class="bk '+b[4]+'" style="left:'+b[0]+'px;top:'+b[1]+'px;width:'+b[2]+'px;height:'+b[3]+'px"></div>'});
+var h='<div class="sc">'+bk+'<div class="tt" id="tt">Paso 1</div></div>';
+VS.shot({variantes:[{nombre:'title-demote-to-label',etiqueta:'',dur:4.2,quieto:3.6,html:h,
+ init:function(f){var c={tt:VS.$('#tt',f),bk:VS.$$('.bk',f)};c.W=c.tt.offsetWidth;return c},
+ render:function(t,c){
+  var a=VS.ease.outC(VS.prog(t,.1,.6)),p=VS.ease.inOutC(VS.prog(t,1.25,2.12)),s=VS.lerp(1,.24,p);
+  c.tt.style.opacity=a;c.tt.style.transform='translate('+VS.lerp(640-c.W/2,60,p)+'px,'+VS.lerp(260+30*(1-a),60,p)+'px) scale('+s+')';
+  c.bk.forEach(function(el,i){var t0=1.65+[0,.6,.72,1.25,1.4,1.55][i]*.6,q=VS.ease.outC(VS.prog(t,t0,t0+.65));el.style.opacity=VS.prog(t,t0,t0+.15);el.style.transform='scaleX('+VS.lerp(.3,1,q)+')'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

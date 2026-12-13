@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-pill-chip-slot-cycle-handled">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "pill-chip-slot-cycle-handled" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#fff;font-family:Geist,sans-serif}
+.ln{position:absolute;left:0;top:310px;display:flex;align-items:center;font:700 72px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em;white-space:nowrap}
+.pl{position:relative;height:110px;margin:0 22px;border-radius:999px;background:#17161a;overflow:hidden}
+.rl{position:absolute;left:0;right:0;top:0}
+.rl span{display:block;height:96px;line-height:96px;text-align:center;color:#fff}
+.ms{position:absolute;visibility:hidden;font:700 72px/1 Geist,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: pill-chip-slot-cycle-handled
+/*META {"nombre":"Cápsula que cambia de palabra y de ancho","resumen":"En la frase «Tus ___, resueltos», la palabra dentro de una cápsula oscura gira como un rodillo vertical; la cápsula se ensancha o angosta suavemente según la palabra que viene y empuja el resto del texto, dejando asomar un poco las palabras de arriba y abajo.","usar":"Una frase base que sirve para varios beneficios o públicos.","enVideo":"Lista de casos de uso en una sola línea.","etiquetas":["tipografia","capsula","rodillo","frase","ancho","rotar"]} META*/
+
+var W=['pedidos','correos','turnos','cobros','pedidos'],rl='';W.forEach(function(x){rl+='<span>'+x+'</span>'});
+var h='<div class="sc"><div class="ln" id="ln"><span>Tus</span><div class="pl" id="pl"><div class="rl" id="rl">'+rl+'</div></div><span>, resueltos.</span></div><span class="ms" id="ms"></span></div>';
+VS.shot({variantes:[{nombre:'pill-chip-slot-cycle-handled',etiqueta:'',dur:4.4,quieto:.3,html:h,
+ init:function(f){var c={ln:VS.$('#ln',f),pl:VS.$('#pl',f),rl:VS.$('#rl',f),ms:VS.$('#ms',f)};c.Wd=W.map(function(w){c.ms.textContent=w;return c.ms.offsetWidth+70});return c},
+ render:function(t,c){
+  var pos=0;for(var k=0;k<4;k++)pos+=VS.ease.inOutC(VS.prog(t,.6+k*.95,1.05+k*.95));
+  var i=Math.min(3,Math.floor(pos)),fr=pos-i,w=VS.lerp(c.Wd[i],c.Wd[i+1],fr);
+  c.pl.style.width=w+'px';c.rl.style.transform='translateY('+(7-pos*96)+'px)';
+  c.ln.style.left=(640-c.ln.offsetWidth/2)+'px';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

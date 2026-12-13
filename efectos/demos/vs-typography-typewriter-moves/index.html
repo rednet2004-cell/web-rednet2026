@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-typewriter-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "typewriter-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.ln{position:absolute;left:180px;top:310px;font:700 88px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em;white-space:nowrap}
+.ln em{font-style:normal;color:#ff5a3c}
+.ca{display:inline-block;width:6px;height:84px;background:#17161a;vertical-align:-10px;margin-left:4px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: typewriter-moves
+/*META {"nombre":"Máquina de escribir que se corrige","resumen":"Una pequeña obra en tres actos: se escribe una palabra corriente, el cursor duda parpadeando, se borra letra por letra y se escribe más rápido la palabra que de verdad vende.","usar":"Reposicionar una idea: «no es barato, es rentable».","enVideo":"Giro de guion con humor y claridad.","variantes":["error-retype"],"etiquetas":["tipografia","maquina de escribir","borrar","corregir","cursor","mensaje"]} META*/
+
+var A='Tu web, más ',X='bonita',Y='rentable.';
+var h='<div class="sc"><div class="ln"><span id="a"></span><em id="b"></em><i class="ca" id="ca"></i></div></div>';
+VS.shot({variantes:[{nombre:'error-retype',etiqueta:'',dur:5,quieto:4.2,html:h,
+ init:function(f){return {a:VS.$('#a',f),b:VS.$('#b',f),ca:VS.$('#ca',f)}},
+ render:function(t,c){
+  var cps=15,t1=.2+(A.length+X.length)/cps,hold=.55,del=X.length*.05,t3=t1+hold+del;
+  var n=Math.floor(Math.max(0,t-.2)*cps),s=(A+X).slice(0,n);
+  c.a.textContent=s.slice(0,A.length);var w=s.slice(A.length);
+  if(t>=t1+hold)w=X.slice(0,Math.max(0,X.length-Math.floor((t-t1-hold)/.05)));
+  if(t>=t3)w=Y.slice(0,Math.floor((t-t3)*24));
+  c.b.textContent=w;c.b.style.color=t>=t3?'#ff5a3c':'#17161a';
+  var idle=(t>=t1&&t<t1+hold)||t>t3+Y.length/24;c.ca.style.opacity=idle?(Math.floor(t*4)%2?0:1):1;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

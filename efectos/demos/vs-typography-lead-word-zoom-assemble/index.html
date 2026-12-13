@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-lead-word-zoom-assemble">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "lead-word-zoom-assemble" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.w{position:absolute;left:0;top:360px;font:800 84px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.035em;white-space:nowrap;transform-origin:0 50%;margin-top:-42px}
+.w.k{color:#ff5a3c}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: lead-word-zoom-assemble
+/*META {"nombre":"Primera palabra gigante que se ordena","resumen":"La primera palabra ocupa el centro a más del doble de tamaño y sigue acercándose despacio; luego, en una sola curva, se achica a su tamaño final y se desliza a la izquierda a su lugar, mientras las palabras siguientes entran desde la derecha de su hueco.","usar":"Frases donde la primera palabra es el gancho.","enVideo":"Título con impacto inicial y lectura ordenada.","etiquetas":["tipografia","zoom","palabra","titulo","ensamblar","gancho"]} META*/
+
+var W=['Vende','mientras','duermes.'],w='';W.forEach(function(x,i){w+='<span class="w'+(i?'':' k')+'">'+x+'</span>'});
+var h='<div class="sc">'+w+'</div>';
+VS.shot({variantes:[{nombre:'lead-word-zoom-assemble',etiqueta:'',dur:3.8,quieto:3.2,html:h,
+ init:function(f){return {w:VS.$$('.w',f)}},
+ render:function(t,c){
+  c.W=c.w.map(function(e){return e.offsetWidth});var gap=24,tot=c.W[0]+c.W[1]+c.W[2]+2*gap,x0=640-tot/2;
+  var hold=1+.06*VS.prog(t,.2,1.1),p=VS.ease.inOutC(VS.prog(t,1.1,1.65)),s=VS.lerp(2.3*hold,1,p);
+  var cx=VS.lerp(640-c.W[0]*s/2,x0,p);
+  c.w[0].style.transform='translateX('+cx+'px) scale('+s+')';c.w[0].style.opacity=VS.prog(t,0,.2);
+  var x=x0+c.W[0]+gap;
+  for(var i=1;i<3;i++){var t0=1.4+i*.12,q=VS.ease.outC(VS.prog(t,t0,t0+.45));c.w[i].style.transform='translateX('+(x+.5*84*(1-q))+'px)';c.w[i].style.opacity=q;x+=c.W[i]+gap}
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

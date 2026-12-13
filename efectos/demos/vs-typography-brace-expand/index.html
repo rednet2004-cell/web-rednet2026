@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-brace-expand">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "brace-expand" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#17161a;font-family:Geist,sans-serif}
+.br{position:absolute;top:360px;font:300 150px/1 "Geist Mono",monospace;color:#ff5a3c;margin-top:-88px}
+.tx{position:absolute;left:0;right:0;top:360px;margin-top:-50px;text-align:center;font:700 92px/100px Geist,sans-serif;color:#f4f1eb;letter-spacing:-.03em;white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: brace-expand
+/*META {"nombre":"Llaves que se abren y revelan","resumen":"Un par de llaves pequeñas y juntas aparece al centro; se separan hacia los lados con un sobrepaso mientras crecen a tamaño de título, y el texto se revela desde el medio, siempre recortado al borde interior de las llaves, como un telón que se abre.","usar":"Títulos para temas técnicos, código o desarrollo.","enVideo":"Apertura con guiño de programación.","etiquetas":["tipografia","llaves","codigo","revelar","titulo","telon"]} META*/
+
+var h='<div class="sc"><div class="tx" id="tx">hecho a medida</div><div class="br" id="l">{</div><div class="br" id="r">}</div></div>';
+VS.shot({variantes:[{nombre:'brace-expand',etiqueta:'',dur:3.6,quieto:3,html:h,
+ init:function(f){return {l:VS.$('#l',f),r:VS.$('#r',f),tx:VS.$('#tx',f)}},
+ render:function(t,c){
+  var a=VS.prog(t,.1,.3),s=VS.lerp(.35,1,VS.ease.outC(VS.prog(t,.3,.8))),o=VS.ease.outBack(VS.prog(t,.35,1.05));
+  var half=VS.lerp(12,370,o);                                         // borde interior de cada llave
+  c.l.style.opacity=c.r.style.opacity=a;
+  c.l.style.transform='translateX('+(640-half-90*s)+'px) scale('+s+')';c.r.style.transform='translateX('+(640+half)+'px) scale('+s+')';
+  c.l.style.transformOrigin='100% 50%';c.r.style.transformOrigin='0 50%';
+  var cut=Math.max(0,640-half);c.tx.style.clipPath='inset(0 '+cut+'px 0 '+cut+'px)';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-marker-underline-title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "marker-underline-title" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f7f3ea;display:grid;place-content:center;text-align:center;font-family:Geist,sans-serif}
+.t{font:800 92px/1.1 Geist,sans-serif;color:#17161a;letter-spacing:-.035em}
+.k{position:relative;font-style:italic;display:inline-block}
+.k svg{position:absolute;left:-12px;right:-12px;bottom:-14px;width:calc(100% + 24px);height:40px;overflow:visible;z-index:-1}
+.k b{position:relative;z-index:1;font-weight:800}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: marker-underline-title
+/*META {"nombre":"Subrayado de plumón bajo la palabra clave","resumen":"Un título grande se asienta y luego, bajo la palabra clave, un plumón traza rápido de izquierda a derecha un subrayado de grosor variable y bordes irregulares, levemente inclinado hacia arriba siguiendo la cursiva.","usar":"Énfasis cálido y humano en un título.","enVideo":"Remate de un titular con tono cercano.","etiquetas":["tipografia","subrayado","plumon","enfasis","titulo","mano"]} META*/
+
+var h='<div class="sc"><div class="t" id="t">Clientes que <span class="k"><b>vuelven</b><svg viewBox="0 0 400 40" preserveAspectRatio="none"><defs><filter id="ru"><feTurbulence baseFrequency=".06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>'
+ +'<path id="m" d="M6 30 C 90 26, 200 20, 394 10" fill="none" stroke="#ff5a3c" stroke-width="22" stroke-linecap="round" filter="url(#ru)" opacity=".9"/></svg></span></div></div>';
+VS.shot({variantes:[{nombre:'marker-underline-title',etiqueta:'',dur:3.4,quieto:2.8,html:h,
+ init:function(f){var c={t:VS.$('#t',f),m:VS.$('#m',f)};c.L=c.m.getTotalLength();return c},
+ render:function(t,c){
+  var a=VS.ease.outC(VS.prog(t,.1,.6));c.t.style.opacity=a;c.t.style.transform='translateY('+(24*(1-a))+'px)';
+  var d=VS.ease.outC(VS.prog(t,.9,1.25));c.m.style.strokeDasharray=c.L;c.m.style.strokeDashoffset=c.L*(1-d);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

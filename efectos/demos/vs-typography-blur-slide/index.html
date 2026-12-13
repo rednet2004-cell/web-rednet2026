@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-blur-slide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "blur-slide" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;display:grid;place-content:center;text-align:center;font-family:Geist,sans-serif}
+.t{font:800 96px/1.05 Geist,sans-serif;color:#17161a;letter-spacing:-.04em;margin:0}
+.t span{display:inline-block;margin:0 .12em}
+.s{margin-top:26px;font:400 30px/1.3 Geist,sans-serif;color:#7a766f}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: blur-slide
+/*META {"nombre":"Palabras que suben desde el desenfoque","resumen":"El título entra palabra por palabra: cada una sube un poco, pasa de desenfocada a nítida y de transparente a sólida, las tres cosas con la misma curva; el subtítulo arranca antes de que el título termine.","usar":"Títulos limpios y modernos para cualquier sección.","enVideo":"La entrada de texto más versátil para presentar una idea.","etiquetas":["tipografia","titulo","desenfoque","palabras","escalonado","subtitulo"]} META*/
+
+var h='<div class="sc"><p class="t" id="t">'+'Tu negocio, visible en Google'.split(' ').map(function(w){return '<span>'+w+'</span>'}).join('')+'</p><p class="s" id="s">Sin pagar anuncios todos los meses</p></div>';
+VS.shot({variantes:[{nombre:'blur-slide',etiqueta:'',dur:3.6,quieto:3,html:h,
+ init:function(f){return {w:VS.$$('#t span',f),s:VS.$('#s',f)}},
+ render:function(t,c){
+  function ap(el,t0){var p=VS.ease.outC(VS.prog(t,t0,t0+.6));el.style.opacity=p;el.style.transform='translateY('+(.38*(1-p))+'em)';el.style.filter='blur('+(18*(1-p))+'px)'}
+  c.w.forEach(function(el,i){ap(el,.2+i*.13)});ap(c.s,.75);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
