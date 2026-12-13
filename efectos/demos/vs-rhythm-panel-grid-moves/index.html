@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-panel-grid-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "panel-grid-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0a0e}
+.pn{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.pn .in{position:absolute;inset:0;transform-origin:0 0}
+.pn::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 #fff}
+.edge{position:absolute;inset:0;pointer-events:none}
+.ttl{position:absolute;left:60px;bottom:50px;font:800 84px/1 Geist,sans-serif;letter-spacing:-.05em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5);opacity:0;z-index:5}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: panel-grid-moves
+/*META {"nombre":"Viñetas de cómic al ritmo","variantes":["comic-panel-split"],"resumen":"La pantalla se parte en tres viñetas diagonales tipo cómic, cada una con un encuadre distinto del mismo objeto; caen una, dos, tres y la última se come la pantalla para quedar como afiche.","usar":"Mostrar un mismo producto desde varios ángulos con energía.","enVideo":"Tramo rítmico con tres golpes que terminan en un afiche.","etiquetas":["ritmo","comic","viñetas","diagonal","afiche","encuadres"]} META*/
+
+var U=VS.ui({tema:'oscuro',titulo:'producto.app',h:'Tu panel',tipo:'panel',semilla:8});
+// encuadres de cada viñeta (centro y zoom) y polígonos diagonales
+var V=[{x:640,y:360,z:1.1},{x:740,y:170,z:2.6},{x:900,y:420,z:2}];
+var POLY=['0 0,470 0,350 720,0 720','490 0,900 0,780 720,370 720','920 0,1280 0,1280 720,800 720'];
+var h='<div class="sc">'+V.map(function(){return '<div class="pn"><div class="in">'+U+'</div></div>'}).join('')+'<svg class="edge" width="1280" height="720"><g id="ed" stroke="#fff" stroke-width="10" fill="none"></g></svg><div class="ttl" id="tt">Desde todos los ángulos</div></div>';
+VS.shot({variantes:[{nombre:'panel-grid-moves · comic-panel-split',etiqueta:'',dur:5.2,quieto:2.0,html:h,
+ init:function(f){return {pn:VS.$$('.pn',f),in:VS.$$('.pn .in',f),tt:VS.$('#tt',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var B=[.7,1.1,1.5],eat=VS.ease.inOutExpo(VS.prog(t,2.3,2.9));
+  c.pn.forEach(function(el,i){
+   var on=t>=B[i],slam=VS.ease.outC(VS.prog(t,B[i],B[i]+.12));
+   var poly=POLY[i];if(i===2&&eat>0){poly=['0 0,1280 0,1280 720,0 720'][0];}
+   el.style.clipPath=on?'polygon('+(i===2&&eat>0?interp(POLY[2],'0 0,1280 0,1280 720,0 720',eat):poly).split(',').map(function(p){return p.trim().split(' ').map(function(v){return v+'px'}).join(' ')}).join(',')+')':'polygon(0 0,0 0,0 0)';
+   var v=V[i];el.firstChild.style.transform='translate(640px,360px) scale('+(v.z*(1.15-.15*slam))+') translate('+(-v.x)+'px,'+(-v.y)+'px)';
+   el.style.zIndex=i;el.style.filter=on&&t<B[i]+.08?'brightness(2)':'none';
+  });
+  c.tt.style.opacity=VS.ease.outC(VS.prog(t,2.9,3.3));c.sc.style.opacity=VS.fade(t,5.2,.3);
+ }}]});
+function interp(a,b,p){var A=a.split(','),Bp=b.split(',');return A.map(function(q,i){var x=q.trim().split(' '),y=Bp[i].trim().split(' ');return VS.lerp(+x[0],+y[0],p)+' '+VS.lerp(+x[1],+y[1],p)}).join(',')}
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

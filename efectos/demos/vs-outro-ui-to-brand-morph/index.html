@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-slug="vs-outro-ui-to-brand-morph">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "ui-to-brand-morph" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0d0c10;perspective:900px}
+.ic{position:absolute;left:640px;top:330px;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:34px;background:linear-gradient(145deg,#2f5bff,#7c8cff);box-shadow:0 20px 50px rgba(47,91,255,.4);display:grid;place-items:center;will-change:transform}
+.ic i{width:56px;height:56px;border-radius:14px;border:8px solid #fff;box-sizing:border-box}
+.br{position:absolute;left:640px;top:330px;width:140px;height:140px;margin:-70px 0 0 -70px;will-change:transform}
+.br b{position:absolute;inset:0;border-radius:50%;background:#f2f0ec}
+.br s{position:absolute;left:30px;top:56px;width:80px;height:28px;background:#ffb347;transform:skewX(-30deg) scaleX(0);transform-origin:0 50%}
+.wm{position:absolute;left:0;right:0;top:440px;text-align:center;font:750 64px/1 Geist,sans-serif;letter-spacing:-.04em;color:#f2f0ec}
+.wm span{display:inline-block}
+.in{position:absolute;left:340px;top:300px;width:600px;height:72px;border-radius:36px;background:#1f1f27;border:1px solid #34343f;display:flex;align-items:center;padding:0 26px;box-sizing:border-box;font:400 24px/1 Geist,sans-serif;color:#a8a39b;will-change:width,left,transform}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: ui-to-brand-morph
+/*META {"nombre":"Interfaz que se transforma en logo","variantes":["icon-flip-bloom","input-morph-assemble"],"resumen":"Ícono: un ícono de la app gira hasta ser una línea y de esa línea se abre el logo de la marca, con el nombre cayendo letra a letra. Campo: una barra de búsqueda se encoge, se transforma en el símbolo y se arma el logotipo.","usar":"Último plano antes del cierre: \"la interfaz que usas todos los días es la marca\".","enVideo":"Pasar de la interfaz a la marca en un solo movimiento.","etiquetas":["cierre","logo","icono","transformar","marca","campo"]} META*/
+
+var W='tumarca',WM='<div class="wm">'+W.split('').map(function(c){return '<span>'+c+'</span>'}).join('')+'</div>';
+function letters(t,a,sp){sp.forEach(function(el,i){var p=VS.ease.outBack(VS.prog(t,a+i*.06,a+i*.06+.35));el.style.opacity=VS.clamp(p);el.style.transform='translateY('+((1-p)*-30)+'px)'})}
+var vA={nombre:'ui-to-brand-morph · icon-flip-bloom',etiqueta:'Ícono',dur:5,quieto:2.4,
+ html:'<div class="sc"><div class="ic" id="ic"><i></i></div><div class="br" id="br"><b></b><s></s></div>'+WM+'</div>',
+ init:function(f){return {ic:VS.$('#ic',f),br:VS.$('#br',f),s:VS.$('#br s',f),sp:VS.$$('.wm span',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var fl=VS.ease.inC(VS.prog(t,.8,1.2));c.ic.style.transform='rotateY('+(fl*90)+'deg)';c.ic.style.opacity=t<1.2?1:0;
+  var bl=VS.ease.outBack(VS.prog(t,1.2,1.7));c.br.style.transform='scaleX('+(t<1.2?0:Math.max(.03,bl))+') scaleY('+(t<1.2?0:1)+')';
+  c.s.style.transform='skewX(-30deg) scaleX('+VS.ease.outC(VS.prog(t,1.7,2.1))+')';
+  letters(t,2.0,c.sp);c.sc.style.opacity=VS.fade(t,5,.3)}};
+var vB={nombre:'ui-to-brand-morph · input-morph-assemble',etiqueta:'Campo de texto',dur:5.6,quieto:2.6,
+ html:'<div class="sc"><div class="in" id="in"><span id="ph">Buscar…</span></div><div class="br" id="br" style="opacity:0"><b></b><s></s></div>'+WM+'</div>',
+ init:function(f){return {in:VS.$('#in',f),ph:VS.$('#ph',f),br:VS.$('#br',f),s:VS.$('#br s',f),sp:VS.$$('.wm span',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.ph.textContent=t<.4?'Buscar…':'¿qué necesitas?'.slice(0,Math.max(0,Math.floor((t-.4)*14)));
+  var sh=VS.ease.inOutC(VS.prog(t,1.6,2.4)),w=VS.lerp(600,140,sh),hh=VS.lerp(72,140,sh);
+  c.in.style.width=w+'px';c.in.style.height=hh+'px';c.in.style.left=(640-w/2)+'px';c.in.style.top=(330-hh/2)+'px';c.in.style.borderRadius=VS.lerp(36,70,sh)+'px';
+  c.in.style.background=sh>.95?'#f2f0ec':'';c.ph.style.opacity=1-VS.prog(t,1.6,1.9);
+  c.in.style.opacity=t<2.45?1:0;c.br.style.opacity=t<2.4?0:1;
+  c.s.style.transform='skewX(-30deg) scaleX('+VS.ease.outC(VS.prog(t,2.5,2.9))+')';
+  letters(t,2.8,c.sp);c.sc.style.opacity=VS.fade(t,5.6,.3)}};
+VS.shot({variantes:[vA,vB]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

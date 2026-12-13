@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-data-timeline-travel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "timeline-travel" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0d0f16;color:#e8eefc}
+.w{position:absolute;left:0;top:0;width:4200px;height:720px;transform-origin:0 0;will-change:transform}
+.ln{position:absolute;left:0;right:0;top:470px;height:2px;background:#2a3348}
+.tk{position:absolute;top:462px;width:2px;height:18px;background:#4a5574}
+.ms{position:absolute;top:452px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#0d0f16;border:3px solid #7c8cff}
+.yr{position:absolute;top:510px;width:200px;margin-left:-100px;text-align:center;font:600 22px/1 "Geist Mono",monospace;color:#7f8aa6}
+.cd{position:absolute;top:240px;width:300px;height:170px;margin-left:-150px;border-radius:18px;background:#f6f4f0;color:#17161a;padding:22px;box-sizing:border-box;transform-origin:50% 100%;will-change:transform}
+.cd b{display:block;font:700 30px/1.1 Geist,sans-serif;letter-spacing:-.02em;margin-bottom:8px}.cd span{font:400 17px/1.35 Geist,sans-serif;color:#6d675f}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: timeline-travel
+/*META {"nombre":"Viaje por una línea de tiempo","resumen":"La cámara recorre una línea de tiempo horizontal acelerando entre hitos; en cada marca una tarjeta se levanta y se queda un instante, y en el último hito frena en seco y se acerca.","usar":"Historia de la empresa, hitos de un proyecto o versiones de un producto.","enVideo":"Contar una trayectoria en pocos segundos.","etiquetas":["datos","linea de tiempo","hitos","historia","viaje","tarjetas"]} META*/
+
+var M=[[400,'2019','Primer local','Abrimos en Santiago.'],[1300,'2021','Tienda online','Ventas a todo Chile.'],[2200,'2023','App propia','Reservas desde el celular.'],[3100,'2025','Nueva sede','Más equipo y más rubros.'],[3800,'2027','Lo que viene','Contenido de ejemplo.']];
+var h='<div class="sc"><div class="w" id="w"><div class="ln"></div>';for(var x=100;x<4200;x+=100)h+='<div class="tk" style="left:'+x+'px"></div>';
+M.forEach(function(m){h+='<div class="cd" style="left:'+m[0]+'px"><b>'+m[2]+'</b><span>'+m[3]+'</span></div><div class="ms" style="left:'+m[0]+'px"></div><div class="yr" style="left:'+m[0]+'px">'+m[1]+'</div>'});h+='</div></div>';
+VS.shot({variantes:[{nombre:'timeline-travel',etiqueta:'',dur:6.6,quieto:1.3,html:h,
+ init:function(f){return {w:VS.$('#w',f),cd:VS.$$('.cd',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var K=[[0,{x:400}],[.6,{x:400}]],tt=.6;for(var i=1;i<5;i++){tt+=.75;K.push([tt,{x:M[i][0]}]);tt+=.45;K.push([tt,{x:M[i][0]}])}
+  var k=VS.kf(t,K,VS.ease.inOutC),last=t>tt-.45,z=1+.35*VS.ease.outC(VS.prog(t,tt-.45,tt+.4));
+  c.w.style.transform='translate(640px,0) scale('+z+') translate('+(-k.x)+'px,'+(-(z-1)*300/z)+'px)';
+  c.cd.forEach(function(el,i){var d=Math.abs(k.x-M[i][0]),p=VS.clamp(1-d/350);var s=VS.ease.outBack(p);el.style.transform='rotateX('+((1-s)*80)+'deg) translateY('+((1-p)*30)+'px)';el.style.opacity=.15+.85*p});
+  c.sc.style.opacity=VS.fade(t,6.6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

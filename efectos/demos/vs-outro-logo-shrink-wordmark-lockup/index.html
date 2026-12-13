@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-outro-logo-shrink-wordmark-lockup">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "logo-shrink-wordmark-lockup" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0a0a0d}
+.ring{position:absolute;left:640px;top:330px;border-radius:50%;border:10px solid #ff5a3c;box-shadow:0 0 40px #ff5a3c,inset 0 0 30px rgba(255,90,60,.6);will-change:transform}
+.lg{position:absolute;left:640px;top:330px;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:26px;background:#f2f0ec;display:grid;place-items:center;will-change:transform}
+.lg i{width:44px;height:44px;border-radius:50%;border:9px solid #0a0a0d;box-sizing:border-box;position:relative}
+.lg i::after{content:"";position:absolute;right:-12px;bottom:-12px;width:16px;height:16px;border-radius:4px;background:#ff5a3c}
+.wm{position:absolute;left:600px;top:294px;font:750 72px/1 Geist,sans-serif;letter-spacing:-.04em;color:#f2f0ec;white-space:nowrap}
+.wm span{display:inline-block}
+.tg{position:absolute;left:0;right:0;top:430px;text-align:center;font:500 22px/1 Geist,sans-serif;color:#ff8a6c;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: logo-shrink-wordmark-lockup
+/*META {"nombre":"Aro que se cierra en el logo y entra el nombre","resumen":"Un aro grande de neón se cierra rápido en un punto blanco, frena con un pequeño sobrepaso y se convierte en el logo; el logo se corre a la izquierda y el nombre entra letra a letra, con el lema al final.","usar":"Cierre de marca: de mucha energía gráfica a un logo ordenado.","enVideo":"Plano final con el logo completo (símbolo + nombre + lema).","etiquetas":["cierre","logo","marca","aro","lockup","neon"]} META*/
+
+var W='tumarca';
+VS.shot({variantes:[{nombre:'logo-shrink-wordmark-lockup',etiqueta:'',dur:5.2,quieto:3.4,
+ html:'<div class="sc"><div class="ring" id="rg"></div><div class="lg" id="lg"><i></i></div><div class="wm" id="wm">'+W.split('').map(function(c){return '<span>'+c+'</span>'}).join('')+'</div><div class="tg" id="tg">Hecho para crecer contigo</div></div>',
+ init:function(f){return {rg:VS.$('#rg',f),lg:VS.$('#lg',f),sp:VS.$$('#wm span',f),tg:VS.$('#tg',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var sh=VS.ease.inExpo(VS.prog(t,.1,1.1)),R=VS.lerp(560,30,sh);
+  c.rg.style.cssText='width:'+R*2+'px;height:'+R*2+'px;margin:'+(-R)+'px 0 0 '+(-R)+'px;opacity:'+(t<1.15?1:0);
+  var pop=VS.spring(t-1.1,260,.4);c.lg.style.opacity=t<1.1?0:1;
+  var mv=VS.ease.inOutC(VS.prog(t,1.6,2.2));c.lg.style.transform='translateX('+(-190*mv)+'px) scale('+(t<1.1?0:pop)+')';
+  c.sp.forEach(function(el,i){var a=2.05+i*.07,p=VS.ease.outC(VS.prog(t,a,a+.3));el.style.opacity=p;el.style.transform='translateX('+((1-p)*-30)+'px)'});
+  var g=VS.ease.outC(VS.prog(t,2.9,3.4));c.tg.style.opacity=g;c.tg.style.transform='translateY('+((1-g)*12)+'px)';
+  c.sc.style.opacity=VS.fade(t,5.2,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

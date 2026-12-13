@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-slug="vs-data-gauge-readout-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "gauge-readout-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0c0d12;color:#e8eefc}
+.gs{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:60px}
+.g{position:relative;width:300px;height:220px;text-align:center}
+.g svg{position:absolute;left:0;top:0}
+.g b{position:absolute;left:0;right:0;top:130px;font:750 44px/1 Geist,sans-serif;letter-spacing:-.03em}
+.g small{position:absolute;left:0;right:0;top:184px;font:500 14px/1 "Geist Mono",monospace;letter-spacing:.12em;color:#7f8aa6}
+.tp{position:absolute;left:0;right:0;top:250px;height:220px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.tp .st{position:absolute;top:60px;left:0;white-space:nowrap;font:700 90px/1 Geist,sans-serif;letter-spacing:-.04em;color:#3a4460;will-change:transform}
+.tp .st span{display:inline-block;width:240px;text-align:center}
+.pt{position:absolute;left:640px;top:220px;width:0;height:0;border:16px solid transparent;border-top-color:#ff5a3c;margin-left:-16px}
+.pl{position:absolute;left:520px;top:258px;width:240px;height:206px;border:3px solid #ff5a3c;border-radius:18px}
+.cp{position:absolute;left:0;right:0;top:500px;text-align:center;font:500 18px/1 "Geist Mono",monospace;letter-spacing:.14em;color:#7f8aa6}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: gauge-readout-moves
+/*META {"nombre":"Indicadores que se encienden","variantes":["needle-sweep-selftest","tape-scroll-fixed-pointer"],"resumen":"Autoprueba: al encender, las agujas de tres diales recorren todo el arco y vuelven a su valor real. Cinta: una cinta de números corre bajo un indicador fijo y frena en un valor grande.","usar":"Paneles de indicadores, rendimiento, velocidad o metas.","enVideo":"Ceremonia de \"encendido\" de un panel o revelar un indicador con un gran salto.","libreria":"SVG + JS (demo propia)","etiquetas":["datos","dial","aguja","indicador","velocidad","panel"]} META*/
+
+function arc(){return '<svg width="300" height="220" viewBox="0 0 300 220"><path d="M30 170 A120 120 0 1 1 270 170" fill="none" stroke="#1f2638" stroke-width="16" stroke-linecap="round"/><path class="vl" d="M30 170 A120 120 0 1 1 270 170" fill="none" stroke="#38d6c4" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><line class="nd" x1="150" y1="150" x2="150" y2="60" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#fff"/></svg>'}
+var G=[['VELOCIDAD',.82,'92'],['SEO',.64,'71'],['ACCESIBILIDAD',.9,'98']];
+var vA={nombre:'gauge-readout-moves · needle-sweep-selftest',etiqueta:'Autoprueba',dur:5,quieto:1.3,
+ html:'<div class="sc"><div class="gs">'+G.map(function(g){return '<div class="g">'+arc()+'<b>0</b><small>'+g[0]+'</small></div>'}).join('')+'</div></div>',
+ init:function(f){return {g:VS.$$('.g',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){c.g.forEach(function(el,i){var a=.4+i*.15,up=VS.ease.inOutC(VS.prog(t,a,a+.6)),dn=VS.spring(t-a-.6,120,.45),v=t<a+.6?up:VS.lerp(1,G[i][1],dn);
+   // arco de 240°: de -120° a +120°
+   el.querySelector('.nd').setAttribute('transform','rotate('+(-120+240*v)+' 150 150)');
+   el.querySelector('.vl').setAttribute('stroke-dasharray',(v*100)+' 100');
+   el.querySelector('b').textContent=Math.round(v*(+G[i][2]/G[i][1]))});
+  c.sc.style.opacity=VS.fade(t,5,.3)}};
+var NUM=[];for(var i=0;i<40;i++)NUM.push(1000+i*250);
+var vB={nombre:'gauge-readout-moves · tape-scroll-fixed-pointer',etiqueta:'Cinta',dur:5,quieto:3,
+ html:'<div class="sc"><div class="tp"><div class="st" id="st">'+NUM.map(function(n){return '<span>'+n.toLocaleString('es-CL')+'</span>'}).join('')+'</div></div><div class="pt"></div><div class="pl"></div><div class="cp">PEDIDOS DEL MES · DATO DE EJEMPLO</div></div>',
+ init:function(f){return {st:VS.$('#st',f),sp:VS.$$('#st span',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){var p=VS.ease.outQuint(VS.prog(t,.4,3.2)),k=VS.lerp(0,36,p);                 // se detiene en el elemento 36
+  c.st.style.transform='translateX('+(640-120-k*240)+'px)';
+  c.sp.forEach(function(el,i){el.style.color=Math.abs(i-k)<.5&&p>.99?'#fff':''});c.sc.style.opacity=VS.fade(t,5,.3)}};
+VS.shot({variantes:[vA,vB]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

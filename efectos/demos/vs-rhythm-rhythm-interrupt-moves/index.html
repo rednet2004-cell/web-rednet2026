@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-rhythm-interrupt-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "rhythm-interrupt-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;overflow:hidden}
+.st{position:absolute;inset:0;transform-origin:1020px 214px}
+.gr{position:absolute;left:80px;top:80px;right:80px;bottom:80px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;font-family:Geist,sans-serif}
+.cd{background:#fff;border-radius:18px;padding:28px;box-shadow:0 2px 0 rgba(0,0,0,.05);color:#5d5a55;font-size:20px}
+.cd b{display:block;color:#17161a;font:700 54px/1.1 Geist,sans-serif;letter-spacing:-.03em;margin-top:14px}
+.cd.k{background:#17161a;color:#bdb8ae}.cd.k b{color:#ff5a3c;font-size:72px}
+.bar{height:10px;border-radius:5px;background:#e9e5dd;margin-top:22px;overflow:hidden}.bar i{display:block;height:100%;background:#ff5a3c}
+.pul{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.tag{position:absolute;left:40px;bottom:30px;font:600 18px/1 "Geist Mono",monospace;color:#17161a;background:#fff;padding:8px 12px;border-radius:8px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: rhythm-interrupt-moves
+/*META {"nombre":"Acercamiento en tres saltos secos","resumen":"La misma toma salta tres veces de tamaño sin animación entre medio (1×, 1,6×, 2,6×), siempre anclada en la cifra clave; cada salto lleva un pulso oscuro breve para que no parezca un cuadro perdido.","usar":"Obligar a mirar una cifra o un detalle concreto.","enVideo":"Corte de estilo documental que va diciendo «mira aquí, más cerca, esto es».","variantes":["jump-cut-punch-in"],"etiquetas":["ritmo","jump cut","zoom","cifra","enfasis","corte seco"]} META*/
+
+var h='<div class="sc"><div class="st" id="st"><div class="gr">'
+ +'<div class="cd">Visitas<b>18.240</b><div class="bar"><i style="width:62%"></i></div></div>'
+ +'<div class="cd">Pedidos<b>1.032</b><div class="bar"><i style="width:48%"></i></div></div>'
+ +'<div class="cd k">Conversión<b>+38%</b><div class="bar"><i style="width:80%"></i></div></div>'
+ +'<div class="cd">Ticket medio<b>$24.900</b></div><div class="cd">Devoluciones<b>1,2%</b></div><div class="cd">Clientes nuevos<b>412</b></div>'
+ +'</div></div><div class="pul" id="pu"></div><div class="tag" id="tg">1×</div></div>';
+VS.shot({variantes:[{nombre:'jump-cut-punch-in',etiqueta:'',dur:4.5,quieto:3.6,html:h,
+ init:function(f){return {st:VS.$('#st',f),pu:VS.$('#pu',f),tg:VS.$('#tg',f)}},
+ render:function(t,c){
+  var cuts=[1.15,2.3],st=t<cuts[0]?0:t<cuts[1]?1:2,sc=[1,1.6,2.6][st],k=[0,.6,1][st];   // saltos sin interpolación, anclados en la cifra
+  c.st.style.transform='translate('+(-380*k)+'px,'+(146*k)+'px) scale('+sc+')';
+  var tick=cuts.some(function(k){return t>=k&&t<k+.07});
+  c.pu.style.opacity=tick?.12:0;
+  c.tg.textContent=sc+'×';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

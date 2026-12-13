@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-sakuga-timing-shift">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "sakuga-timing-shift" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;overflow:hidden;font-family:Geist,sans-serif}
+.sc.inv{background:#17161a}
+.ln{position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at var(--x) 50%,#f4f1eb 0 1.2deg,transparent 1.2deg 9deg)}
+.cd{position:absolute;left:0;top:0;width:240px;height:150px;margin:-75px 0 0 -120px;border-radius:20px;background:#ff5a3c;color:#fff;padding:22px;box-sizing:border-box;font:700 22px/1.2 Geist,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.cd b{display:block;font-size:52px;letter-spacing:-.03em;margin-top:6px}
+.sp{position:absolute;left:0;top:0;height:6px;border-radius:3px;background:#17161a;transform-origin:100% 50%}
+.lb{position:absolute;right:56px;top:46px;font:800 34px/1 "Geist Mono",monospace;color:#17161a;text-align:right}
+.lb small{display:block;font:500 16px/1.4 Geist,sans-serif;color:#7a766f;margin-top:8px}
+.sc.inv .lb{color:#f4f1eb}
+.xs{position:absolute;left:56px;right:56px;bottom:52px;height:26px;display:flex;gap:3px}
+.xs i{flex:1;background:#e3ded4;border-radius:2px}.xs i.on{background:#17161a}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: sakuga-timing-shift
+/*META {"nombre":"De cuadro a cuadro a fluido","resumen":"Una tarjeta avanza a saltos, cambiando de pose cada 3 cuadros como un dibujo animado a mano; en el clímax dos cuadros de impacto invierten la imagen y desde ahí corre fluida, cuadro a cuadro, hasta frenar al centro con rebote.","usar":"Destacar la entrada de un elemento o una cifra que llega a la meta.","enVideo":"El cambio de cadencia es el golpe: de lo artesanal a la aceleración.","etiquetas":["ritmo","animacion","cuadros","impacto","anime","velocidad"]} META*/
+
+var sp='';for(var i=0;i<9;i++)sp+='<i class="sp"></i>';
+var xs='';for(i=0;i<50;i++)xs+='<i></i>';
+var h='<div class="sc" id="sc"><div class="ln" id="ln"></div>'+sp+'<div class="cd" id="cd">Meta del mes<b>100%</b></div>'
+ +'<div class="lb" id="lb">ON 3s<small>una pose cada 3 cuadros</small></div><div class="xs" id="xs">'+xs+'</div></div>';
+VS.shot({variantes:[{nombre:'sakuga-timing-shift',etiqueta:'',dur:5,quieto:4.2,html:h,
+ init:function(f){return {sc:VS.$('#sc',f),ln:VS.$('#ln',f),cd:VS.$('#cd',f),sp:VS.$$('.sp',f),lb:VS.$('#lb',f),xs:VS.$$('#xs i',f),px:null}},
+ render:function(t,c){
+  var f=t*30,x,y=360,rot=0,sx=1,sy=1,v=0,SW=48;
+  if(f<SW){                                                          // a 3 cuadros: pose congelada por paso
+   var q=Math.floor(f/3)*3,k=q/3;
+   x=140+(1100-140)*q/(SW-3);rot=Math.sin(q*1.7)*5;y=360+(k%2?-18:-2);
+   sx=k%2?.97:1.035;sy=k%2?1.035:.97;
+  }else{                                                             // a 1 cuadro: sprint de vuelta al centro
+   var p=VS.prog(f,SW,SW+30),e=1-Math.pow(1-p,4),ov=Math.sin(VS.prog(f,SW+30,SW+42)*Math.PI)*40*(1-VS.prog(f,SW+30,SW+48));
+   x=VS.lerp(1100,640,e)-ov;
+   var e2=1-Math.pow(1-VS.prog(f+1,SW,SW+30),4);v=Math.abs(VS.lerp(1100,640,e2)-VS.lerp(1100,640,e));
+   sx=1+Math.min(.3,v/60);sy=1-Math.min(.1,v/180);
+   var land=VS.prog(f,SW+30,SW+36);if(land>0&&land<1){sx=.92;sy=1.07}
+  }
+  c.cd.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+sx+','+sy+')';
+  c.sp.forEach(function(el,i){var on=v>6;el.style.opacity=on?.8:0;var L=v*(2.5+i%3);el.style.width=L+'px';
+   el.style.transform='translate('+(x+130)+'px,'+(y-60+i*15)+'px)'});
+  var imp=f>=SW&&f<SW+2;c.sc.classList.toggle('inv',imp);c.ln.style.opacity=imp?1:0;c.ln.style.setProperty('--x',x+'px');
+  var on1=f>=SW;c.lb.innerHTML=on1?'ON 1s<small>un cuadro por paso, fluido</small>':'ON 3s<small>una pose cada 3 cuadros</small>';
+  c.lb.style.transform='scale('+(on1&&f<SW+6?1.25:1)+')';c.lb.style.transformOrigin='100% 0';
+  c.xs.forEach(function(el,i){var fr=i*2;el.className=(fr<SW?fr%3===0:true)&&fr<=f?'on':''});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-slug="vs-outro-ui-strip-away-outro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "ui-strip-away-outro" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#050506}
+.ed{position:absolute;inset:0;background:#f6f4f0;display:grid;grid-template-columns:220px 1fr 260px;grid-template-rows:56px 1fr;gap:0}
+.ed>div{will-change:transform,opacity}
+.tb{grid-column:1/4;border-bottom:1px solid #e6e1d8;display:flex;align-items:center;padding:0 20px;gap:12px}
+.tb i{width:90px;height:12px;border-radius:6px;background:#e3ddd2}
+.lf{border-right:1px solid #e6e1d8;padding:20px;display:flex;flex-direction:column;gap:12px}.lf i{height:12px;border-radius:6px;background:#e3ddd2}
+.cv{padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#efebe3}.cv i{border-radius:14px;background:#fff}
+.rt{border-left:1px solid #e6e1d8;padding:20px;display:flex;flex-direction:column;gap:14px}.rt i{height:40px;border-radius:10px;background:#efebe3}
+.bt{position:absolute;left:1046px;top:10px;width:150px;height:38px;border-radius:10px;background:#ff5a3c;color:#fff;font:600 17px/38px Geist,sans-serif;text-align:center;will-change:transform;z-index:3}
+.cur{position:absolute;left:0;top:0;width:30px;z-index:4;will-change:transform}
+.wm{position:absolute;left:0;right:0;top:320px;text-align:center;font:800 90px/1 Geist,sans-serif;letter-spacing:-.05em;color:#f2f0ec;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: ui-strip-away-outro
+/*META {"nombre":"Interfaz que se evapora tras publicar","resumen":"Un cursor hace clic en \"Publicar\" y toda la interfaz se evapora por capas, de los bordes hacia el centro; en negro queda solo el botón, que se agranda y luego le cede el lugar al logo.","usar":"Cierre con sentido de \"listo, publicado\": un clic y todo lo demás sobra.","enVideo":"Plano final que conecta la acción del producto con la marca.","etiquetas":["cierre","publicar","boton","evaporar","interfaz","logo"]} META*/
+
+var h='<div class="sc"><div class="ed"><div class="tb"><i></i><i style="width:60px"></i></div><div class="lf">'+'<i></i>'.repeat(9)+'</div><div class="cv">'+'<i></i>'.repeat(4)+'</div><div class="rt">'+'<i></i>'.repeat(6)+'</div></div>'
+ +'<div class="bt" id="bt">Publicar</div><svg class="cur" id="cu" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#17161a" stroke-width="1.6"/></svg><div class="wm" id="wm">tumarca</div></div>';
+VS.shot({variantes:[{nombre:'ui-strip-away-outro',etiqueta:'',dur:6,quieto:2.6,html:h,
+ init:function(f){var parts=VS.$$('.ed i',f).concat(VS.$$('.ed>div',f));return {p:parts,ed:VS.$('.ed',f),bt:VS.$('#bt',f),cu:VS.$('#cu',f),wm:VS.$('#wm',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var cm=VS.ease.inOutC(VS.prog(t,.2,1.1));c.cu.style.transform='translate('+VS.lerp(800,1110,cm)+'px,'+VS.lerp(500,26,cm)+'px) scale('+(t>1.15&&t<1.27?.85:1)+')';c.cu.style.opacity=1-VS.prog(t,1.5,1.8);
+  // evaporación de afuera hacia el centro: según la distancia de cada pieza al centro
+  c.p.forEach(function(el){var r=el.getBoundingClientRect?el._d:0;if(el._d==null){var b=el.getBoundingClientRect(),f=c.ed.getBoundingClientRect(),s=f.width/1280;el._d=Math.hypot((b.left+b.width/2-f.left)/s-640,(b.top+b.height/2-f.top)/s-360)}
+   var a=1.3+(1-el._d/740)*.9,p=VS.ease.inC(VS.prog(t,a,a+.45));el.style.opacity=1-p;el.style.transform='translateY('+(-20*p)+'px) scale('+(1-.1*p)+')';el.style.filter='blur('+(6*p)+'px)'});
+  c.ed.style.background=t>2.4?'transparent':'';
+  var mv=VS.ease.inOutC(VS.prog(t,2.5,3.2)),out=VS.prog(t,3.7,4.1);
+  c.bt.style.transform='translate('+VS.lerp(0,-1046+565,mv)+'px,'+VS.lerp(0,330,mv)+'px) scale('+VS.lerp(1,1.6,mv)*(1-out*.3)+')';c.bt.style.opacity=1-out;
+  var w=VS.ease.outC(VS.prog(t,3.9,4.5));c.wm.style.opacity=w;c.wm.style.transform='scale('+(.94+.06*w)+')';
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

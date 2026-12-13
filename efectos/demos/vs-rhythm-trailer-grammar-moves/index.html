@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-trailer-grammar-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "trailer-grammar-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000;overflow:hidden;font-family:Geist,sans-serif}
+.s{position:absolute;inset:0;opacity:0}
+.s1{background:#17161a}.s1 .ui{position:absolute;inset:0;transform-origin:50% 50%}
+.s2{background:#ff5a3c;display:grid;place-items:center}.s2 b{font:900 220px/1 Geist,sans-serif;color:#fff;letter-spacing:-.06em}
+.s3{background:#f4f1eb}.s3 .z{position:absolute;left:50%;top:50%;width:540px;margin:-150px 0 0 -270px;background:#fff;border-radius:24px;padding:34px;box-sizing:border-box;box-shadow:0 30px 60px rgba(0,0,0,.15)}
+.s3 .z small{font-size:22px;color:#7a766f}.s3 .z div{font:700 40px/1.2 Geist,sans-serif;color:#17161a;margin-top:12px}
+.s3 .z i{display:block;height:14px;border-radius:7px;background:#ff5a3c;margin-top:26px}
+.tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f4f1eb}
+.tt b{font:800 96px/1 Geist,sans-serif}.tt span{display:block;margin-top:22px;font:400 26px/1 Geist,sans-serif;color:#9a958c;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: trailer-grammar-moves
+/*META {"nombre":"Gancho de tráiler: tres tomas, negro y título","resumen":"Antes de empezar, tres tomas muy distintas de 0,3 s cada una, con corte seco y un leve empuje dentro de cada una; luego un instante de negro absoluto y recién ahí entra el título, subiendo suave mientras las letras se juntan.","usar":"Abrir un video de lanzamiento con un gancho antes del título.","enVideo":"El cold open de un tráiler: lo más llamativo primero, silencio, y la marca.","variantes":["trailer-bumper"],"aproximada":"En el video real el negro coincide con un silencio en la música; aquí no hay audio.","etiquetas":["ritmo","trailer","gancho","cortes","titulo","apertura"]} META*/
+
+var h='<div class="sc"><div class="s s1"><div class="ui" id="u1">'+VS.ui({tema:'noche',titulo:'estudio.app',h:'Proyectos',tipo:'grafico',semilla:5})+'</div></div>'
+ +'<div class="s s2"><b id="u2">3×</b></div>'
+ +'<div class="s s3"><div class="z" id="u3"><small>Páginas más vistas</small><div>/precios · 4.812</div><i style="width:82%"></i></div></div>'
+ +'<div class="tt" id="tt"><b>norte</b><span>Todo tu equipo, en un lugar</span></div></div>';
+VS.shot({variantes:[{nombre:'trailer-bumper',etiqueta:'',dur:4.7,quieto:3.6,html:h,
+ init:function(f){return {s:VS.$$('.s',f),u:[VS.$('#u1',f),VS.$('#u2',f),VS.$('#u3',f)],tt:VS.$('#tt',f),b:VS.$('#tt b',f)}},
+ render:function(t,c){
+  var D=.3;                                                      // 9 cuadros a 30 fps
+  c.s.forEach(function(el,i){var on=t>=i*D&&t<(i+1)*D;el.style.opacity=on?1:0;
+   var push=1+.04*VS.prog(t,i*D,(i+1)*D);c.u[i].style.transform='scale('+(i===2?2.2*push:push)+')'});
+  var p=VS.prog(t,1.1,1.63),e=VS.ease.outC(p);                    // negro de 0,9 a 1,1 s; título después
+  c.tt.style.opacity=p;c.tt.style.transform='translateY('+(44*(1-e))+'px)';
+  c.b.style.letterSpacing=VS.lerp(.24,-.03,VS.ease.outC(VS.prog(t,1.1,2.1)))+'em';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
