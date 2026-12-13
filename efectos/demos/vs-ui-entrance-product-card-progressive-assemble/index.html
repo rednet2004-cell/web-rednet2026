@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-product-card-progressive-assemble">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "product-card-progressive-assemble" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efece6;font-family:Geist,sans-serif}
+.cd{position:absolute;left:290px;top:110px;width:700px;height:500px;border-radius:26px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.1)}
+.f{position:absolute;opacity:0}
+.im{left:30px;top:30px;width:300px;height:440px;border-radius:18px;background:linear-gradient(135deg,#e7d5c0,#c9a989)}
+.ti{left:370px;top:44px;font:800 40px/1.05 Geist,sans-serif;color:#17161a;letter-spacing:-.02em;width:300px}
+.cg{left:370px;top:150px;padding:8px 16px;border-radius:999px;background:#efe1fb;color:#6a2ea0;font:600 16px/1 Geist,sans-serif}
+.po{left:370px;top:210px;font:500 26px/1 Geist,sans-serif;color:#7a766f}
+.po s{position:absolute;left:-4px;top:50%;height:3px;background:#17161a;width:0}
+.pn{left:500px;top:198px;font:800 44px/1 Geist,sans-serif;color:#ff5a3c;transform-origin:0 70%}
+.ln{left:370px;width:290px;height:12px;border-radius:6px;background:#e9e5dd}
+.ln i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#ffe2d9;width:0}
+.fc{position:absolute;left:0;top:0;width:14px;height:34px;border-radius:3px;background:#3b6cff;box-shadow:0 0 0 6px rgba(59,108,255,.2)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: product-card-progressive-assemble
+/*META {"nombre":"Ficha de producto que se arma sola","resumen":"Una ficha de producto se construye campo por campo, como si la llenara un robot: un cursor de relleno salta adelante y aparecen la foto, el título y la categoría; el precio original se tacha y salta con resorte el precio nuevo, y el texto se revela línea a línea.","usar":"Mostrar carga automática de productos o fichas generadas con IA.","enVideo":"Demo de «tu catálogo se llena solo».","etiquetas":["entrada","producto","ficha","precio","autocompletar","ia"]} META*/
+
+var ln='';for(var i=0;i<4;i++)ln+='<div class="f ln" style="top:'+(290+i*30)+'px;width:'+[290,260,280,180][i]+'px"><i></i></div>';
+var h='<div class="sc"><div class="cd" id="cd"><div class="f im"></div><div class="f ti">Lámpara de cerámica</div><div class="f cg">Iluminación</div>'
+ +'<div class="f po">$34.990<s id="sk"></s></div><div class="f pn" id="pn">$27.990</div>'+ln+'<div class="fc" id="fc"></div></div></div>';
+var ST=[[.4,[30,30]],[.8,[370,48]],[1.15,[370,150]],[1.5,[370,206]],[2.1,[500,200]],[2.5,[370,286]]];
+VS.shot({variantes:[{nombre:'product-card-progressive-assemble',etiqueta:'',dur:5,quieto:4.4,html:h,
+ init:function(f){return {f:VS.$$('.f',f),fc:VS.$('#fc',f),sk:VS.$('#sk',f),pn:VS.$('#pn',f),cd:VS.$('#cd',f),hl:VS.$$('.ln i',f)}},
+ render:function(t,c){
+  c.cd.style.opacity=VS.prog(t,0,.25);
+  var k=-1;ST.forEach(function(s,i){if(t>=s[0]-.12)k=i});
+  var to=k<0?[200,-40]:ST[k][1];c.fc.style.transform='translate('+(to[0]-20)+'px,'+to[1]+'px)';c.fc.style.opacity=t<3.6?(Math.floor(t*6)%2?.6:1):0;
+  for(var i=0;i<5;i++){var p=VS.spring(t-ST[i][0],260,.55),el=c.f[i];el.style.opacity=t>=ST[i][0]?1:0;el.style.transform=i===4?'scale('+p+')':'scale('+VS.lerp(.85,1,Math.min(1,p))+')'}
+  c.sk.style.width=VS.prog(t,1.8,2.05)*110+'px';c.f[3].style.opacity=t>=1.5?(t>2.05?.55:1):0;
+  for(var j=0;j<4;j++){var t0=2.5+j*.22,el2=c.f[5+j];el2.style.opacity=VS.prog(t,t0,t0+.12);el2.style.clipPath='inset(0 '+(100-100*VS.ease.outC(VS.prog(t,t0,t0+.3)))+'% 0 0)';
+   c.hl[j].style.width=(j===1?VS.prog(t,3.6,4)*100:0)+'%'}
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

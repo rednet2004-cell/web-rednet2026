@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-bezier-source-converge-merge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "bezier-source-converge-merge" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116;font-family:Geist,sans-serif}
+.nd{position:absolute;left:0;top:0;padding:16px 22px;border-radius:14px;background:#24232b;color:#f4f1eb;font:600 22px/1 Geist,sans-serif;white-space:nowrap;transform-origin:100% 50%}
+.hub{position:absolute;left:1000px;top:360px;width:120px;height:120px;margin:-60px;border-radius:30px;background:#ff5a3c;display:grid;place-items:center;color:#fff;font:800 22px/1 Geist,sans-serif;box-shadow:0 0 0 0 rgba(255,90,60,.4)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: bezier-source-converge-merge
+/*META {"nombre":"Fuentes que convergen en un punto","resumen":"Cuatro nodos de origen a la izquierda se conectan con curvas finas a un mismo punto a la derecha; las curvas se dibujan desfasadas, luego cada nodo viaja por su curva acelerando y achicándose hasta desaparecer, y el punto final crece con cada llegada.","usar":"Mostrar que muchas fuentes de datos terminan en un solo lugar.","enVideo":"Plano de integración: correo, planillas, web y tienda en un panel.","etiquetas":["entrada","curvas","integracion","fuentes","converger","datos"]} META*/
+
+var S=[['Correo',150],['Planillas',290],['Sitio web',430],['Tienda',570]],nd='',pt='';
+S.forEach(function(s){nd+='<div class="nd">'+s[0]+'</div>';pt+='<path d="M330 '+s[1]+' C 640 '+s[1]+', 700 360, 940 360" fill="none" stroke="#5a5866" stroke-width="2"/>'});
+var h='<div class="sc"><svg style="position:absolute;inset:0" viewBox="0 0 1280 720">'+pt+'</svg>'+nd+'<div class="hub" id="hub">Panel</div></div>';
+VS.shot({variantes:[{nombre:'bezier-source-converge-merge',etiqueta:'',dur:5,quieto:4.5,html:h,
+ init:function(f){var c={p:VS.$$('path',f),nd:VS.$$('.nd',f),hub:VS.$('#hub',f)};c.L=c.p.map(function(p){return p.getTotalLength()});return c},
+ render:function(t,c){
+  var arr=0;
+  c.p.forEach(function(p,i){var L=c.L[i],d=VS.ease.inOutC(VS.prog(t,.3+i*.15,1.1+i*.15));p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-d);
+   var t0=1.7+i*.25,m=VS.ease.inExpo(VS.prog(t,t0,t0+.8));                 // acelera por la curva
+   var pt=p.getPointAtLength(L*m),el=c.nd[i];
+   var x=m===0?330:pt.x,y=m===0?S[i][1]:pt.y;
+   el.style.transform='translate('+(x-el.offsetWidth)+'px,'+(y-27)+'px) scale('+VS.lerp(1,.1,m)+')';el.style.opacity=m>=1?0:VS.prog(t,.1+i*.1,.4+i*.1);
+   p.style.opacity=1-.7*VS.prog(t,t0+.6,t0+1);if(m>=1)arr++});
+  var last=[1.7,1.95,2.2,2.45].reduce(function(a,x){return t>=x+.8?x+.8:a},-9);
+  c.hub.style.transform='scale('+(.6+arr*.12+.1*Math.max(0,1-(t-last)/.25))+')';
+  c.hub.style.boxShadow='0 0 0 '+(Math.max(0,1-(t-last)/.4)*30)+'px rgba(255,90,60,'+(.35*Math.max(0,1-(t-last)/.4))+')';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

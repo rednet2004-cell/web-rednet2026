@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-list-stack-press">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "list-stack-press" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efece6;font-family:Geist,sans-serif}
+.ct{position:absolute;left:0;right:0;top:60px;text-align:center;font:800 64px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em}
+.ct small{display:block;margin-top:8px;font:500 20px/1 Geist,sans-serif;color:#7a766f;letter-spacing:0}
+.st{position:absolute;left:390px;top:0;width:500px;height:720px;transform-origin:50% 100%}
+.rw{position:absolute;left:0;width:500px;height:80px;border-radius:16px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.08);display:flex;align-items:center;gap:16px;padding:0 22px;box-sizing:border-box;font:600 22px/1 Geist,sans-serif;color:#17161a}
+.rw i{width:40px;height:40px;border-radius:50%}
+.rw span{margin-left:auto;font:500 18px/1 "Geist Mono",monospace;color:#13a37a}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: list-stack-press
+/*META {"nombre":"Fichas que se apilan con contador","resumen":"Fichas de una lista suben desde abajo una por una y se apilan; cada llegada comprime toda la pila con un pequeño rebote y el contador de arriba avanza un número.","usar":"Mostrar que algo se acumula: pedidos, reservas, mensajes.","enVideo":"Sensación de volumen que crece en tiempo real.","etiquetas":["entrada","pila","contador","lista","acumular","rebote"]} META*/
+
+var R=[['Camila R.','#ff5a3c'],['Diego P.','#3b6cff'],['Fernanda L.','#13a37a'],['Ignacio V.','#e8a400'],['Josefa M.','#a046e8'],['Matías C.','#2ec5c9']],rw='';
+R.forEach(function(r){rw+='<div class="rw"><i style="background:'+r[1]+'"></i>'+r[0]+'<span>Reserva ✓</span></div>'});
+var h='<div class="sc"><div class="ct"><span id="n">0</span><small>reservas hoy</small></div><div class="st" id="st">'+rw+'</div></div>';
+VS.shot({variantes:[{nombre:'list-stack-press',etiqueta:'',dur:5,quieto:4.2,html:h,
+ init:function(f){return {rw:VS.$$('.rw',f),st:VS.$('#st',f),n:VS.$('#n',f)}},
+ render:function(t,c){
+  var n=0,press=0;
+  c.rw.forEach(function(el,i){var t0=.3+i*.55,e=VS.ease.outC(VS.prog(t,t0,t0+.3)),y=620-i*92;
+   el.style.top=VS.lerp(800,y,e)+'px';el.style.opacity=t>=t0?1:0;
+   if(t>=t0+.3){n++;var k=VS.prog(t,t0+.3,t0+.5);if(k<1)press=Math.max(press,Math.sin(Math.PI*k))}});
+  c.st.style.transform='scaleY('+(1-.03*press)+')';c.n.textContent=n;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

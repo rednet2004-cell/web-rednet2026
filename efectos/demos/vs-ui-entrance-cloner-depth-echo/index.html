@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-cloner-depth-echo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "cloner-depth-echo" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#17161a;perspective:1200px;font-family:Geist,sans-serif}
+.cd{position:absolute;left:470px;top:220px;width:340px;height:240px;border-radius:22px;background:#f4f1eb;padding:26px;box-sizing:border-box;color:#17161a;font:700 30px/1.1 Geist,sans-serif}
+.cd small{display:block;margin-top:10px;font:400 18px/1.3 Geist,sans-serif;color:#7a766f}
+.cd i{display:block;height:14px;border-radius:7px;background:#ff5a3c;margin-top:40px;width:70%}
+.cl{background:rgba(244,241,235,.18);border:1px solid rgba(244,241,235,.35);color:transparent}
+.cl small,.cl i{opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: cloner-depth-echo
+/*META {"nombre":"Tarjeta que se clona en profundidad","resumen":"Una tarjeta principal se «fotocopia» al instante en siete copias semitransparentes que se ordenan en fila diagonal hacia el fondo; tras una pausa, todas vuelven aceleradas a fundirse con la original, que rebota.","usar":"Hablar de escala, copias, versiones o producción en serie.","enVideo":"Golpe visual para «multiplica tu trabajo».","etiquetas":["entrada","clonar","profundidad","eco","copias","escala"]} META*/
+
+var cl='';for(var i=7;i>=1;i--)cl+='<div class="cd cl" data-i="'+i+'"></div>';
+var h='<div class="sc">'+cl+'<div class="cd" id="m">Publicación<small>Lista para 7 redes</small><i></i></div></div>';
+VS.shot({variantes:[{nombre:'cloner-depth-echo',etiqueta:'',dur:4.5,quieto:1.8,html:h,
+ init:function(f){return {cl:VS.$$('.cl',f),m:VS.$('#m',f)}},
+ render:function(t,c){
+  var out=t>=.6?1:0,back=VS.ease.inExpo(VS.prog(t,2.2,2.75));
+  c.cl.forEach(function(el){var i=+el.dataset.i,s=VS.spring(t-.6-i*.03,260,.7)*out*(1-back);
+   el.style.transform='translate3d('+(i*70*s)+'px,'+(-i*34*s)+'px,'+(-i*110*s)+'px)';el.style.opacity=out*(1-back)*(1-i*.08)});
+  var b=VS.prog(t,2.75,3.2);c.m.style.transform='scale('+(t<.6?VS.lerp(.9,1,VS.ease.outC(VS.prog(t,0,.4))):1+(b>0&&b<1?.08*Math.sin(Math.PI*b)*Math.exp(-b):0))+')';
+  c.m.style.boxShadow=t>=.6&&t<.75?'0 0 0 8px rgba(255,255,255,.5)':'0 20px 40px rgba(0,0,0,.35)';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

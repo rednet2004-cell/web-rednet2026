@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-radial-wave">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "radial-wave" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0f0e14}
+.d{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#2a2934}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: radial-wave
+/*META {"nombre":"Onda radial sobre una grilla de puntos","resumen":"Una grilla de 17 × 9 puntos se enciende en orden de distancia al origen: cada punto crece hasta una vez y media y queda encendido; tras la primera onda, un pulso azul vuelve desde el borde hacia el centro.","usar":"Fondo de activación: «el sistema se enciende», cobertura, red.","enVideo":"Transición de energía o fondo para una cifra de alcance.","etiquetas":["entrada","puntos","onda","grilla","pulso","red"]} META*/
+
+var d='';for(var y=0;y<9;y++)for(var x=0;x<17;x++)d+='<i class="d" data-x="'+x+'" data-y="'+y+'" style="left:'+(160+x*60)+'px;top:'+(120+y*60)+'px"></i>';
+var h='<div class="sc">'+d+'</div>';
+VS.shot({variantes:[{nombre:'radial-wave',etiqueta:'',dur:4.5,quieto:2.4,html:h,
+ init:function(f){var ds=VS.$$('.d',f);ds.forEach(function(el){el._r=Math.hypot(el.dataset.x-8,el.dataset.y-4)});return {d:ds}},
+ render:function(t,c){
+  c.d.forEach(function(el){var r=el._r,t1=.2+r*.09,p=VS.prog(t,t1,t1+.35);
+   var s=p<=0?.6:p<.4?VS.lerp(.6,1.5,p/.4):VS.lerp(1.5,1,(p-.4)/.6),col=p>0?'#f4f1eb':'#2a2934';
+   var t2=2.3+(9.2-r)*.07,q=VS.prog(t,t2,t2+.3);if(q>0&&q<1){s+=.6*Math.sin(Math.PI*q);col='#4f7dff'}
+   el.style.transform='scale('+s+')';el.style.background=col});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

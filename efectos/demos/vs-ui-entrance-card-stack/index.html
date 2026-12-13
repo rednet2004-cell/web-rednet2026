@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-card-stack">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "card-stack" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#ebe7df;font-family:Geist,sans-serif}
+.cd{position:absolute;left:540px;top:210px;width:200px;height:280px;border-radius:18px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12);transform-origin:50% 120%;overflow:hidden}
+.cd i{position:absolute;left:14px;right:14px;top:14px;height:120px;border-radius:10px}
+.cd b{position:absolute;left:16px;top:150px;width:60%;height:12px;border-radius:6px;background:#17161a}
+.cd u{position:absolute;left:16px;top:174px;width:80%;height:9px;border-radius:5px;background:#e3ded4}
+.cd em{position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:999px;background:#17161a;color:#fff;font:600 13px/1 Geist,sans-serif;font-style:normal}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: card-stack
+/*META {"nombre":"Mazo de plantillas que se abre en abanico","resumen":"Nueve tarjetas de plantilla saltan desde abajo una tras otra, cada vez más rápido, y se apilan; con todas en su lugar el mazo se abre de una vez en abanico y la tarjeta del centro se levanta para quedar destacada.","usar":"Mostrar variedad de plantillas, diseños u opciones.","enVideo":"Plano de catálogo: muchas opciones, una recomendada.","etiquetas":["entrada","tarjetas","mazo","abanico","plantillas","resorte"]} META*/
+
+var C=['#ffd9cf','#d8ecff','#dff5e7','#efe1fb','#ff5a3c','#fff3b0','#cfe6f0','#f2d6e6','#e3ded4'],cd='';
+C.forEach(function(c,i){cd+='<div class="cd"><i style="background:'+c+'"></i><b></b><u></u><em>Plantilla '+(i+1)+'</em></div>'});
+var h='<div class="sc">'+cd+'</div>';
+VS.shot({variantes:[{nombre:'card-stack',etiqueta:'',dur:5,quieto:4.4,html:h,
+ init:function(f){return {cd:VS.$$('.cd',f)}},
+ render:function(t,c){
+  var tt=.2,st=[];for(var i=0;i<9;i++){st.push(tt);tt+=.24*Math.pow(.85,i)}        // cada vez más rápido
+  var fan=VS.ease.inOutC(VS.prog(t,2.3,2.9)),pull=VS.ease.outBack(VS.prog(t,3.3,3.8));
+  c.cd.forEach(function(el,i){var e=VS.spring(t-st[i],180,.6),k=i-4;
+   var y=VS.lerp(600,-i*2,e),x=k*112*fan,r=k*5.5*fan;
+   if(i===4){y-=120*pull;x=0;r*=1-pull}
+   el.style.zIndex=i===4&&pull>0?20:i;
+   el.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+(i===4?1+.12*pull:1)+')';el.style.opacity=t>=st[i]?1:0});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

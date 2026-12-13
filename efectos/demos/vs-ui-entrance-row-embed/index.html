@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-row-embed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "row-embed" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efece6;perspective:1100px;font-family:Geist,sans-serif}
+.tb{position:absolute;left:290px;top:120px;width:700px}
+.rw{height:76px;border-radius:14px;background:#fff;margin-bottom:12px;display:flex;align-items:center;gap:16px;padding:0 22px;font:600 21px/1 Geist,sans-serif;color:#17161a;box-sizing:border-box;position:relative}
+.rw i{width:38px;height:38px;border-radius:50%}
+.rw span{margin-left:auto;font:500 17px/1 "Geist Mono",monospace;color:#7a766f}
+.nw{position:absolute;left:290px;top:208px;width:700px;transform-origin:50% 100%}
+.nw .rw{box-shadow:0 20px 40px rgba(0,0,0,.15);margin:0}
+.sm{position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:2px;background:#ff5a3c;box-shadow:0 0 14px #ff5a3c;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: row-embed
+/*META {"nombre":"Fila que baja y se encastra","resumen":"Una fila de contenido baja desde el aire como una tarjeta inclinada, se aplana mientras cae y, en el instante en que encaja en la lista, su borde inferior se ilumina con una línea del color de acento.","usar":"Mostrar que algo nuevo entra a una lista: un pedido, un cliente, un mensaje.","enVideo":"Detalle de inserción en una tabla o bandeja de entrada.","etiquetas":["entrada","fila","lista","encajar","3d","nuevo"]} META*/
+
+var R=[['Pedido #1041','#3b6cff','$18.900'],['Pedido #1039','#13a37a','$42.300'],['Pedido #1038','#e8a400','$9.990'],['Pedido #1037','#a046e8','$61.000']],rw='';
+R.forEach(function(r,i){rw+='<div class="rw"><i style="background:'+r[1]+'"></i>'+r[0]+'<span>'+r[2]+'</span></div>'});
+var h='<div class="sc"><div class="tb" id="tb">'+rw+'</div><div class="nw" id="nw"><div class="rw"><i style="background:#ff5a3c"></i>Pedido #1042 · nuevo<span>$24.500</span><b class="sm" id="sm"></b></div></div></div>';
+VS.shot({variantes:[{nombre:'row-embed',etiqueta:'',dur:4,quieto:3.2,html:h,
+ init:function(f){return {rw:VS.$$('#tb .rw',f),nw:VS.$('#nw',f),sm:VS.$('#sm',f)}},
+ render:function(t,c){
+  var gap=VS.ease.inOutC(VS.prog(t,.3,.8));c.rw.forEach(function(el,i){el.style.transform='translateY('+(i>=1?88*gap:0)+'px)'});   // se abre espacio
+  c.rw[0].style.transform='translateY(0)';
+  var p=VS.ease.inC(VS.prog(t,.5,1.25));
+  c.nw.style.transform='translateY('+VS.lerp(-260,0,p)+'px) translateZ('+VS.lerp(160,0,p)+'px) rotateX('+VS.lerp(-40,0,p)+'deg)';c.nw.style.opacity=VS.prog(t,.5,.7);
+  var s=VS.prog(t,1.25,1.9);c.sm.style.opacity=t>=1.25?1-s:0;c.sm.style.transform='scaleX('+VS.lerp(.4,1,VS.ease.outC(Math.min(1,s*3)))+')';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

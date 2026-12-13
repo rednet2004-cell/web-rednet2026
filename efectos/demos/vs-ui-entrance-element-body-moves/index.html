@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-element-body-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "element-body-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#d9d3c7;perspective:1100px;font-family:Geist,sans-serif}
+.ds{position:absolute;left:190px;top:40px;width:900px;height:640px;transform-style:preserve-3d;background:linear-gradient(#e7e1d5,#d9d3c7);border-radius:20px}
+.sh{position:absolute;left:300px;top:170px;width:300px;height:300px;border-radius:24px;background:rgba(40,30,20,.5)}
+.cd{position:absolute;left:300px;top:170px;width:300px;height:300px;border-radius:24px;background:#fff;padding:28px;box-sizing:border-box;color:#17161a;font:800 34px/1.05 Geist,sans-serif}
+.cd small{display:block;margin-top:12px;font:400 18px/1.35 Geist,sans-serif;color:#7a766f}
+.cd i{position:absolute;left:28px;right:28px;bottom:28px;height:90px;border-radius:14px;background:#ffd9cf}
+.ot{position:absolute;width:180px;height:120px;border-radius:14px;background:#f4f1eb;box-shadow:0 2px 3px rgba(40,30,20,.25)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: element-body-moves
+/*META {"nombre":"Tarjeta que se despega de la mesa","resumen":"Vista oblicua de un escritorio: una tarjeta se levanta hacia la cámara y su sombra en la mesa crece y se aclara al mismo tiempo; es la sombra la que demuestra que el papel se separó de la superficie.","usar":"Destacar un elemento con sensación física y de peso.","enVideo":"Plano de detalle que le da cuerpo a una tarjeta o un documento.","variantes":["contact-shadow-lift"],"etiquetas":["entrada","sombra","levantar","3d","fisico","tarjeta"]} META*/
+
+var h='<div class="sc"><div class="ds" id="ds"><div class="ot" style="left:60px;top:80px"></div><div class="ot" style="left:680px;top:420px"></div><div class="ot" style="left:660px;top:90px;width:140px"></div>'
+ +'<div class="sh" id="sh"></div><div class="cd" id="cd">Boleta del mes<small>Pagada · 12/12</small><i></i></div></div></div>';
+VS.shot({variantes:[{nombre:'contact-shadow-lift',etiqueta:'',dur:4.5,quieto:2.6,html:h,
+ init:function(f){return {ds:VS.$('#ds',f),sh:VS.$('#sh',f),cd:VS.$('#cd',f)}},
+ render:function(t,c){
+  var rx=VS.lerp(24,20,VS.prog(t,0,4.5));c.ds.style.transform='rotateX('+rx+'deg)';
+  var l=VS.ease.inOutC(VS.prog(t,.8,1.8))*(1-VS.ease.inOutC(VS.prog(t,3.2,4)));
+  c.cd.style.transform='translateZ('+(96*l)+'px) scale('+(1+.05*l)+')';
+  c.sh.style.transform='translate('+(10*l)+'px,'+(14*l)+'px) scale('+(1+.12*l)+')';
+  c.sh.style.filter='blur('+(2+22*l)+'px)';c.sh.style.opacity=VS.lerp(.85,.35,l);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

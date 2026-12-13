@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-value-stagger-gradient">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "value-stagger-gradient" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116}
+.b{position:absolute;bottom:160px;width:48px;margin-left:-24px;border-radius:10px 10px 4px 4px;transform-origin:50% 100%}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: value-stagger-gradient
+/*META {"nombre":"Barras con gradiente de valores","resumen":"Dieciséis barras entran desfasadas y, además del retraso, cuatro propiedades se reparten en degradé de la primera a la última: altura, tono, desplazamiento y desenfoque; en un segundo tiempo el origen pasa al centro y el pulso es más fuerte en el medio.","usar":"Fondo o gráfico decorativo con ritmo visual.","enVideo":"Plano de apoyo para cifras o un cambio de sección.","etiquetas":["entrada","barras","escalonado","gradiente","pulso","grafico"]} META*/
+
+var b='';for(var i=0;i<16;i++)b+='<i class="b" style="left:'+(190+i*60)+'px;height:'+(140+i*18)+'px;background:hsl('+(10+i*14)+' 85% 60%)"></i>';
+var h='<div class="sc">'+b+'</div>';
+VS.shot({variantes:[{nombre:'value-stagger-gradient',etiqueta:'',dur:4.5,quieto:1.6,html:h,
+ init:function(f){return {b:VS.$$('.b',f)}},
+ render:function(t,c){
+  c.b.forEach(function(el,i){var g=i/15,t0=.1+i*.06,p=VS.ease.outBack(VS.prog(t,t0,t0+.5));
+   var y=(1-p)*(80+120*g),bl=(1-VS.prog(t,t0,t0+.4))*(2+8*g);
+   var cd=Math.abs(i-7.5)/7.5,t2=2.2+cd*.5,q=VS.prog(t,t2,t2+.45),pu=Math.sin(Math.PI*q)*(1-cd)*.45;
+   el.style.transform='translateY('+y+'px) scaleY('+(p*(1+pu))+')';el.style.filter='blur('+bl+'px)';el.style.opacity=VS.prog(t,t0,t0+.2)});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

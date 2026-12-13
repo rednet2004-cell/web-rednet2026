@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-doc-park-left-pill-deal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "doc-park-left-pill-deal" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efece6;font-family:Geist,sans-serif}
+.dc{position:absolute;left:340px;top:60px;width:600px;height:600px;border-radius:16px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.12);padding:50px;box-sizing:border-box;transform-origin:0 50%}
+.dc h3{margin:0 0 26px;font:800 36px/1.1 Geist,sans-serif;color:#17161a}
+.dc i{display:block;height:12px;border-radius:6px;background:#e9e5dd;margin-bottom:16px}
+.pl{position:absolute;left:520px;padding:18px 30px;border-radius:999px;background:#fff;border:2px solid #17161a;font:700 30px/1 Geist,sans-serif;color:#17161a;opacity:0}
+.sb{position:absolute;left:520px;width:640px;font:400 22px/1.3 Geist,sans-serif}
+.sb span{color:#b9b4ab}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: doc-park-left-pill-deal
+/*META {"nombre":"Documento a un lado y cápsulas que llegan","resumen":"Un documento no desaparece: se desliza a la izquierda dejando ver un tercio y se achica un poco; a la derecha llegan de a una tres cápsulas blancas con borde, con un pequeño rebote, y bajo cada una el subtítulo se va oscureciendo palabra por palabra.","usar":"Resumir los puntos clave de un documento o una propuesta.","enVideo":"Plano explicativo al ritmo de una voz en off.","etiquetas":["entrada","documento","capsulas","resumen","subtitulo","puntos"]} META*/
+
+var P=[['Plazo: 6 semanas','Entregamos el sitio con pruebas y capacitación incluidas'],['3 revisiones','Cada etapa se aprueba antes de pasar a la siguiente'],['Soporte 12 meses','Cambios menores y respaldo sin costo adicional']],pl='';
+P.forEach(function(p,i){pl+='<div class="pl" style="top:'+(110+i*180)+'px">'+p[0]+'</div><div class="sb" style="top:'+(190+i*180)+'px">'+p[1].split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ')+'</div>'});
+var li='';for(var k=0;k<12;k++)li+='<i style="width:'+(60+VS.rnd(k)*40|0)+'%"></i>';
+var h='<div class="sc"><div class="dc" id="dc"><h3>Propuesta de sitio web</h3>'+li+'</div>'+pl+'</div>';
+VS.shot({variantes:[{nombre:'doc-park-left-pill-deal',etiqueta:'',dur:6,quieto:5.4,html:h,
+ init:function(f){return {dc:VS.$('#dc',f),pl:VS.$$('.pl',f),sb:VS.$$('.sb',f)}},
+ render:function(t,c){
+  var p=VS.ease.inOutC(VS.prog(t,.4,1.1));c.dc.style.transform='translateX('+VS.lerp(0,-550,p)+'px) scale('+VS.lerp(1,.92,p)+')';
+  c.pl.forEach(function(el,i){var t0=1.2+i*1.3,e=VS.ease.outBack(VS.prog(t,t0,t0+.45));el.style.opacity=VS.prog(t,t0,t0+.15);el.style.transform='translateX('+(80*(1-e))+'px) scale('+VS.lerp(.8,1,e)+')';
+   var w=VS.$$('span',c.sb[i]);w.forEach(function(s,j){s.style.color=t>=t0+.4+j*.08?'#17161a':'#b9b4ab'});
+   c.sb[i].style.opacity=t>=t0+.3?1:0});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
