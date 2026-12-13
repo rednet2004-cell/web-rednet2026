@@ -40,3 +40,4 @@ html,body{margin:0;height:100%;background:#0e0d0c;color:#f2f0ec;font-family:Geis
 .ui-rows em{width:28px;height:28px;border-radius:50%;background:var(--line)}
 .ui-rows span{height:10px;border-radius:5px;background:var(--ink);opacity:.7}
 .ui-rows small{margin-left:auto;width:60px;height:10px;border-radius:5px;background:var(--acc);opacity:.6}
+.vs-cur{position:absolute;left:0;top:0;width:30px;z-index:20;will-change:transform;transform-origin:3px 2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}

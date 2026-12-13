@@ -36,6 +36,9 @@
     return Object.assign({},K[K.length-1][1])};
   /* texto que se escribe: VS.typed('hola',t,t0,cps) */
   VS.typed=function(s,t,t0,cps){var n=Math.max(0,Math.floor((t-t0)*(cps||22)));return s.slice(0,n)};
+  /* cursor de flecha y posicionamiento rápido */
+  VS.cur=function(id,col){return '<svg class="vs-cur" id="'+id+'" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="'+(col||'#fff')+'" stroke="#17161a" stroke-width="1.6"/></svg>'};
+  VS.at=function(el,x,y,s){el.style.transform='translate('+x+'px,'+y+'px) scale('+(s==null?1:s)+')'};
   VS.rnd=function(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}; // pseudoaleatorio estable
   VS.$=function(s,r){return (r||document).querySelector(s)};
   VS.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
