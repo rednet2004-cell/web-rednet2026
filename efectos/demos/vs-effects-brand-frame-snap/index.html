@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-brand-frame-snap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "brand-frame-snap" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#17161a}
+.fr{position:absolute;inset:0;background:#ff5a3c}
+.wn{position:absolute;left:70px;top:70px;width:1140px;height:580px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.lb{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:700 22px/1 Geist,sans-serif;color:#fff;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: brand-frame-snap
+/*META {"nombre":"Marco de marca que cambia de color","resumen":"Un marco grueso del color de la marca crece primero y rodea toda la pantalla; la ventana grabada cae dentro del marco; al cambiar de modo, todo el marco cambia de color de golpe y, en el mismo cuadro, cambia también el diseño de la ventana.","usar":"Demos grabadas en pantalla con identidad de marca constante.","enVideo":"Formato de marco para tutoriales y comparaciones de modos.","etiquetas":["luz","marco","marca","color","pantalla","modos"]} META*/
+
+var h='<div class="sc"><div class="fr" id="fr"></div><div class="wn" id="wn"><div id="u1" style="position:absolute;inset:0">'+VS.ui({tema:'claro',titulo:'tienda.app',h:'Pedidos',tipo:'lista',semilla:2})+'</div>'
+ +'<div id="u2" style="position:absolute;inset:0">'+VS.ui({tema:'noche',titulo:'tienda.app',h:'Ventas',tipo:'grafico',semilla:6})+'</div></div><div class="lb" id="lb">MODO LISTA</div></div>';
+VS.shot({variantes:[{nombre:'brand-frame-snap',etiqueta:'',dur:4.4,quieto:3.6,html:h,
+ init:function(f){return {fr:VS.$('#fr',f),wn:VS.$('#wn',f),u2:VS.$('#u2',f),lb:VS.$('#lb',f)}},
+ render:function(t,c){
+  var b=VS.ease.outC(VS.prog(t,.1,.6))*70;c.fr.style.clipPath='polygon(0 0,100% 0,100% 100%,0 100%,0 0,'+b+'px '+b+'px,'+b+'px '+(720-b)+'px,'+(1280-b)+'px '+(720-b)+'px,'+(1280-b)+'px '+b+'px,'+b+'px '+b+'px)';
+  var d=VS.ease.outBack(VS.prog(t,.5,1.05));c.wn.style.transform='translateY('+(-500*(1-d))+'px)';c.wn.style.opacity=t>.5?1:0;
+  var sw=t>=2.2;c.fr.style.background=sw?'#3b6cff':'#ff5a3c';c.u2.style.display=sw?'block':'none';c.lb.textContent=sw?'MODO GRÁFICO':'MODO LISTA';c.lb.style.opacity=VS.prog(t,.6,.8);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

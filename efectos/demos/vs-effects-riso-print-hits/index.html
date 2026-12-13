@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-riso-print-hits">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "riso-print-hits" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f3ecdf;font-family:Geist,sans-serif;background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:4px 4px}
+.t{position:absolute;left:0;right:0;top:270px;text-align:center;font:900 160px/1 Geist,sans-serif;letter-spacing:-.04em;mix-blend-mode:multiply}
+.a{color:#ff4f8b}.b{color:#2a62ff}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: riso-print-hits
+/*META {"nombre":"Golpe de impresión desfasada","resumen":"Cuando el título llega de golpe, se separa en dos planchas de color como una impresión risográfica mal registrada, tiembla dos veces y «clac»: las dos tintas calzan y queda nítido.","usar":"Títulos con estética gráfica, editorial o de afiche.","enVideo":"Golpe de entrada con textura de imprenta.","variantes":["riso-misregistration-hit"],"etiquetas":["luz","riso","impresion","afiche","desfase","titulo"]} META*/
+
+var h='<div class="sc"><div class="t a" id="a">¡ABIERTO!</div><div class="t b" id="b">¡ABIERTO!</div></div>';
+VS.shot({variantes:[{nombre:'riso-misregistration-hit',etiqueta:'',dur:3,quieto:2.4,html:h,
+ init:function(f){return {a:VS.$('#a',f),b:VS.$('#b',f)}},
+ render:function(t,c){
+  var p=VS.ease.inQ(VS.prog(t,.3,.55)),s=VS.lerp(2.2,1,p),T=.55,off=0;
+  if(t>=T){var u=t-T;off=u<.1?14:u<.2?-9:u<.3?5:0}else off=6;
+  c.a.style.transform='translate('+(-off)+'px,'+(off*.6)+'px) scale('+s+')';c.b.style.transform='translate('+off+'px,'+(-off*.6)+'px) scale('+s+')';
+  c.a.style.opacity=c.b.style.opacity=VS.prog(t,.3,.4);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

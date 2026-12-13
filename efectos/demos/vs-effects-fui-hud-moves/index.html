@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-fui-hud-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "fui-hud-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0c0f14;font-family:Geist,sans-serif}
+.tg{position:absolute;left:500px;top:260px;width:280px;height:200px;border-radius:16px;background:#151b24;border:1px solid #233041;display:grid;place-content:center;text-align:center;color:#d9f3ff}
+.tg small{font:500 16px/1 "Geist Mono",monospace;color:#6f8aa3}.tg b{font:800 64px/1.1 Geist,sans-serif}
+.c{position:absolute;width:44px;height:44px;border:4px solid #2ef2ff;filter:drop-shadow(0 0 6px #2ef2ff)}
+.lk{position:absolute;left:490px;top:212px;font:600 15px/1 "Geist Mono",monospace;color:#2ef2ff;letter-spacing:.1em;opacity:0}
+.gr{position:absolute;inset:0;background-image:linear-gradient(rgba(46,242,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(46,242,255,.05) 1px,transparent 1px);background-size:64px 64px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: fui-hud-moves
+/*META {"nombre":"Mira que se fija sobre el objetivo","resumen":"Cuatro esquinas en L forman un visor que entra volando desde fuera del cuadro, se pasa un poco, rebota y se cierra sobre el objetivo como una mira que «bloquea» el blanco, con una etiqueta técnica que aparece al fijarse.","usar":"Señalar un dato o una función con estética de interfaz futurista.","enVideo":"Énfasis tipo HUD sobre un número o un botón.","variantes":["reticle-lock-on"],"etiquetas":["luz","hud","mira","enfoque","objetivo","futurista"]} META*/
+
+var h='<div class="sc"><div class="gr"></div><div class="tg"><small>TIEMPO DE CARGA</small><b>0,8 s</b></div>'
+ +'<i class="c" style="border-right:0;border-bottom:0"></i><i class="c" style="border-left:0;border-bottom:0"></i><i class="c" style="border-right:0;border-top:0"></i><i class="c" style="border-left:0;border-top:0"></i><div class="lk" id="lk">OBJETIVO FIJADO</div></div>';
+VS.shot({variantes:[{nombre:'reticle-lock-on',etiqueta:'',dur:3.6,quieto:3,html:h,
+ init:function(f){return {c:VS.$$('.c',f),lk:VS.$('#lk',f)}},
+ render:function(t,c){
+  var p=VS.ease.outC(VS.prog(t,.3,.63)),pad=p<1?40:40-26*VS.spring(t-.63,300,.45),R=[500,260,780,460];   // vuela, se pasa y se cierra
+  var T=[[R[0]-pad,R[1]-pad],[R[2]+pad-44,R[1]-pad],[R[0]-pad,R[3]+pad-44],[R[2]+pad-44,R[3]+pad-44]],F=[[-200,-200],[1480,-200],[-200,920],[1480,920]];
+  c.c.forEach(function(el,i){el.style.transform='translate('+VS.lerp(F[i][0],T[i][0],p)+'px,'+VS.lerp(F[i][1],T[i][1],p)+'px)'});
+  c.lk.style.opacity=t>1?(Math.floor(t*10)%2&&t<1.3?0:1):0;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

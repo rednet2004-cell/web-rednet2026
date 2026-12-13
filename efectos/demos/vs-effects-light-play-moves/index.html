@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-light-play-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "light-play-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#08080b;font-family:Geist,sans-serif}
+.tl{position:absolute;left:0;right:0;top:300px;text-align:center;font:800 120px/1 Geist,sans-serif;letter-spacing:-.04em}
+.dk{color:rgba(255,255,255,.07)}
+.lt{color:#f4f1eb;-webkit-mask:radial-gradient(circle 220px at var(--x) 50%,#000 30%,transparent 100%);mask:radial-gradient(circle 220px at var(--x) 50%,#000 30%,transparent 100%)}
+.cd{position:absolute;left:390px;top:185px;width:500px;height:330px;border-radius:26px;background:linear-gradient(145deg,#2b2a2f,#141317);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
+.cd b{position:absolute;left:40px;top:40px;font:800 34px/1 Geist,sans-serif;color:#4a4950;text-shadow:0 1px 0 rgba(255,255,255,.08),0 -1px 0 rgba(0,0,0,.6)}
+.cd small{position:absolute;left:40px;bottom:40px;font:500 20px/1 "Geist Mono",monospace;color:#5b5a62;letter-spacing:.18em}
+.cd i{position:absolute;right:40px;top:40px;width:60px;height:44px;border-radius:8px;background:linear-gradient(135deg,#6b6670,#3a383f)}
+.sh{position:absolute;top:-50%;left:0;width:140px;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:rotate(20deg)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: light-play-moves
+/*META {"nombre":"Foco que lee el título y brillo que cruza","resumen":"Dos juegos de luz: un título casi invisible en la oscuridad se ilumina solo donde pasa un foco circular, como una linterna que lo lee; o una tarjeta metálica oscura con un logotipo grabado por la que cruza una sola franja de brillo.","usar":"Revelar un mensaje o darle acabado premium a una tarjeta.","enVideo":"Remate elegante o presentación de un plan o tarjeta.","variantes":["spotlight-sweep","sheen-sweep"],"etiquetas":["luz","foco","brillo","metal","titulo","premium"]} META*/
+
+var hA='<div class="sc" id="sa"><div class="tl dk">Hecho para durar</div><div class="tl lt" id="lt">Hecho para durar</div></div>';
+var hB='<div class="sc"><div class="cd" id="cd"><b>tumarca</b><i></i><small>SOCIO · 2026</small><div class="sh" id="sh"></div></div></div>';
+VS.shot({variantes:[
+ {nombre:'spotlight-sweep',etiqueta:'Foco',dur:3.6,quieto:1.8,html:hA,
+  init:function(f){return {lt:VS.$('#lt',f)}},
+  render:function(t,c){c.lt.style.setProperty('--x',VS.lerp(-200,1480,VS.ease.inOutSine(VS.prog(t,.2,3.2)))+'px')}},
+ {nombre:'sheen-sweep',etiqueta:'Brillo',dur:3.2,quieto:2.6,html:hB,
+  init:function(f){return {sh:VS.$('#sh',f),cd:VS.$('#cd',f)}},
+  render:function(t,c){var a=VS.ease.outC(VS.prog(t,.1,.6));c.cd.style.opacity=a;c.cd.style.transform='translateY('+(30*(1-a))+'px) rotateX('+(8*(1-a))+'deg)';
+   c.sh.style.left=VS.lerp(-220,620,VS.ease.inOutC(VS.prog(t,1,1.8)))+'px'}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

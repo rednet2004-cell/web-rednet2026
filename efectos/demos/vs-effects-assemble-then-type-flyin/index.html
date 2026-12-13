@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-assemble-then-type-flyin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "assemble-then-type-flyin" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0e0d12;perspective:1100px;font-family:Geist,sans-serif;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.bk{position:absolute;border-radius:16px;background:#1d1c24;border:1px solid #2e2d38}
+.tx{position:absolute;color:#f4f1eb;white-space:nowrap;transform-style:preserve-3d}
+.tx b{display:inline-block;font-weight:inherit}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: assemble-then-type-flyin
+/*META {"nombre":"Esqueleto que se arma y textos que vuelan","resumen":"Sobre una grilla oscura vacía, los bloques de la interfaz, todavía sin texto, llegan volando desde todos lados y calzan; después cada texto llega letra por letra girando desde el espacio, primero el título y luego las etiquetas, y la página queda lista.","usar":"Presentar una interfaz completa con mucha energía.","enVideo":"Apertura de demo de producto donde la página «se construye».","etiquetas":["luz","ensamblar","interfaz","texto","3d","grilla"]} META*/
+
+var B=[[80,60,1120,70],[80,160,700,260],[800,160,400,120],[800,300,400,120],[80,450,360,200],[460,450,360,200],[840,450,360,200]],bk='';
+B.forEach(function(b,i){bk+='<div class="bk" style="left:'+b[0]+'px;top:'+b[1]+'px;width:'+b[2]+'px;height:'+b[3]+'px'+(i===1?';background:#ff5a3c;border-color:#ff5a3c':'')+'"></div>'});
+var T=[[120,205,'800 54px/1.1 Geist','Ventas al día'],[120,285,'400 22px/1.3 Geist','Todo tu negocio en un panel'],[830,190,'600 18px/1 Geist','Pedidos'],[830,330,'600 18px/1 Geist','Clientes'],[830,225,'800 40px/1 Geist','1.284'],[830,365,'800 40px/1 Geist','312'],[110,85,'700 20px/1 Geist','tumarca']],tx='';
+T.forEach(function(x){tx+='<div class="tx" style="left:'+x[0]+'px;top:'+x[1]+'px;font:'+x[2]+',sans-serif">'+x[3].split('').map(function(c){return '<b>'+(c===' '?'&nbsp;':c)+'</b>'}).join('')+'</div>'});
+var h='<div class="sc">'+bk+tx+'</div>';
+VS.shot({variantes:[{nombre:'assemble-then-type-flyin',etiqueta:'',dur:5,quieto:4.4,html:h,
+ init:function(f){return {bk:VS.$$('.bk',f),tx:VS.$$('.tx',f)}},
+ render:function(t,c){
+  c.bk.forEach(function(el,i){var a=VS.rnd(i*4)*6.28,p=VS.ease.outBack(VS.prog(t,.1+i*.08,.6+i*.08));
+   el.style.transform='translate('+(Math.cos(a)*900*(1-p))+'px,'+(Math.sin(a)*600*(1-p))+'px) rotate('+((VS.rnd(i)-.5)*30*(1-p))+'deg)';el.style.opacity=VS.prog(t,.1+i*.08,.3+i*.08)});
+  c.tx.forEach(function(el,j){var t0=1.3+j*.22;VS.$$('b',el).forEach(function(ch,k){var p=VS.ease.outC(VS.prog(t,t0+k*.025,t0+k*.025+.4));
+   ch.style.transform='translate3d(0,'+(-60*(1-p))+'px,'+(400*(1-p))+'px) rotateX('+(90*(1-p))+'deg)';ch.style.opacity=p})});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

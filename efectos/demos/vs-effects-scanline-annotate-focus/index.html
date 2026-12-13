@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-scanline-annotate-focus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "scanline-annotate-focus" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0f0e14;font-family:Geist,sans-serif}
+.pg{position:absolute;inset:40px 160px;border-radius:14px;overflow:hidden}
+.sl{position:absolute;left:150px;right:150px;height:2px;background:#ff5a3c;box-shadow:0 0 14px #ff5a3c}
+.fr{position:absolute;border:2px solid #ff5a3c;border-radius:10px;opacity:0}
+.tg{position:absolute;padding:6px 10px;border-radius:6px;background:#ff5a3c;color:#fff;font:600 15px/1 "Geist Mono",monospace;white-space:nowrap;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: scanline-annotate-focus
+/*META {"nombre":"Línea de escaneo que anota bloques","resumen":"Una línea de escaneo baja pareja sobre una página ya armada; cada vez que pasa el borde inferior de un bloque, un visor de cuatro esquinas se cierra sobre ese bloque con resorte y un sobrepaso, y aparece una etiqueta que se escribe letra por letra.","usar":"Auditorías, revisiones de sitio o explicar partes de una página.","enVideo":"Recorrido analítico de una interfaz con anotaciones.","etiquetas":["luz","escaneo","anotacion","auditoria","visor","pagina"]} META*/
+
+var Z=[[160,84,960,44,'navegación: clara'],[360,150,760,170,'métricas: visibles'],[360,350,760,200,'gráfico: sin título']],fr='';
+Z.forEach(function(z){fr+='<div class="fr"></div><div class="tg"></div>'});
+var h='<div class="sc"><div class="pg">'+VS.ui({tema:'claro',titulo:'misitio.cl',h:'Inicio',tipo:'panel',semilla:9})+'</div>'+fr+'<div class="sl" id="sl"></div></div>';
+VS.shot({variantes:[{nombre:'scanline-annotate-focus',etiqueta:'',dur:5,quieto:4.4,html:h,
+ init:function(f){return {sl:VS.$('#sl',f),fr:VS.$$('.fr',f),tg:VS.$$('.tg',f)}},
+ render:function(t,c){
+  var y=VS.lerp(40,680,VS.prog(t,.3,3.8));c.sl.style.top=y+'px';c.sl.style.opacity=t>.3&&t<3.8?1:0;
+  Z.forEach(function(z,i){var bot=z[1]+z[3],tt=.3+(bot-40)/640*3.5,s=VS.spring(t-tt,240,.5),pad=VS.lerp(40,6,s);
+   var el=c.fr[i];el.style.opacity=t>=tt?1:0;el.style.left=(z[0]-pad)+'px';el.style.top=(z[1]-pad)+'px';el.style.width=(z[2]+2*pad)+'px';el.style.height=(z[3]+2*pad)+'px';
+   var g=c.tg[i];g.style.opacity=t>=tt+.15?1:0;g.style.left=(z[0]+z[2]-180)+'px';g.style.top=(z[1]-30)+'px';g.textContent=VS.typed(z[4],t,tt+.15,28)});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-spotlight-sweep-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "spotlight-sweep-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#050507;overflow:hidden}
+.pn{position:absolute;left:140px;top:110px;width:1000px;height:520px;border-radius:16px;overflow:hidden}
+.ed{position:absolute;height:3px;border-radius:2px;background:#e9d5ff;box-shadow:0 0 8px #c084fc,0 0 26px #a855f7,0 0 60px #7c3aed}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: spotlight-sweep-moves
+/*META {"nombre":"Foco que revela en la oscuridad","resumen":"Tres formas de revelar una interfaz con luz en escena oscura, siempre con una línea de brillo violeta pegada al borde: un foco que la recorre encendiendo lo que toca y dejándolo dormir al pasar; un foco que avanza mientras la interfaz se desliza, como una cámara que gira; o una luz que crece pareja desde una esquina hasta encenderlo todo.","usar":"Presentar una interfaz con misterio o lujo.","enVideo":"Revelado elegante en escena oscura, o transición por luz.","variantes":["glow-wake-sleep-panel","slide-spotlight-pan","corner-spotlight-reveal"],"etiquetas":["luz","foco","oscuridad","revelar","borde","violeta"]} META*/
+
+var pn='<div class="pn" id="pn">'+VS.ui({tema:'noche',titulo:'estudio.app',h:'Proyectos',tipo:'grafico',semilla:11})+'</div><div class="ed" id="ed"></div>';
+var h='<div class="sc">'+pn+'</div>';
+VS.shot({variantes:[
+ {nombre:'glow-wake-sleep-panel',etiqueta:'Recorrido',dur:4.2,quieto:1.9,html:h,
+  init:function(f){return {pn:VS.$('#pn',f),ed:VS.$('#ed',f)}},
+  render:function(t,c){var x=VS.lerp(-250,1250,VS.prog(t,.2,3.8)),m='radial-gradient(circle 300px at '+x+'px 200px,#000 25%,transparent 100%)';
+   c.pn.style.webkitMask=c.pn.style.mask=m;c.ed.style.left=(140+x-160)+'px';c.ed.style.top='109px';c.ed.style.width='320px';c.ed.style.opacity=t>.2&&t<3.8?1:0}},
+ {nombre:'slide-spotlight-pan',etiqueta:'Paneo',dur:4.2,quieto:2,html:h,
+  init:function(f){return {pn:VS.$('#pn',f),ed:VS.$('#ed',f)}},
+  render:function(t,c){var p=VS.prog(t,.2,3.8),sx=VS.lerp(-100,140,p)+VS.lerp(0,700,p),slide=-140*p;
+   c.pn.style.transform='translateX('+slide+'px)';var lx=sx-slide-140;
+   var m='radial-gradient(ellipse 380px 420px at '+lx+'px 120px,#000 30%,transparent 100%)';c.pn.style.webkitMask=c.pn.style.mask=m;
+   c.ed.style.left=Math.max(140+slide,140+slide+lx-200)+'px';c.ed.style.top='109px';c.ed.style.width='400px';c.ed.style.opacity=VS.prog(t,.2,.4)}},
+ {nombre:'corner-spotlight-reveal',etiqueta:'Esquina',dur:4,quieto:3.6,html:h,
+  init:function(f){return {pn:VS.$('#pn',f),ed:VS.$('#ed',f)}},
+  render:function(t,c){var r=VS.lerp(0,1250,VS.prog(t,.2,3.5)),m='radial-gradient(circle '+Math.max(1,r)+'px at 0 0,#000 70%,transparent 100%)';
+   c.pn.style.webkitMask=c.pn.style.mask=m;c.ed.style.left='140px';c.ed.style.top='109px';c.ed.style.width=Math.min(1000,r*.9)+'px';c.ed.style.opacity=1-VS.prog(t,3.4,3.8)}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
