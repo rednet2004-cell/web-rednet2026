@@ -40,6 +40,7 @@ window.CATEGORIAS = [
   { id: 'scroll', nombre: 'Efectos de scroll y texto', breve: 'Scroll y texto', desc: 'Títulos que aparecen, textos que se pintan, secciones que se fijan y galerías que avanzan con la rueda.' },
   { id: 'ui', nombre: 'Componentes UI 3D y hover', breve: 'UI y hover', desc: 'Tarjetas con inclinación, botones magnéticos, bordes de luz y detalles que premian el mouse.' },
   { id: '3d', nombre: 'Escenas y objetos 3D', breve: 'Escenas 3D', desc: 'Three.js y React Three Fiber: vidrio, globos, recorridos de cámara e imágenes con distorsión.' },
+  { id: 'estilos-video', nombre: 'Estilos de video (referencias)', breve: 'Estilos de video', desc: 'Estilos de video hechos con código por terceros, con su crédito: sirven de referencia para reels y videos de clientes.' },
   { id: 'video', nombre: 'Video / Motion (video-shotcraft)', breve: 'Video / Motion', desc: 'Shots para videos de producto del skill video-shotcraft. La demo es HTML liviano hecho desde cero que imita el movimiento; en producción el shot se genera con el skill (Remotion), no es un efecto web.' }
 ];
 
@@ -987,6 +988,13 @@ window.EFECTOS = [
     enVideo: 'Pasar de la interfaz a la marca en un solo movimiento.',
     peso: 'liviano', movil: true, etiquetas: ['cierre', 'logo', 'icono', 'transformar', 'marca', 'campo', 'video', 'remotion'], agregado: '2026-12-13' },
   /* VS-GENERADO-FIN */
+
+  /* ───────── ESTILOS DE VIDEO (terceros, con crédito) ───────── */
+  { slug: 'lemo-opuscar', nombre: 'Lemo-Opuscar: 31 estilos de video', categoria: 'estilos-video', libreria: 'Videos hechos con código (canvas/WebGL)', estilo: 'Lemo-Opuscar (CC BY 4.0)',
+    fuente: { texto: 'Lemo-Opuscar by Lemomo (LemoLab)', url: 'https://github.com/lemomo-ai/lemo-opuscar' },
+    resumen: 'Galería con 31 estilos de película hechos 100% en código (pizarra, neón, plano técnico, isométrico, keynote, acuarela y más), cada uno con su video demo y para qué conviene.',
+    usar: 'Elegir el estilo de un reel o video de cliente antes de producirlo. Es referencia de terceros: no es código Rednet; los videos se muestran con crédito (CC BY 4.0) y los prompts STYLE.md no se pueden usar comercialmente sin licencia.',
+    peso: 'pesado', movil: true, etiquetas: ['video', 'reel', 'estilos', 'pizarra', 'neon', 'isometrico', 'explicador', 'lemo', 'opuscar'], agregado: '2026-12-13' },
 ];
 
 /* Sitios y librerías de referencia. tipo: "libreria" (se instala) | "galeria" (se copia/adapta) | "editor" (se diseña y se incrusta) */

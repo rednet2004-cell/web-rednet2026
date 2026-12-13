@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" data-slug="lemo-opuscar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<!-- Galería de estilos de video de Lemo-Opuscar (terceros, con crédito).
+     Videos y pósters: CC BY 4.0, Lemo-Opuscar by Lemomo (LemoLab). Los videos se cargan
+     desde su sitio (lemomo-ai.github.io/lemo-opuscar-films). Los pósters de posters/ son
+     versiones reducidas (480x270, WebP) de styles/<estilo>/poster.jpg. No se incluyen
+     los STYLE.md (licencia CC BY-NC) ni estilos con Clawd, marcas de terceros o
+     narración excluida de la licencia. -->
+<style>
+html,body{margin:0;background:#0e0d0c;color:#f2f0ec;font-family:Geist,system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:72px 20px 96px;box-sizing:border-box}
+h1{font-size:clamp(28px,4.4vw,54px);letter-spacing:-.035em;line-height:1;margin:0}
+.lead{max-width:680px;color:#bdb8b0;line-height:1.55;margin:14px 0 0}
+.player{margin:28px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.player video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block}
+.ficha h2{font-size:22px;margin:0 0 6px;letter-spacing:-.02em}
+.ficha .meta{font:500 12px/1.4 "Geist Mono",monospace;color:#9b958c;text-transform:uppercase;letter-spacing:.06em}
+.ficha p{color:#d9d4cc;line-height:1.5;margin:12px 0}
+.ficha a{color:#fff}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.filtros button{all:unset;cursor:pointer;font:500 13px/1 Geist,sans-serif;padding:9px 14px;border-radius:999px;background:#1d1b19;color:#cfc9c0}
+.filtros button[aria-pressed=true]{background:#f2f0ec;color:#111}
+.filtros button:focus-visible,.grid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.grid button{all:unset;cursor:pointer;display:block;border-radius:12px;overflow:hidden;background:#1a1816}
+.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.grid span{display:block;padding:9px 11px 11px;font-size:14px;line-height:1.3}
+.grid small{display:block;color:#9b958c;font-size:12px;margin-top:2px}
+.grid button[aria-current=true]{outline:2px solid #e8e2d8}
+.credito{margin-top:40px;padding-top:20px;border-top:1px solid #2a2724;color:#9b958c;font-size:13px;line-height:1.6}
+.credito a{color:#d9d4cc}
+@media (max-width:860px){.player{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.player video{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Estilos de video hechos con código</h1>
+  <p class="lead">31 estilos de la biblioteca Lemo-Opuscar, cada uno con su película demo hecha 100% en código (sin modelos de video). Sirven de referencia para reels y videos de clientes: elige un estilo y pídelo con tu propio tema.</p>
+  <section class="player" aria-label="Reproductor">
+    <video id="v" controls playsinline preload="none"></video>
+    <div class="ficha" aria-live="polite">
+      <div class="meta" id="m"></div>
+      <h2 id="n"></h2>
+      <p id="u"></p>
+      <p><a id="lk" target="_blank" rel="noopener">Ver el estilo en Lemo-Opuscar ↗</a><br><a id="cr" target="_blank" rel="noopener">Créditos de música y material ↗</a></p>
+    </div>
+  </section>
+  <div class="filtros" role="group" aria-label="Filtrar por tipo"></div>
+  <div class="grid" id="g"></div>
+  <p class="credito">Películas y pósters: <a href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">Lemo-Opuscar by Lemomo (LemoLab)</a>, licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Pósters reducidos y nombres traducidos por Rednet. La música y el material de terceros de cada película conserva su propia licencia (ver "Créditos" de cada estilo). Los prompts de estilo (STYLE.md) tienen licencia no comercial y no se reproducen aquí.</p>
+</main>
+<script>
+(function(){
+const S=[{"f": "whiteboard", "n": "Pizarra blanca explicativa", "g": "Explicadores", "t": "Einstein in Your Pocket", "u": "Explicar un servicio o proceso paso a paso"}, {"f": "sketchnote", "n": "Notas visuales (sketchnote)", "g": "Explicadores", "t": "How Bees Make Honey", "u": "Resúmenes, capacitaciones, onboarding"}, {"f": "stick-explainer", "n": "Monitos de palitos", "g": "Explicadores", "t": "Six Hands Away", "u": "Ideas simples con humor, redes sociales"}, {"f": "ipad-sketch", "n": "Dibujo en tablet", "g": "Explicadores", "t": "From Cherry to Cup", "u": "Contar el origen de un producto"}, {"f": "marker-paper", "n": "Plumón sobre papel", "g": "Explicadores", "t": "How Far Can You See?", "u": "Explicaciones cercanas y artesanales"}, {"f": "one-line", "n": "Dibujo de una sola línea", "g": "Explicadores", "t": "The Line That Never Lifted", "u": "Marcas minimalistas, aperturas elegantes"}, {"f": "swiss-motion", "n": "Tipografía suiza en movimiento", "g": "Gráfica y tipografía", "t": "Five Rules for a Poster", "u": "Lanzamientos, agencias, arquitectura"}, {"f": "bauhaus-shapes", "n": "Formas Bauhaus", "g": "Gráfica y tipografía", "t": "COMPOUND", "u": "Marcas de diseño, cultura, educación"}, {"f": "art-deco", "n": "Art Deco", "g": "Gráfica y tipografía", "t": "Midnight at the Starlight Hotel", "u": "Hoteles, eventos, gastronomía premium"}, {"f": "pictogram-motion", "n": "Pictogramas animados", "g": "Gráfica y tipografía", "t": "Left Behind", "u": "Señalética, procesos, campañas públicas"}, {"f": "flat-space-explainer", "n": "Viaje de escala plano", "g": "Gráfica y tipografía", "t": "The Long Way Down", "u": "Explicar tamaños y cifras con zoom"}, {"f": "blueprint", "n": "Plano técnico (blueprint)", "g": "Diagramas", "t": "Patent Pending: The Cloud Catcher", "u": "Ingeniería, construcción, galpones, patentes"}, {"f": "iso-infographic", "n": "Infografía isométrica", "g": "Diagramas", "t": "From Bean to Cup", "u": "Cadenas de proceso, logística, fábricas"}, {"f": "hardcore-info", "n": "Corte técnico en línea", "g": "Diagramas", "t": "Where Is Your Phone's Antenna?", "u": "Mostrar cómo funciona un producto por dentro"}, {"f": "instruction-manual", "n": "Ilustración de manual", "g": "Diagramas", "t": "Step Ten", "u": "Instructivos, armado, soporte técnico"}, {"f": "dark-keynote", "n": "Keynote tecnológico oscuro", "g": "Pantallas", "t": "Room to Think", "u": "Lanzar un software o app"}, {"f": "hologram-hud", "n": "Interfaz holográfica", "g": "Pantallas", "t": "Volt · Spec Scan", "u": "Productos tecnológicos, fichas de especificaciones"}, {"f": "spreadsheet", "n": "Película en planilla", "g": "Pantallas", "t": "The Hidden Column", "u": "Contadores, finanzas, reportes"}, {"f": "firefly-pointillism", "n": "Puntos de luz (luciérnagas)", "g": "Luz y líneas", "t": "Shine Back", "u": "Marcas emotivas, fundaciones, eventos nocturnos"}, {"f": "neon-tubes", "n": "Tubos de neón", "g": "Luz y líneas", "t": "Midnight Snack", "u": "Bares, restaurantes, vida nocturna"}, {"f": "oscilloscope-math", "n": "Osciloscopio", "g": "Luz y líneas", "t": "The Gibbs Phenomenon", "u": "Ciencia, educación, ingeniería eléctrica"}, {"f": "glass-product", "n": "Producto de vidrio 3D", "g": "3D y miniatura", "t": "Aura — Hear the Light", "u": "Lanzamiento de producto físico"}, {"f": "lowpoly-island", "n": "Isla low-poly", "g": "3D y miniatura", "t": "The Island That Grew", "u": "Turismo, crecimiento de una empresa"}, {"f": "tilt-shift", "n": "Miniatura tilt-shift", "g": "3D y miniatura", "t": "Toy Town Rush Hour", "u": "Ciudades, transporte, inmobiliarias"}, {"f": "paper-popup", "n": "Libro pop-up de papel", "g": "3D y miniatura", "t": "Pip's Paper Adventure", "u": "Infantil, educación, cuentos de marca"}, {"f": "dataviz", "n": "Historia con datos", "g": "Datos y mapas", "t": "A Hundred Summers", "u": "Informes anuales, resultados, estudios"}, {"f": "transit-map", "n": "Mapa tipo metro", "g": "Datos y mapas", "t": "6 Kilometres", "u": "Rutas, recorridos, logística urbana"}, {"f": "watercolor", "n": "Acuarela", "g": "Ilustración", "t": "Follow the Rain", "u": "Turismo, vinos, marcas cálidas"}, {"f": "crayon-book", "n": "Libro de crayones", "g": "Ilustración", "t": "The Moon Can't Sleep", "u": "Colegios, jardines infantiles, salud infantil"}, {"f": "ukiyoe", "n": "Ukiyo-e (grabado japonés)", "g": "Ilustración", "t": "Toward the Mountain", "u": "Gastronomía japonesa, cultura, viajes"}, {"f": "stained-glass", "n": "Vitral", "g": "Ilustración", "t": "The Dragon of the East Window", "u": "Patrimonio, iglesias, artesanía"}];
+const FILM=f=>'https://lemomo-ai.github.io/lemo-opuscar-films/'+f+'.mp4';
+const v=document.getElementById('v'),g=document.getElementById('g'),fl=document.querySelector('.filtros');
+const grupos=['Todos',...new Set(S.map(s=>s.g))];
+let actual=null;
+function elegir(s,play){
+  actual=s.f; v.poster='posters/'+s.f+'.webp'; v.src=FILM(s.f);
+  document.getElementById('m').textContent=s.g+' · demo: '+s.t;
+  document.getElementById('n').textContent=s.n;
+  document.getElementById('u').textContent='Úsalo en: '+s.u+'.';
+  document.getElementById('lk').href='https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/'+s.f;
+  document.getElementById('cr').href='https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/'+s.f+'/demo/CREDITS';
+  g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.f===s.f));
+  if(play) v.play().catch(()=>{});
+}
+function pintar(grupo){
+  g.innerHTML='';
+  S.filter(s=>grupo==='Todos'||s.g===grupo).forEach(s=>{
+    const b=document.createElement('button');b.type='button';b.dataset.f=s.f;b.setAttribute('aria-current',s.f===actual);
+    b.innerHTML='<img loading="lazy" width="480" height="270" alt="" src="posters/'+s.f+'.webp"><span></span>';
+    b.querySelector('span').textContent=s.n;const sm=document.createElement('small');sm.textContent=s.g;b.querySelector('span').append(sm);
+    b.addEventListener('click',()=>{elegir(s,true);document.querySelector('.player').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+    g.append(b);
+  });
+}
+grupos.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.setAttribute('aria-pressed',i===0);
+  b.addEventListener('click',()=>{fl.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));pintar(x);});fl.append(b);});
+pintar('Todos'); elegir(S.find(s=>s.f==='neon-tubes'),false);
+})();
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
