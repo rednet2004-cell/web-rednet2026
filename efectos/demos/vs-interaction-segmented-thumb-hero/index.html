@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-segmented-thumb-hero">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "segmented-thumb-hero" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#e9e5dd;font-family:Geist,sans-serif}
+.sg{position:absolute;left:290px;top:270px;width:700px;height:180px;border-radius:999px;background:#d6d0c4;box-shadow:inset 0 3px 8px rgba(0,0,0,.08)}
+.th{position:absolute;top:14px;left:14px;width:336px;height:152px;border-radius:999px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.sl{position:absolute;top:0;width:350px;height:180px;display:flex;align-items:center;justify-content:center;gap:18px;font:700 44px/1 Geist,sans-serif;color:#17161a}
+.sl svg{width:54px;height:54px}
+.cap{position:absolute;left:0;right:0;top:520px;text-align:center;font:500 24px/1 Geist,sans-serif;color:#7a766f}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: segmented-thumb-hero
+/*META {"nombre":"Interruptor segmentado en primer plano","resumen":"Un control segmentado gigante flota hacia el centro; entra un cursor, hace clic y la pastilla blanca se desliza al otro lado en un cuarto de segundo, el ícono nuevo aparece con un rebote y el anterior se recoge.","usar":"Mostrar un cambio de modo: mensual o anual, lista o mapa, claro u oscuro.","enVideo":"Primer plano de un control para que el cambio se lea a la distancia.","etiquetas":["interaccion","interruptor","segmentado","clic","modo","primer plano"]} META*/
+
+var ic1='<svg viewBox="0 0 24 24" fill="none" stroke="#17161a" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+var ic2='<svg viewBox="0 0 24 24" fill="none" stroke="#ff5a3c" stroke-width="2.4" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>';
+var h='<div class="sc"><div class="sg" id="sg"><div class="th" id="th"></div><div class="sl" style="left:0" id="s1"><span id="i1">'+ic1+'</span>Lista</div><div class="sl" style="left:350px" id="s2"><span id="i2">'+ic2+'</span>Mapa</div></div>'
+ +VS.cur('cu')+'<div class="cap" id="cp">Vista de sucursales</div></div>';
+VS.shot({variantes:[{nombre:'segmented-thumb-hero',etiqueta:'',dur:3.7,quieto:3.2,html:h,
+ init:function(f){return {sg:VS.$('#sg',f),th:VS.$('#th',f),i1:VS.$('#i1',f),i2:VS.$('#i2',f),s1:VS.$('#s1',f),s2:VS.$('#s2',f),cu:VS.$('#cu',f)}},
+ render:function(t,c){
+  var a=VS.spring(t,120,.6);c.sg.style.transform='translateY('+(80*(1-a))+'px)';c.sg.style.opacity=VS.prog(t,0,.25);
+  var cp=VS.ease.outC(VS.prog(t,.6,1.4)),TC=1.5;
+  VS.at(c.cu,VS.lerp(1300,880,cp),VS.lerp(700,380,cp),t>=TC&&t<TC+.12?.85:1.25);
+  var p=VS.ease.outC(VS.prog(t,TC+.05,TC+.32));c.th.style.transform='translateX('+(350*p)+'px)';
+  var pop=VS.spring(t-(TC+.3),220,.45);c.i2.style.display='inline-block';c.i2.style.transform='scale('+(t<TC+.3?.6:VS.lerp(.6,1,pop))+')';
+  c.i1.style.display='inline-block';c.i1.style.transform='scale('+VS.lerp(1,.75,VS.prog(t,TC+.05,TC+.3))+')';
+  c.s1.style.color=t>TC+.15?'#8c877e':'#17161a';c.s2.style.color=t>TC+.15?'#17161a':'#8c877e';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

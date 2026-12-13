@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-scanline-assemble-flyin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "scanline-assemble-flyin" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0d1420;font-family:Geist,sans-serif;background-image:linear-gradient(rgba(120,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.08) 1px,transparent 1px);background-size:32px 32px}
+.sl{position:absolute;border:2px dashed rgba(120,170,255,.4);border-radius:12px}
+.cp{position:absolute;border-radius:12px;background:#f4f1eb;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.ln{position:absolute;left:0;right:0;height:3px;background:#7fb2ff;box-shadow:0 0 18px #7fb2ff}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: scanline-assemble-flyin
+/*META {"nombre":"Plano que se llena al paso del escáner","resumen":"La página empieza como un plano de grilla con espacios punteados; una línea brillante baja de arriba abajo y, al pasar por cada espacio, el componente correspondiente llega volando desde fuera, se pasa un poco y calza, dejando una estela en la dirección del vuelo.","usar":"Mostrar cómo se arma una página o una plantilla.","enVideo":"Apertura «del plano al sitio terminado».","etiquetas":["luz","escaneo","plano","ensamblar","componentes","estela"]} META*/
+
+var S=[[80,50,1120,60,'#f4f1eb',0],[80,140,640,240,'#ff5a3c',-1],[750,140,450,110,'#f4f1eb',1],[750,270,450,110,'#f4f1eb',1],[80,410,350,250,'#f4f1eb',-1],[465,410,350,250,'#3b6cff',0],[850,410,350,250,'#f4f1eb',1]],sl='',cp='';
+S.forEach(function(s){var st='left:'+s[0]+'px;top:'+s[1]+'px;width:'+s[2]+'px;height:'+s[3]+'px';sl+='<div class="sl" style="'+st+'"></div>';cp+='<div class="cp" style="'+st+';background:'+s[4]+'"></div>'});
+var h='<div class="sc">'+sl+cp+'<div class="ln" id="ln"></div></div>';
+VS.shot({variantes:[{nombre:'scanline-assemble-flyin',etiqueta:'',dur:4.6,quieto:4,html:h,
+ init:function(f){return {cp:VS.$$('.cp',f),ln:VS.$('#ln',f)}},
+ render:function(t,c){
+  var y=VS.lerp(0,720,VS.prog(t,.3,2.8));c.ln.style.top=y+'px';c.ln.style.opacity=t>.3&&t<2.8?1:0;
+  c.cp.forEach(function(el,i){var s=S[i],tt=.3+s[1]/720*2.5,p=VS.prog(t,tt,tt+.45),e=p<1?VS.ease.outBack(p):1,dx=s[5]*1300,dy=s[5]===0?-800:0;
+   el.style.transform='translate('+(dx*(1-e))+'px,'+(dy*(1-e))+'px)';el.style.opacity=t>=tt?1:0;
+   var v=p>0&&p<.6?(1-p/.6):0;el.style.boxShadow=v?((-s[5])*60*v)+'px '+(s[5]===0?60*v:0)+'px 30px rgba(127,178,255,'+(.5*v)+'), 0 10px 24px rgba(0,0,0,.35)':'0 10px 24px rgba(0,0,0,.35)'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

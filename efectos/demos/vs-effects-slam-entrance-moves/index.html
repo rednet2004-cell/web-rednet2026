@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-slam-entrance-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "slam-entrance-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116;font-family:Geist,sans-serif;overflow:hidden}
+.k{position:absolute;left:440px;top:210px;width:400px;height:300px;border-radius:26px;background:#ff5a3c;color:#fff;display:grid;place-content:center;text-align:center;font:900 110px/1 Geist,sans-serif;letter-spacing:-.04em}
+.k small{font:600 24px/1.2 Geist,sans-serif;letter-spacing:0}
+.dt{position:absolute;width:10px;height:10px;border-radius:50%;background:#f4f1eb;opacity:0}
+.gd{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,320px);grid-template-rows:repeat(2,240px);gap:30px;justify-content:center;align-content:center}
+.gd div{border-radius:20px;background:#24232b}
+.gd .ho{background:transparent;border:2px dashed #3a3944}
+.sw{position:absolute;left:640px;top:495px;width:10px;height:10px;margin:-5px;border-radius:50%;border:3px solid rgba(255,255,255,.6);opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: slam-entrance-moves
+/*META {"nombre":"Tarjeta que entra de golpe","resumen":"Tres entradas de alta energía: una tarjeta en perspectiva extrema que gira y frena en seco al quedar plana; un marcador que cae desde la cámara, grande e inclinado, y aterriza con sacudida y polvo; o una tarjeta que se estrella en un espacio vacío de la página y empuja a las vecinas con una onda de choque.","usar":"Presentar un KPI, un precio o la tarjeta protagonista.","enVideo":"Momento de impacto para la cifra principal.","variantes":["kanada-perspective-snap","score-slam","impact-burst-kit"],"etiquetas":["luz","golpe","impacto","kpi","perspectiva","onda"]} META*/
+
+var dots='';for(var i=0;i<10;i++)dots+='<i class="dt"></i>';
+var hA='<div class="sc" style="perspective:1800px"><div class="k" id="k">98<small>puntaje de velocidad</small></div></div>';
+var hB='<div class="sc"><div class="k" id="k">4,9★<small>promedio de reseñas</small></div>'+dots+'</div>';
+var hC='<div class="sc"><div class="gd"><div></div><div></div><div></div><div></div><div class="ho"></div><div></div></div><div class="sw" id="sw"></div><div class="k" id="k" style="left:480px;top:375px;width:320px;height:240px;font-size:80px">+42%<small>ventas</small></div>'+dots+'</div>';
+function shake(t,T){var u=t-T;return u>0&&u<.25?(VS.rnd(Math.floor(t*60))-.5)*22*(1-u/.25):0}
+function dust(c,t,T,cx,cy){c.d.forEach(function(el,i){var a=Math.PI+(i/9)*Math.PI,p=VS.ease.outC(VS.prog(t,T,T+.5));el.style.opacity=t>=T?1-p:0;el.style.transform='translate('+(cx+Math.cos(a)*200*p)+'px,'+(cy+Math.sin(a)*60*p)+'px)'})}
+VS.shot({variantes:[
+ {nombre:'kanada-perspective-snap',etiqueta:'Perspectiva',dur:3,quieto:2.4,html:hA,
+  init:function(f){return {k:VS.$('#k',f),sc:VS.$('.sc',f)}},
+  render:function(t,c){var p=VS.ease.outExpo(VS.prog(t,.3,.75));c.sc.style.perspective=VS.lerp(260,1800,p)+'px';
+   c.k.style.transform='rotate3d(1,-1,0,'+VS.lerp(62,0,p)+'deg) scale('+VS.lerp(1.8,1,p)+')';c.k.style.opacity=VS.prog(t,.3,.4)}},
+ {nombre:'score-slam',etiqueta:'Marcador',dur:3,quieto:2.4,html:hB,
+  init:function(f){return {k:VS.$('#k',f),d:VS.$$('.dt',f),sc:VS.$('.sc',f)}},
+  render:function(t,c){var T=.5,p=VS.ease.inQ(VS.prog(t,.3,T));c.k.style.transform='scale('+VS.lerp(2.6,1,p)+') rotate('+VS.lerp(5,0,p)+'deg)';c.k.style.opacity=VS.prog(t,.3,.36);
+   c.sc.style.transform='translate('+shake(t,T)+'px,'+shake(t+.3,T+.3)*.4+'px)';dust(c,t,T,640,510)}},
+ {nombre:'impact-burst-kit',etiqueta:'Onda',dur:3.4,quieto:2.8,html:hC,
+  init:function(f){return {k:VS.$('#k',f),d:VS.$$('.dt',f),sw:VS.$('#sw',f),g:VS.$$('.gd div',f)}},
+  render:function(t,c){var T=.6,p=VS.ease.inQ(VS.prog(t,.3,T));c.k.style.transform='scale('+VS.lerp(2.6,1,p)+') rotate('+VS.lerp(-6,0,p)+'deg)';c.k.style.opacity=VS.prog(t,.3,.36);
+   var w=VS.ease.outC(VS.prog(t,T,T+.6));c.sw.style.opacity=t>=T?1-w:0;c.sw.style.transform='scale('+(1+w*80)+')';
+   var C=[[315,240],[640,240],[965,240],[315,510],[640,510],[965,510]];
+   c.g.forEach(function(el,i){if(i===4)return;var dx=C[i][0]-640,dy=C[i][1]-495,dd=Math.hypot(dx,dy),pu=Math.sin(Math.PI*VS.prog(t,T+dd/2000,T+dd/2000+.3))*18;el.style.transform='translate('+(dx/dd*pu)+'px,'+(dy/dd*pu)+'px)'});
+   dust(c,t,T,640,610)}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

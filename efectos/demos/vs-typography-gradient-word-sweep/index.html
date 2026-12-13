@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-gradient-word-sweep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "gradient-word-sweep" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000;display:grid;place-content:center;text-align:center;font-family:Geist,sans-serif}
+.ln{font:800 92px/1.1 Geist,sans-serif;color:#5d5a55;letter-spacing:-.03em}
+.kw{position:relative;display:inline-block}
+.kw span{display:inline-block;color:#3a3936}
+svg.bz{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: gradient-word-sweep
+/*META {"nombre":"Palabra que se carga de energía","resumen":"En un lema sobre fondo negro, la palabra clave recibe un barrido rápido de luz de colores de izquierda a derecha: la letra del frente brilla más y el brillo decae detrás; al llenarse, unos pequeños rayos unen las letras y la palabra queda latiendo con un resplandor estable.","usar":"Destacar la palabra que vende: «automático», «inteligente», «rápido».","enVideo":"Golpe de énfasis sobre un concepto clave del lema.","etiquetas":["tipografia","gradiente","brillo","energia","palabra clave","lema"]} META*/
+
+var K='automático',ks='';K.split('').forEach(function(ch){ks+='<span>'+ch+'</span>'});
+var h='<div class="sc"><div class="ln">Tu agenda, <span class="kw" id="kw">'+ks+'<svg class="bz" id="bz"></svg></span></div></div>';
+VS.shot({variantes:[{nombre:'gradient-word-sweep',etiqueta:'',dur:4,quieto:3.2,html:h,
+ init:function(f){var c={ch:VS.$$('#kw span',f),bz:VS.$('#bz',f),kw:VS.$('#kw',f)};return c},
+ render:function(t,c){
+  var N=c.ch.length,front=VS.ease.outC(VS.prog(t,.5,1.3))*(N+2);
+  c.ch.forEach(function(el,i){var d=front-i,hue=280+i*9;
+   if(d<0){el.style.color='#3a3936';el.style.textShadow='none';return}
+   var g=Math.max(0,1-d/3),br=t>1.4?.55+.15*Math.sin(t*4+i*.4):.4+.6*g;
+   el.style.color='hsl('+hue+' 95% '+(60+25*g)+'%)';el.style.textShadow='0 0 '+(10+30*br)+'px hsla('+hue+',95%,60%,'+br+')'});
+  if(t>1.35&&t<1.35+1.6&&!c.bz.childNodes.length||Math.floor(t*12)!==c.fz){c.fz=Math.floor(t*12);var s='';
+   if(t>1.35&&t<3.2){for(var i=0;i<N-1;i++){if(VS.rnd(c.fz*7+i)<.5)continue;var a=c.ch[i],b=c.ch[i+1],x1=a.offsetLeft+a.offsetWidth*.7,x2=b.offsetLeft+b.offsetWidth*.3,y=30+VS.rnd(c.fz+i)*50,m=(x1+x2)/2;
+    s+='<path d="M'+x1+' '+y+' L'+m+' '+(y-14)+' L'+(m+4)+' '+(y+8)+' L'+x2+' '+(y-4)+'" fill="none" stroke="#ff7ad9" stroke-width="2.5" style="filter:drop-shadow(0 0 6px #ff2ab8)"/>'}}
+   c.bz.innerHTML=s}
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

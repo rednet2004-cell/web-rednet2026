@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-draw-svg-trace">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "draw-svg-trace" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.cd{position:absolute;left:390px;top:200px;width:500px;height:300px;border-radius:24px;background:#fff;padding:36px;box-sizing:border-box;opacity:0}
+.cd h3{margin:0;font:800 44px/1.05 Geist,sans-serif;color:#17161a;letter-spacing:-.02em}
+.cd p{margin:14px 0 0;font:400 21px/1.4 Geist,sans-serif;color:#5d5a55}
+.cd b{position:absolute;left:36px;bottom:34px;padding:14px 22px;border-radius:999px;background:#ff5a3c;color:#fff;font:600 18px/1 Geist,sans-serif}
+.nib{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:#17161a;box-shadow:0 0 0 5px rgba(23,22,26,.15)}
+.fl{position:absolute;inset:0;background:#17161a;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: draw-svg-trace
+/*META {"nombre":"Trazo que dibuja el contorno","resumen":"Una línea de tinta con punta recorre el borde de una tarjeta y la «dibuja»; al cerrarse el trazo hay un destello oscuro de un instante y aparece el contenido. El mismo recurso subraya el título a mano.","usar":"Presentar un elemento como si se estuviera diseñando en el momento.","enVideo":"Entrada con carácter artesanal para una tarjeta o un título.","etiquetas":["entrada","trazo","dibujar","contorno","subrayado","svg"]} META*/
+
+var h='<div class="sc"><div class="cd" id="cd"><h3>Plan Emprende</h3><p>Sitio de una página, dominio y correo listos en una semana.</p><b>Lo quiero</b></div>'
+ +'<svg style="position:absolute;inset:0" viewBox="0 0 1280 720"><rect id="rc" x="390" y="200" width="500" height="300" rx="24" fill="none" stroke="#17161a" stroke-width="4"/>'
+ +'<path id="ul" d="M428 300 C 520 292, 610 306, 712 296" fill="none" stroke="#ff5a3c" stroke-width="7" stroke-linecap="round"/></svg><div class="nib" id="nb"></div><div class="fl" id="fl"></div></div>';
+VS.shot({variantes:[{nombre:'draw-svg-trace',etiqueta:'',dur:4.5,quieto:3.8,html:h,
+ init:function(f){var c={rc:VS.$('#rc',f),ul:VS.$('#ul',f),nb:VS.$('#nb',f),fl:VS.$('#fl',f),cd:VS.$('#cd',f)};c.L=c.rc.getTotalLength();c.U=c.ul.getTotalLength();return c},
+ render:function(t,c){
+  var p=VS.ease.inOutSine(VS.prog(t,.2,1.8)),T=1.8;
+  c.rc.style.strokeDasharray=c.L;c.rc.style.strokeDashoffset=c.L*(1-p);
+  var u=VS.ease.outC(VS.prog(t,2.4,2.9));c.ul.style.strokeDasharray=c.U;c.ul.style.strokeDashoffset=c.U*(1-u);
+  var pt=t<T?c.rc.getPointAtLength(c.L*p):c.ul.getPointAtLength(c.U*u);
+  c.nb.style.transform='translate('+pt.x+'px,'+pt.y+'px)';c.nb.style.opacity=(t<T+.02||(t>2.35&&t<2.95))?1:0;
+  c.fl.style.opacity=t>=T&&t<T+.07?.9:0;
+  c.cd.style.opacity=t>=T+.07?VS.prog(t,T+.07,T+.4):0;c.rc.style.opacity=1-VS.prog(t,T+.1,T+.4);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

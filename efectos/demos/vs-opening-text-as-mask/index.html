@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-text-as-mask">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "text-as-mask" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000}
+.bg{position:absolute;left:-200px;top:-60px;width:1680px;height:840px;will-change:transform}
+.bg .ui{position:absolute;inset:0}
+.ov{position:absolute;left:0;top:0;width:1280px;height:720px;will-change:transform}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: text-as-mask
+/*META {"nombre":"Producto visto a través del título","resumen":"Sobre un fondo claro se recorta un título enorme; dentro de las letras se ve un panel oscuro del producto moviéndose lento. Al final las letras se agrandan hasta desbordar y el panel ocupa toda la pantalla.","usar":"Apertura o tarjeta de capítulo que une el lema con el producto.","enVideo":"El título es la puerta y el producto está adentro.","libreria":"SVG (máscara) + JS","etiquetas":["apertura","mascara","titulo","texto","producto","zoom"]} META*/
+
+var h='<div class="sc"><div class="bg" id="bg">'+VS.ui({tema:'noche',titulo:'producto.app',h:'Tu operación en vivo',tipo:'grafico',semilla:6})+'</div>'
+ +'<div class="ov" id="ov"><svg width="1280" height="720"><defs><mask id="vs-tam" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720"><rect width="1280" height="720" fill="#fff"/>'
+ +'<text id="tx" x="640" y="455" text-anchor="middle" font-family="Geist,system-ui,sans-serif" font-weight="900" font-size="300" letter-spacing="-14" fill="#000">MIRA</text></mask></defs>'
+ +'<rect width="1280" height="720" fill="#f1ede6" mask="url(#vs-tam)"/></svg></div></div>';
+VS.shot({variantes:[{nombre:'text-as-mask',etiqueta:'',dur:6,quieto:2.0,html:h,
+ init:function(f){var tx=VS.$('#tx',f),o={x:560,y:360};try{var b=tx.getExtentOfChar(1);o={x:b.x+b.width/2,y:b.y+b.height*.6}}catch(e){}
+  return {bg:VS.$('#bg',f),ov:VS.$('#ov',f),o:o,sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.bg.style.transform='translate3d('+(-t*28)+'px,'+(Math.sin(t*.8)*8)+'px,0)';         // el panel se mueve lento dentro de las letras
+  var breath=1+.03*Math.sin(Math.PI*VS.prog(t,3.0,3.5));                                 // "toma aire" antes de entrar
+  var g=Math.pow(46,VS.ease.inExpo(VS.prog(t,3.5,4.6)));
+  c.ov.style.transformOrigin=c.o.x+'px '+c.o.y+'px';c.ov.style.transform='scale('+(breath*g)+')';c.ov.style.opacity=t<4.6?1:0;
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

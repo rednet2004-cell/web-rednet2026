@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-type-assembly-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "type-assembly-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#17161a;font-family:Geist,sans-serif}
+.ln{position:absolute;left:0;right:0;top:300px;text-align:center;font:800 110px/1.05 Geist,sans-serif;color:#f4f1eb;letter-spacing:-.04em;white-space:nowrap}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .01em}
+.m i,.ln b{display:inline-block;font-style:normal;font-weight:800}
+.tp{font:700 54px/1 Geist,sans-serif;fill:#f4f1eb;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: type-assembly-moves
+/*META {"nombre":"Letras que se arman","resumen":"Tres maneras de armar un texto: letras que suben una a una desde una ranura invisible con un leve sobrepaso; letras que llegan flotando desde distintas direcciones, desenfocadas y giradas, hasta juntarse; o una frase que entra deslizándose sobre una curva.","usar":"Títulos con personalidad según el tono: ordenado, orgánico o fluido.","enVideo":"Entrada de titular o de nombre de marca.","variantes":["split-text-stagger","letterform-drift-assembly","text-on-path"],"etiquetas":["tipografia","letras","escalonado","deriva","curva","titulo"]} META*/
+
+function ch(s,f){return s.split('').map(f).join('')}
+var hA='<div class="sc"><div class="ln">'+ch('Sin vueltas.',function(x){return '<span class="m"><i>'+(x===' '?'&nbsp;':x)+'</i></span>'})+'</div></div>';
+var hB='<div class="sc"><div class="ln">'+ch('a tu medida',function(x){return '<b>'+(x===' '?'&nbsp;':x)+'</b>'})+'</div></div>';
+var hC='<div class="sc"><svg style="position:absolute;inset:0" viewBox="0 0 1280 720"><path id="cp" d="M80 520 C 380 160, 900 160, 1200 420" fill="none" stroke="#3a3936" stroke-width="2" stroke-dasharray="4 10"/>'
+ +'<text class="tp"><textPath href="#cp" id="tpp">de la idea al sitio publicado →</textPath></text></svg></div>';
+VS.shot({variantes:[
+ {nombre:'split-text-stagger',etiqueta:'Desde ranura',dur:3,quieto:2.4,html:hA,
+  init:function(f){return {c:VS.$$('.m i',f)}},
+  render:function(t,c){c.c.forEach(function(el,i){var p=VS.prog(t,.2+i*.05,.65+i*.05),e=p<1?VS.ease.outBack(p):1;el.style.transform='translateY('+(115*(1-e))+'%)'})}},
+ {nombre:'letterform-drift-assembly',etiqueta:'Deriva',dur:3.4,quieto:2.8,html:hB,
+  init:function(f){return {c:VS.$$('.ln b',f)}},
+  render:function(t,c){c.c.forEach(function(el,i){var a=VS.rnd(i*3)*Math.PI*2,R=260+VS.rnd(i*5)*100,p=VS.ease.outC(VS.prog(t,.15+VS.rnd(i)*.4,1.4+VS.rnd(i)*.4));
+   el.style.transform='translate('+(Math.cos(a)*R*(1-p))+'px,'+(Math.sin(a)*R*(1-p))+'px) rotate('+((VS.rnd(i*7)-.5)*50*(1-p))+'deg)';el.style.filter='blur('+(8*(1-p))+'px)';el.style.opacity=VS.prog(t,.1,.5)})}},
+ {nombre:'text-on-path',etiqueta:'Por una curva',dur:3.6,quieto:3,html:hC,
+  init:function(f){return {tp:VS.$('#tpp',f)}},
+  render:function(t,c){var p=VS.ease.outC(VS.prog(t,.1,2));c.tp.setAttribute('startOffset',VS.lerp(105,16,p)+'%');}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

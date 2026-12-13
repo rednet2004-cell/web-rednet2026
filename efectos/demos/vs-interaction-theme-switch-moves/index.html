@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-theme-switch-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "theme-switch-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000}
+.lay{position:absolute;inset:0}
+.tg{position:absolute;right:120px;top:70px;width:120px;height:60px;border-radius:999px;background:#e3ded4;z-index:5}
+.tg b{position:absolute;left:6px;top:6px;width:48px;height:48px;border-radius:50%;background:#ffb02e;box-shadow:0 0 0 6px rgba(255,176,46,.25)}
+.tg b:after{content:"";position:absolute;width:40px;height:40px;border-radius:50%;background:#2b2a40;left:20px;top:-6px;transform:scale(0);transform-origin:50% 50%}
+.pal{position:absolute;left:340px;top:200px;width:600px;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;z-index:6;font-family:Geist,sans-serif}
+.pal .in{padding:22px 26px;font:500 26px/1 Geist,sans-serif;color:#17161a;border-bottom:1px solid #eee}
+.pal .in:before{content:"⌘K  ";color:#b7b1a6;font-family:"Geist Mono",monospace;font-size:20px}
+.pal .op{padding:16px 26px;font:400 20px/1 Geist,sans-serif;color:#5d5a55}.pal .op.on{background:#f4f1eb;color:#17161a}
+.dot{position:absolute;left:640px;top:280px;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;z-index:7;box-shadow:0 0 18px 6px rgba(255,255,255,.7);opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: theme-switch-moves
+/*META {"nombre":"Cambio a modo oscuro","resumen":"Dos formas de pasar a modo oscuro: un interruptor sol/luna que, al pulsarse, deja pasar un borde diagonal que va cambiando el tema por donde cruza; o una paleta de comandos donde se escribe la orden, se cierra como una tele antigua hasta ser un punto y desde ese punto se expande una onda con el tema nuevo.","usar":"Mostrar personalización o el modo oscuro de una app.","enVideo":"Momento vistoso de cambio de tema en un demo de producto.","variantes":["theme-sweep-toggle","palette-theme-ripple"],"etiquetas":["interaccion","modo oscuro","tema","interruptor","paleta","onda"]} META*/
+
+function ui(tema){return VS.ui({tema:tema,titulo:'agenda.app',h:'Esta semana',tipo:'panel',semilla:3})}
+var hA='<div class="sc"><div class="lay" id="L1">'+ui('claro')+'</div><div class="lay" id="L2">'+ui('noche')+'</div><div class="tg" id="tg"><b id="kn"></b></div>'+VS.cur('cu')+'</div>';
+var hB='<div class="sc"><div class="lay" id="L1">'+ui('claro')+'</div><div class="lay" id="L2">'+ui('noche')+'</div>'
+ +'<div class="pal" id="pal"><div class="in" id="in"></div><div class="op on">Cambiar a tema oscuro</div><div class="op">Cambiar idioma</div><div class="op">Preferencias</div></div><div class="dot" id="dot"></div></div>';
+VS.shot({variantes:[
+ {nombre:'theme-sweep-toggle',etiqueta:'Interruptor',dur:4.7,quieto:3.6,html:hA,
+  init:function(f){return {L2:VS.$('#L2',f),kn:VS.$('#kn',f),cu:VS.$('#cu',f),tg:VS.$('#tg',f)}},
+  render:function(t,c){
+   var z=VS.ease.inOutC(VS.prog(t,.2,.9))*(1-VS.ease.inOutC(VS.prog(t,2.2,2.9)));      // acercamiento al interruptor
+   c.L2.parentNode.style.transformOrigin='1100px 100px';c.L2.parentNode.style.transform='scale('+(1+z)+')';
+   var cp=VS.ease.outC(VS.prog(t,.7,1.2));VS.at(c.cu,VS.lerp(900,1110,cp),VS.lerp(400,108,cp),t>1.3&&t<1.42?.85:1);c.cu.style.opacity=t<2.3?1:0;
+   var k=VS.spring(t-1.35,200,.5);c.kn.style.transform='translateX('+(60*k)+'px)';c.kn.style.background=t>1.4?'#e8e6f5':'#ffb02e';
+   c.kn.style.boxShadow=t>1.4?'none':'0 0 0 6px rgba(255,176,46,.25)';c.tg.style.background=t>1.4?'#2b2a40':'#e3ded4';
+   var s=VS.ease.inOutSine(VS.prog(t,1.5,2.6)),X=VS.lerp(1500,-200,s);                 // borde a 15° que cruza de derecha a izquierda
+   c.L2.style.clipPath='polygon('+X+'px 0,1280px 0,1280px 720px,'+(X-193)+'px 720px)';
+  }},
+ {nombre:'palette-theme-ripple',etiqueta:'Paleta',dur:5.2,quieto:4.4,html:hB,
+  init:function(f){return {L2:VS.$('#L2',f),pal:VS.$('#pal',f),in:VS.$('#in',f),dot:VS.$('#dot',f)}},
+  render:function(t,c){
+   var d=VS.spring(t-.1,160,.6);c.pal.style.transform='translateY('+(-60*(1-d))+'px)';c.pal.style.opacity=VS.prog(t,.1,.3);
+   c.in.textContent=VS.typed('tema oscuro',t,.6,9);
+   var T=2.0,sy=VS.prog(t,T,T+.15),sx=VS.prog(t,T+.15,T+.3);
+   if(t>=T){c.pal.style.transform='scale('+VS.lerp(1,.01,sx)+','+VS.lerp(1,.012,sy)+')';c.pal.style.background=sy>.5?'#fff':''}
+   c.pal.style.opacity=t>=T+.3?0:c.pal.style.opacity;
+   c.dot.style.opacity=t>=T+.28&&t<T+.55?1:0;
+   var r=VS.ease.inOutC(VS.prog(t,T+.45,T+1.4))*1500;c.L2.style.clipPath='circle('+r+'px at 640px 280px)';
+  }}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

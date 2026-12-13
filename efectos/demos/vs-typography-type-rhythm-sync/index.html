@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-type-rhythm-sync">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "type-rhythm-sync" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116;display:grid;place-content:center;text-align:center;font-family:Geist,sans-serif}
+.pw{font:200 150px/1 Geist,sans-serif;color:#f4f1eb;letter-spacing:-.03em}
+.bt{display:flex;gap:16px;justify-content:center;margin-top:40px}
+.bt i{width:14px;height:14px;border-radius:50%;background:#3a3936}
+.k{background:#f4f1eb}
+.kl{font:800 92px/1.1 Geist,sans-serif;letter-spacing:-.03em}
+.kl span{position:relative;display:inline-block;color:#d8d2c6;margin:0 .1em}
+.kl span u{position:absolute;left:0;top:0;color:#ff5a3c;text-decoration:none;white-space:nowrap;overflow:hidden;width:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: type-rhythm-sync
+/*META {"nombre":"Texto al ritmo del sonido","resumen":"Dos formas de sincronizar texto con audio: en cada golpe una palabra fina se engrosa de golpe a negrita y vuelve; o, estilo karaoke, las palabras de dos líneas se van pintando de color a medida que la voz las dice.","usar":"Videos con música marcada o con locución.","enVideo":"El texto sigue el beat o la voz en off.","variantes":["font-weight-pump","karaoke-fill-sync"],"aproximada":"En el video real los golpes y el relleno siguen el audio; aquí van a un pulso fijo y no hay sonido.","etiquetas":["tipografia","ritmo","karaoke","peso","musica","voz"]} META*/
+
+var hA='<div class="sc"><div class="pw" id="pw">PULSO</div><div class="bt">'+'<i></i>'.repeat(8)+'</div></div>';
+var L=[['Graba','una','vez,'],['publica','en','todas.']],kl='';
+L.forEach(function(l){kl+='<div class="kl">'+l.map(function(w){return '<span>'+w+'<u>'+w+'</u></span>'}).join('')+'</div>'});
+var hB='<div class="sc k">'+kl+'</div>';
+VS.shot({variantes:[
+ {nombre:'font-weight-pump',etiqueta:'Peso',dur:4,quieto:.25,html:hA,
+  init:function(f){return {pw:VS.$('#pw',f),b:VS.$$('.bt i',f)}},
+  render:function(t,c){var B=.5,k=Math.floor(t/B),u=t-k*B,w=u<.04?900:VS.lerp(900,200,VS.ease.outC(Math.min(1,(u-.04)/.3)));
+   c.pw.style.fontWeight=Math.round(w);c.pw.style.transform='scale('+(1+.04*(w-200)/700)+')';
+   c.b.forEach(function(el,i){el.style.background=i===k%8?'#ff5a3c':'#3a3936'})}},
+ {nombre:'karaoke-fill-sync',etiqueta:'Karaoke',dur:4.4,quieto:3.8,html:hB,
+  init:function(f){return {u:VS.$$('.kl u',f),s:VS.$$('.kl span',f)}},
+  render:function(t,c){var T=[.3,.75,1,1.6,2.15,2.4],D=[.4,.2,.45,.5,.2,.55];
+   c.u.forEach(function(el,i){el.style.width=(VS.prog(t,T[i],T[i]+D[i])*c.s[i].offsetWidth)+'px'})}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

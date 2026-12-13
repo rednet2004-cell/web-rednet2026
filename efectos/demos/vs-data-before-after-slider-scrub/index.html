@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-slug="vs-data-before-after-slider-scrub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "before-after-slider-scrub" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0b0e}
+.ly{position:absolute;inset:0}
+.old{filter:grayscale(1) contrast(.8) blur(1.2px)}
+.old .ui-main h3::after{content:" (antes)";color:#999;font-weight:400}
+.nw .ui-main h3::after{content:" (después)";font-weight:400;opacity:.6}
+.bar{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 20px rgba(255,255,255,.5);z-index:3}
+.bar i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.bar i::before,.bar i::after{content:"";position:absolute;top:16px;border:7px solid transparent}
+.bar i::before{left:4px;border-right-color:#17161a}.bar i::after{right:4px;border-left-color:#17161a}
+.lb{position:absolute;top:60px;z-index:4;font:600 14px/1 "Geist Mono",monospace;letter-spacing:.1em;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: before-after-slider-scrub
+/*META {"nombre":"Barra de antes y después","resumen":"Dos versiones superpuestas, antes y después; la barra divisoria primero salta rápido y luego barre lento, revelando la versión nueva donde pasa.","usar":"Mostrar mejoras: rediseño de una web, foto retocada, informe ordenado.","enVideo":"Comparar el antes y el después en una sola toma.","etiquetas":["datos","antes y despues","comparar","barra","rediseño","mejora"]} META*/
+
+var h='<div class="sc"><div class="ly old">'+VS.ui({tema:'claro',titulo:'sitio.app',h:'Sitio actual',tipo:'lista'})+'</div><div class="ly nw" id="nw">'+VS.ui({tema:'noche',titulo:'sitio.app',h:'Sitio nuevo',tipo:'panel',semilla:4})+'</div><div class="bar" id="br"><i></i></div><span class="lb" style="left:220px">ANTES</span><span class="lb" style="right:30px">DESPUÉS</span></div>';
+VS.shot({variantes:[{nombre:'before-after-slider-scrub',etiqueta:'',dur:5,quieto:1.6,html:h,
+ init:function(f){return {nw:VS.$('#nw',f),br:VS.$('#br',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var x=VS.kf(t,[[0,{x:1200}],[.6,{x:1200}],[.95,{x:700}],[3.6,{x:80}],[4.4,{x:80}]],VS.ease.inOutSine).x;
+  if(t>.6&&t<.95)x=VS.lerp(1200,700,VS.ease.outExpo(VS.prog(t,.6,.95)));   // primero un salto rápido
+  c.br.style.left=x+'px';c.nw.style.clipPath='inset(0 0 0 '+x+'px)';
+  c.sc.style.opacity=VS.fade(t,5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

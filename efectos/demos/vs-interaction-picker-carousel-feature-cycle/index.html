@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-picker-carousel-feature-cycle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "picker-carousel-feature-cycle" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#17161a;font-family:Geist,sans-serif}
+.fo{position:absolute;left:360px;top:318px;width:560px;height:84px;border-radius:999px;background:#2a2926;transform-origin:50% 50%}
+.it{position:absolute;left:0;right:0;top:0;height:84px;line-height:84px;text-align:center;font:700 44px/84px Geist,sans-serif;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.hd{position:absolute;left:0;right:0;top:120px;text-align:center;color:#8c877e;font:500 20px/1 "Geist Mono",monospace;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: picker-carousel-feature-cycle
+/*META {"nombre":"Selector vertical que pasa funciones","resumen":"Un selector como el de un reloj de celular: la cápsula de foco queda quieta y las opciones pasan a través de ella, frenando con fuerza y quedando completamente quietas; las lejanas se ven más chicas, grises y transparentes.","usar":"Recorrer las funciones o planes de un producto de a una.","enVideo":"Lista de funciones con sensación de app móvil.","etiquetas":["interaccion","selector","carrusel","movil","funciones","lista"]} META*/
+
+var L=['Reservas','Pagos','Recordatorios','Reseñas','Inventario','Reportes','Chat','Facturas'],it='';
+L.forEach(function(n){it+='<div class="it">'+n+'</div>'});
+var h='<div class="sc"><div class="hd">TODO EN UNA APP</div><div class="fo" id="fo"></div>'+it+'</div>';
+VS.shot({variantes:[{nombre:'picker-carousel-feature-cycle',etiqueta:'',dur:4.2,quieto:2,html:h,
+ init:function(f){return {it:VS.$$('.it',f),fo:VS.$('#fo',f)}},
+ render:function(t,c){
+  var S=.6,M=.42,pos=0,br=0;                                     // cada paso: 0,42 s de viaje y luego quieto
+  for(var k=0;k<6;k++){var p=VS.prog(t,.3+k*S,.3+k*S+M);pos+=VS.ease.outQuint(p);if(p>=1&&t<.3+k*S+M+.15)br=VS.prog(t,.3+k*S+M,.3+k*S+M+.15)}
+  c.it.forEach(function(el,i){var d=i-1-pos,ad=Math.abs(d);
+   el.style.top=(318+d*96)+'px';el.style.opacity=Math.max(0,1-ad*.38);
+   el.style.transform='scale('+Math.max(.6,1-ad*.14)+')';el.style.color=ad<.5?'#fff':'#8c877e'});
+  c.fo.style.transform='scaleY('+(1+.06*Math.sin(Math.PI*br))+')';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

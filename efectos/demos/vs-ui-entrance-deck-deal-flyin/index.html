@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-deck-deal-flyin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "deck-deal-flyin" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(circle at 30% 70%,#2c2b2f,#141316 70%);perspective:1300px;font-family:Geist,sans-serif}
+.tb{position:absolute;left:140px;top:60px;width:1000px;height:600px;transform-style:preserve-3d;transform-origin:50% 50%}
+.bd{position:absolute;left:300px;top:40px;width:660px;height:520px;border-radius:20px;background:#201f24;border:1px solid #34333a}
+.dk,.cd{position:absolute;width:140px;height:96px;border-radius:12px;background:#f4f1eb;box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.cd i{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:8px}
+.cd b{position:absolute;left:12px;top:56px;width:90px;height:9px;border-radius:5px;background:#cfc9be}
+.lt{position:absolute;inset:0;background:radial-gradient(circle at var(--lx) var(--ly),rgba(255,220,180,.22),transparent 40%);pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: deck-deal-flyin
+/*META {"nombre":"Repartir tarjetas sobre la mesa","resumen":"Primer plano de un mazo sobre una mesa oscura; una luz pasa del mazo al tablero vacío, las tarjetas salen disparadas como en un reparto de naipes y llenan la grilla mientras la cámara sube y se inclina hasta una vista casi cenital del tablero completo.","usar":"Presentar un tablero lleno de contenido: tareas, proyectos, productos.","enVideo":"Apertura física y con peso para un panel de trabajo.","etiquetas":["entrada","repartir","tarjetas","mesa","camara","tablero"]} META*/
+
+var C=['#ff5a3c','#3b6cff','#13a37a','#e8a400','#a046e8','#2ec5c9'],cd='';
+for(var i=0;i<12;i++)cd+='<div class="cd"><i style="background:'+C[i%6]+'"></i><b></b></div>';
+var h='<div class="sc"><div class="tb" id="tb"><div class="bd"></div><div class="dk" style="left:60px;top:400px"></div><div class="dk" style="left:62px;top:396px"></div>'+cd+'</div><div class="lt" id="lt"></div></div>';
+VS.shot({variantes:[{nombre:'deck-deal-flyin',etiqueta:'',dur:5,quieto:4.5,html:h,
+ init:function(f){return {tb:VS.$('#tb',f),cd:VS.$$('.cd',f),lt:VS.$('#lt',f)}},
+ render:function(t,c){
+  var cam=VS.ease.inOutC(VS.prog(t,.8,3.4));
+  c.tb.style.transform='translateY('+VS.lerp(120,0,cam)+'px) rotateX('+VS.lerp(58,22,cam)+'deg) rotateZ('+VS.lerp(-14,0,cam)+'deg) scale('+VS.lerp(1.45,1,cam)+')';
+  var l=VS.ease.inOutC(VS.prog(t,.2,1));c.lt.style.setProperty('--lx',VS.lerp(22,62,l)+'%');c.lt.style.setProperty('--ly',VS.lerp(72,48,l)+'%');
+  c.cd.forEach(function(el,i){var t0=1+i*.11,p=VS.ease.inExpo(VS.prog(t,t0,t0+.28)),col=i%4,row=Math.floor(i/4);
+   var tx=330+col*160,ty=70+row*160,x=VS.lerp(62,tx,p),y=VS.lerp(396,ty,p);
+   el.style.left=x+'px';el.style.top=y+'px';el.style.transform='rotate('+((1-p)*-25+(i%3-1)*2*p)+'deg)';el.style.opacity=t>=t0?1:0});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-page-waterfall-wall">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "page-waterfall-wall" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116;perspective:1200px;overflow:hidden}
+.wl{position:absolute;left:90px;top:-260px;width:1100px;height:1240px;display:flex;gap:24px;transform:rotateX(34deg) rotateZ(-8deg);transform-origin:50% 50%}
+.co{flex:1;position:relative;overflow:hidden}
+.tk{position:absolute;left:0;right:0;top:0}
+.pp{height:300px;margin-bottom:24px;border-radius:14px;overflow:hidden;position:relative}
+.pp b{position:absolute;left:16px;top:16px;width:50%;height:14px;border-radius:7px;background:rgba(255,255,255,.85)}
+.pp u{position:absolute;left:16px;right:16px;bottom:16px;height:120px;border-radius:10px;background:rgba(255,255,255,.35)}
+.vg{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,#121116 85%);pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: page-waterfall-wall
+/*META {"nombre":"Muro de páginas en cascada","resumen":"Pantallazos de páginas cortados en cuatro columnas sobre un muro inclinado hacia atrás; las columnas suben y bajan sin fin a distintas velocidades y en sentidos opuestos, mientras la cámara se acerca lentamente.","usar":"Transmitir «hay muchísimo contenido» o un portafolio grande.","enVideo":"Plano de fondo o de apertura para catálogos y portafolios.","etiquetas":["entrada","muro","cascada","paralaje","portafolio","scroll"]} META*/
+
+var C=['#ff5a3c','#3b6cff','#13a37a','#e8a400','#a046e8','#2ec5c9','#f06ba8','#6b7280'],co='';
+for(var k=0;k<4;k++){var pp='';for(var j=0;j<10;j++)pp+='<div class="pp" style="background:'+C[(j*3+k*5)%8]+'"><b></b><u></u></div>';co+='<div class="co"><div class="tk">'+pp+'</div></div>'}
+var h='<div class="sc"><div class="wl" id="wl">'+co+'</div><div class="vg"></div></div>';
+VS.shot({variantes:[{nombre:'page-waterfall-wall',etiqueta:'',dur:6,quieto:2,html:h,
+ init:function(f){return {wl:VS.$('#wl',f),tk:VS.$$('.tk',f)}},
+ render:function(t,c){
+  var V=[60,-90,75,-50],P=324*5;
+  c.tk.forEach(function(el,i){var y=((t*V[i])%P+P)%P;el.style.transform='translateY('+(-y)+'px)'});   // sin fin, sentidos opuestos
+  c.wl.style.transform='rotateX(34deg) rotateZ(-8deg) scale('+(1+.03*t)+')';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

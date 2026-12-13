@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-flying-words">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "flying-words" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(circle,#1d1b26,#0b0a10 70%);perspective:700px;font-family:Geist,sans-serif}
+.w{position:absolute;left:640px;top:360px;font:700 44px/1 Geist,sans-serif;color:#f4f1eb;white-space:nowrap;transform-style:preserve-3d}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: flying-words
+/*META {"nombre":"Palabras que vuelan hacia la cámara","resumen":"Veintidós palabras clave repartidas en un óvalo viajan desde el fondo hacia la cámara y pasan rozándola; cada una aparece, brilla y se desvanece en el camino, y el ciclo da dos vueltas completas sin corte visible.","usar":"Fondo de conceptos o de beneficios en movimiento continuo.","enVideo":"Plano de ambiente para una sección de valores o servicios.","etiquetas":["tipografia","palabras","3d","tunel","fondo","bucle"]} META*/
+
+var W='rápido,simple,seguro,claro,cercano,local,moderno,confiable,ordenado,visible,humano,preciso,ágil,práctico,directo,honesto,útil,amable,serio,flexible,atento,listo'.split(','),w='';
+W.forEach(function(x){w+='<div class="w">'+x+'</div>'});
+var h='<div class="sc">'+w+'</div>';
+VS.shot({variantes:[{nombre:'flying-words',etiqueta:'',dur:8,quieto:2,html:h,
+ init:function(f){return {w:VS.$$('.w',f)}},
+ render:function(t,c){
+  var G=2.39996,N=c.w.length;
+  c.w.forEach(function(el,i){var a=i*G,r=.55+.45*((i*7)%N)/N,x=Math.cos(a)*520*r,y=Math.sin(a)*240*r;
+   var ph=((t/4+i/N)%1),z=VS.lerp(-2600,650,ph);                           // dos vueltas en 8 s, sin costura
+   var o=ph<.15?ph/.15:ph<.5?1-(ph-.15)/.35*.5:ph<.8?.5-(ph-.5)/.3*.3:.2*(1-(ph-.8)/.2);
+   el.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px)';el.style.opacity=o;el.style.color=i%5?'#f4f1eb':'#ff8a6c'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

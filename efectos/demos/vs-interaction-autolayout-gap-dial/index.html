@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-autolayout-gap-dial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "autolayout-gap-dial" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.bk{position:absolute;top:300px;width:180px;height:120px;border-radius:16px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.05);display:grid;place-items:center;font:600 22px/1 Geist,sans-serif;color:#17161a}
+.bk:nth-child(2){background:#17161a;color:#fff}
+.sel{position:absolute;top:290px;height:140px;border:2px solid #3b6cff;opacity:0}
+.sel i{position:absolute;width:10px;height:10px;background:#fff;border:2px solid #3b6cff}
+.gp{position:absolute;top:340px;height:40px;background:repeating-linear-gradient(45deg,rgba(255,90,60,.35) 0 4px,transparent 4px 8px);border-left:1px solid #ff5a3c;border-right:1px solid #ff5a3c}
+.bd{position:absolute;top:226px;left:50%;transform:translateX(-50%);background:#3b6cff;color:#fff;font:600 24px/1 "Geist Mono",monospace;padding:10px 16px;border-radius:10px;opacity:0}
+.lb{position:absolute;left:0;right:0;top:500px;text-align:center;color:#7a766f;font-size:22px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: autolayout-gap-dial
+/*META {"nombre":"Separación que empuja la fila","resumen":"Una fila de bloques seleccionada como en un editor de diseño; la cifra de separación sube cuadro a cuadro, los bloques se apartan entre sí y luego vuelven a su lugar con un rebote de resorte.","usar":"Explicar que un parámetro controla el diseño en vivo.","enVideo":"Demo de herramienta de diseño o de un ajuste que reacomoda la página.","etiquetas":["interaccion","diseño","espaciado","resorte","editor","parametro"]} META*/
+
+var b='';['Inicio','Planes','Equipo','Ayuda'].forEach(function(n){b+='<div class="bk">'+n+'</div>'});
+var g='<div class="gp"></div><div class="gp"></div><div class="gp"></div>';
+var h='<div class="sc"><div id="bs">'+b+'</div>'+g+'<div class="sel" id="sl"><i style="left:-7px;top:-7px"></i><i style="right:-7px;top:-7px"></i><i style="left:-7px;bottom:-7px"></i><i style="right:-7px;bottom:-7px"></i></div>'
+ +'<div class="bd" id="bd">gap 24</div><div class="lb">Separación automática</div></div>';
+VS.shot({variantes:[{nombre:'autolayout-gap-dial',etiqueta:'',dur:5,quieto:2.5,html:h,
+ init:function(f){return {b:VS.$$('.bk',f),g:VS.$$('.gp',f),sl:VS.$('#sl',f),bd:VS.$('#bd',f)}},
+ render:function(t,c){
+  var gap;
+  if(t<.9)gap=24;
+  else if(t<1.23)gap=24-6*VS.ease.inOutSine(VS.prog(t,.9,1.23));            // pequeño recogido antes de abrir
+  else if(t<2.36)gap=18+(96-18)*VS.ease.outC(VS.prog(t,1.23,2.36));
+  else if(t<3.03)gap=96;
+  else gap=96-(96-24)*VS.spring(t-3.03,90,.38);
+  var g=Math.round(gap),W=4*180+3*gap,x0=640-W/2;
+  c.b.forEach(function(el,i){el.style.left=(x0+i*(180+gap))+'px'});
+  c.g.forEach(function(el,i){var l=x0+(i+1)*180+i*gap;el.style.left=l+'px';el.style.width=Math.max(0,gap)+'px';el.style.opacity=t>.6?1:0});
+  var s=VS.ease.outC(VS.prog(t,.2,.6));
+  c.sl.style.opacity=s;c.sl.style.left=(x0-10)+'px';c.sl.style.width=(W+20)+'px';
+  c.bd.style.opacity=VS.prog(t,.5,.7);c.bd.textContent='gap '+g;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

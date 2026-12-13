@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-glitch-cycle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "glitch-cycle" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0c0c10;display:grid;place-content:center;font-family:"Geist Mono",monospace}
+.ln{position:relative;font:600 54px/1 "Geist Mono",monospace;color:#e9f6ef;white-space:pre;letter-spacing:.02em}
+.ln:before{content:"> ";color:#13a37a}
+.g{position:absolute;left:0;top:0;white-space:pre;opacity:0;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: glitch-cycle
+/*META {"nombre":"Frases de estado con glitch","resumen":"Una misma línea de ancho fijo va rotando cuatro frases de estado: al entrar y salir cada frase se ve como caracteres revueltos, a mitad tiene algún salto suelto de una letra, y en el cambio hay un desfase de colores RGB y un tirón lateral; termina en la última frase limpia.","usar":"Estados de sistema, procesos o un tono tecnológico.","enVideo":"Plano de «procesando…» o lista de etapas con estética digital.","etiquetas":["tipografia","glitch","estado","monoespaciada","rgb","tecnologia"]} META*/
+
+var P=['ANALIZANDO SITIO   ','REVISANDO VELOCIDAD','ORDENANDO CONTENIDO','SITIO OPTIMIZADO ✓ '],CH='#%&@$*+=/\\<>01ABCDEFXYZ';
+var h='<div class="sc"><div class="ln" id="ln"><span id="tx"></span><span class="g" id="gr" style="color:#ff2a55">&gt; </span><span class="g" id="gb" style="color:#2a9dff">&gt; </span></div></div>';
+function scr(s,p,seed){var o='';for(var i=0;i<s.length;i++){o+=(s[i]===' '||VS.rnd(seed+i)>p)?s[i]:CH[(VS.rnd(seed*3+i)*CH.length)|0]}return o}
+VS.shot({variantes:[{nombre:'glitch-cycle',etiqueta:'',dur:5.2,quieto:4.8,html:h,
+ init:function(f){return {tx:VS.$('#tx',f),gr:VS.$('#gr',f),gb:VS.$('#gb',f),ln:VS.$('#ln',f)}},
+ render:function(t,c){
+  var D=1.1,k=Math.min(3,Math.floor(t/D)),u=(t-k*D)/D,fr=Math.floor(t*30);
+  var pr=k===3&&u>.35?0:(u<.15?1-u/.15:u>.85&&k<3?(u-.85)/.15:(VS.rnd(fr)>.9?.12:0));
+  var s=scr(P[k],pr,fr*13);c.tx.textContent=s;
+  var sw=(u<.08&&k>0);c.gr.textContent=c.gb.textContent='  '+s;
+  c.gr.style.opacity=c.gb.style.opacity=sw?.8:0;c.gr.style.transform='translateX(-6px)';c.gb.style.transform='translateX(6px)';
+  c.ln.style.transform='translateX('+(sw?(VS.rnd(fr)-.5)*30:0)+'px)';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

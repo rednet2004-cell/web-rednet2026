@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-document-typewriter-reveal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "document-typewriter-reveal" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0e0d12;perspective:1400px;font-family:Geist,sans-serif}
+.wn{position:absolute;left:140px;top:70px;width:1000px;height:580px;border-radius:18px;background:#fbfaf7;box-shadow:0 40px 100px rgba(0,0,0,.5);overflow:hidden;transform-origin:30% 20%}
+.sd{position:absolute;left:0;top:0;bottom:0;width:230px;background:#f1ede5;padding:26px 20px;box-sizing:border-box}
+.sd b{display:block;font:700 14px/1 Geist,sans-serif;color:#7a766f;margin-bottom:16px;letter-spacing:.06em}
+.hi{height:44px;border-radius:10px;background:#fff;margin-bottom:10px;padding:0 14px;font:500 15px/44px Geist,sans-serif;color:#17161a}
+.dc{position:absolute;left:280px;top:50px;right:60px}
+.dc h1{margin:0 0 20px;font:800 44px/1.1 Geist,sans-serif;color:#17161a;letter-spacing:-.02em;min-height:48px}
+.dc p{margin:0 0 14px;font:400 20px/1.55 Geist,sans-serif;color:#45423d;min-height:31px}
+.ca{display:inline-block;width:2px;height:1em;background:#ff5a3c;vertical-align:-2px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: document-typewriter-reveal
+/*META {"nombre":"Documento que se escribe solo","resumen":"Una ventana de documento flota en la oscuridad y su texto se va escribiendo detrás del cursor; la barra lateral la acompaña y los elementos del historial caen uno a uno en su riel, mientras la cámara se aleja desde un primer plano inclinado del título hasta ver la ventana completa.","usar":"Mostrar redacción automática, informes o propuestas generadas.","enVideo":"Demo de un editor o de IA que redacta.","etiquetas":["tipografia","documento","escribir","editor","camara","ia"]} META*/
+
+var T=['Propuesta: nuevo sitio','Objetivo: que los clientes encuentren y reserven en menos de un minuto.','Alcance: diseño, textos, fotos, reservas en línea y medición de visitas.','Plazo: seis semanas desde la aprobación del diseño.'];
+var h='<div class="sc"><div class="wn" id="wn"><div class="sd"><b>HISTORIAL</b><div class="hi">Versión 3 · hoy</div><div class="hi">Versión 2 · ayer</div><div class="hi">Versión 1 · lunes</div></div>'
+ +'<div class="dc"><h1 id="a"></h1><p id="b"></p><p id="c"></p><p id="d"></p></div></div></div>';
+VS.shot({variantes:[{nombre:'document-typewriter-reveal',etiqueta:'',dur:6,quieto:5.4,html:h,
+ init:function(f){return {wn:VS.$('#wn',f),el:[VS.$('#a',f),VS.$('#b',f),VS.$('#c',f),VS.$('#d',f)],hi:VS.$$('.hi',f),sd:VS.$('.sd',f)}},
+ render:function(t,c){
+  var cam=VS.ease.inOutC(VS.prog(t,.3,4.2));
+  c.wn.style.transform='rotateY('+VS.lerp(-28,0,cam)+'deg) rotateX('+VS.lerp(10,0,cam)+'deg) scale('+VS.lerp(2.1,1,cam)+') translate('+VS.lerp(-120,0,cam)+'px,'+VS.lerp(60,0,cam)+'px)';
+  var tt=.3,act=-1;
+  c.el.forEach(function(el,i){var n=Math.floor(Math.max(0,t-tt)*(i?42:16));var s=T[i].slice(0,n);if(n>0&&n<T[i].length+1)act=i;
+   el.innerHTML=s+(act===i&&n<=T[i].length?'<i class="ca"></i>':'');tt+=T[i].length/(i?42:16)+.15});
+  c.sd.style.transform='translateX('+(-230*(1-VS.ease.outC(VS.prog(t,.8,1.5))))+'px)';
+  c.hi.forEach(function(el,i){var p=VS.ease.outBack(VS.prog(t,1.6+i*.5,2+i*.5));el.style.opacity=VS.prog(t,1.6+i*.5,1.75+i*.5);el.style.transform='translateY('+(-30*(1-p))+'px)'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

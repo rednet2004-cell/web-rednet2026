@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-magician-card-flourish">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "magician-card-flourish" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 50%,#0d1640,#03050f 70%);perspective:1100px}
+.st{position:absolute;left:640px;top:360px;width:0;height:0}
+.st i{position:absolute;left:-260px;top:-3px;width:520px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#bcd2ff,#fff,#bcd2ff,transparent)}
+.st b{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff,rgba(140,170,255,.6) 30%,transparent 70%)}
+.cd{position:absolute;left:640px;top:360px;width:300px;height:420px;margin:-210px 0 0 -150px;border-radius:22px;transform-style:preserve-3d;will-change:transform}
+.cd>div{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fr{background:linear-gradient(160deg,#fff,#e9edff);box-shadow:0 30px 70px rgba(0,0,0,.5);padding:30px;box-sizing:border-box;color:#101530}
+.fr small{font:500 14px/1 "Geist Mono",monospace;letter-spacing:.14em;color:#5a6aa8}
+.fr h3{font:800 58px/.95 Geist,sans-serif;letter-spacing:-.04em;margin:150px 0 10px}
+.fr p{font:400 18px/1.4 Geist,sans-serif;color:#4a5378;margin:0}
+.bk{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#2f5bff 0 14px,#2448d6 14px 28px);border:8px solid #fff;box-sizing:border-box}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: magician-card-flourish
+/*META {"nombre":"Tarjeta que aparece por arte de magia","resumen":"En la oscuridad brilla una estrella azul de rayos cruzados que gira; de ese destello sale disparada una tarjeta girando hacia la cámara, el giro se frena y queda clavada de golpe.","usar":"Revelar una tarjeta, portada o afiche con sensación de truco de magia.","enVideo":"Momento de revelación del protagonista (producto, oferta, portada).","libreria":"CSS 3D + JS (demo propia)","etiquetas":["apertura","tarjeta","magia","destello","giro","revelar"]} META*/
+
+VS.shot({variantes:[{nombre:'magician-card-flourish',etiqueta:'',dur:5,quieto:1.9,
+ html:'<div class="sc"><div class="st" id="st"><i></i><i style="transform:rotate(90deg)"></i><i style="transform:rotate(45deg);width:300px;left:-150px"></i><i style="transform:rotate(-45deg);width:300px;left:-150px"></i><b></b></div>'
+  +'<div class="cd" id="cd"><div class="fr"><small>EDICIÓN LIMITADA</small><h3>Tu nueva portada</h3><p>Contenido de ejemplo.</p></div><div class="bk"></div></div></div>',
+ init:function(f){return {st:VS.$('#st',f),cd:VS.$('#cd',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var f=VS.prog(t,.4,.7);c.st.style.opacity=Math.sin(f*Math.PI);c.st.style.transform='rotate('+(f*90)+'deg) scale('+(.4+f*.9)+')';
+  // la tarjeta sale del destello: arco hacia la cámara con giro que se amortigua y frena en seco
+  var u=VS.prog(t,.55,1.35),e=VS.ease.outC(u);
+  var spin=(1-e)*1440, x=Math.sin(u*Math.PI)*-120, z=VS.lerp(-900,0,e), s=VS.lerp(.05,1,e);
+  var lock=t>1.35;
+  c.cd.style.transform=lock?'none':'translate3d('+x+'px,'+(Math.sin(u*Math.PI)*-40)+'px,'+z+'px) rotateY('+spin+'deg) rotateZ('+((1-e)*-25)+'deg) scale('+s+')';
+  c.cd.style.opacity=t<.55?0:1;
+  c.sc.style.opacity=VS.fade(t,5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

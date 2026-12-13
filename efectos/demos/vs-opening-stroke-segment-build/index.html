@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-stroke-segment-build">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "stroke-segment-build" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0d0c10}
+svg{position:absolute;inset:0}
+rect{fill:#f2f0ec}
+.k{fill:#ff5a3c}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: stroke-segment-build
+/*META {"nombre":"Título armado con trazos sueltos","resumen":"La palabra aparece en trazos sueltos encendidos en desorden; durante casi todo el tramo no se puede leer, y recién con el último trazo la palabra se entiende de golpe.","usar":"Generar suspenso antes de un nombre de producto o una cifra importante. Una vez por video.","enVideo":"Revelar el nombre o el número clave con un \"¡ah!\" al final.","libreria":"SVG + JS (demo propia)","etiquetas":["apertura","titulo","trazos","suspenso","revelar","segmentos"]} META*/
+
+// palabra LISTO dibujada con rectángulos (cada uno es un trazo): x, y, ancho, alto
+var U=34,SEG=[
+ [150,200,U,320],[150,486,180,U],                                   // L
+ [380,200,U,320],                                                    // I
+ [460,200,190,U],[460,200,U,175],[460,341,190,U],[616,341,U,179],[460,486,190,U], // S
+ [690,200,210,U],[778,200,U,320],                                    // T
+ [940,200,190,U],[940,200,U,320],[1096,200,U,320],[940,486,190,U]   // O
+];
+var ORD=[9,2,12,5,0,10,7,3,13,1,6,11,4,8];                          // orden en desorden; el último completa la lectura
+var h='<div class="sc"><svg width="1280" height="720">'+SEG.map(function(s,i){return '<rect x="'+s[0]+'" y="'+s[1]+'" width="'+s[2]+'" height="'+s[3]+'" rx="4"/>'}).join('')+'</svg></div>';
+VS.shot({variantes:[{nombre:'stroke-segment-build',etiqueta:'',dur:5,quieto:2.4,html:h,
+ init:function(f){return {r:VS.$$('rect',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var last=ORD[ORD.length-1];
+  ORD.forEach(function(si,k){var a=.4+k*.17,p=VS.prog(t,a,a+.12),el=c.r[si];
+   el.style.opacity=p;el.style.transform='translate('+((1-p)*(VS.rnd(si)-.5)*30)+'px,'+((1-p)*(VS.rnd(si+5)-.5)*30)+'px)';
+   el.classList.toggle('k',si===last&&t<a+.5)});
+  var done=.4+(ORD.length-1)*.17+.12,pop=VS.prog(t,done,done+.3);       // al completar: pequeño golpe de escala
+  c.sc.firstChild.style.transform='scale('+(1+.04*Math.sin(pop*Math.PI))+')';
+  c.sc.style.opacity=VS.fade(t,5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

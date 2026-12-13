@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-quad-split-parallel-scenes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "quad-split-parallel-scenes" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0a0e;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px;box-sizing:border-box}
+.q{position:relative;overflow:hidden;border-radius:8px;font-family:Geist,sans-serif}
+.q1{background:#17161a;color:#c9d4e5;font:500 26px/1.5 "Geist Mono",monospace;padding:40px}
+.q2 .in{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.q3{background:#ff5a3c;color:#fff;display:grid;place-content:center;text-align:center;font:800 64px/1.05 Geist,sans-serif;letter-spacing:-.04em}
+.q3 span{display:inline-block;margin:0 8px}
+.q4{background:#f4f1eb;display:grid;place-content:center}
+.q4 .bt{padding:20px 40px;border-radius:999px;background:#17161a;color:#fff;font:600 28px/1 Geist,sans-serif;position:relative}
+.q4 .ok{position:absolute;inset:0;border-radius:999px;background:#13a37a;display:grid;place-items:center;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: quad-split-parallel-scenes
+/*META {"nombre":"Pantalla en cuatro escenas a la vez","resumen":"Corte seco a una pantalla dividida en cuatro; cada cuadro corre su propia mini escena (escribir, acercarse, palabra por palabra, clic) con los golpes desfasados para dar sensación de bombardeo de información.","usar":"Mostrar que el producto hace muchas cosas al mismo tiempo.","enVideo":"Montaje rápido tipo tráiler en la mitad del video.","etiquetas":["ritmo","pantalla dividida","montaje","cuatro","simultaneo","trailer"]} META*/
+
+var h='<div class="sc"><div class="q q1"><span id="ty"></span></div><div class="q q2"><div class="in" id="z">'+VS.ui({tema:'noche',titulo:'panel.app',h:'Ventas',tipo:'grafico',semilla:2})+'</div></div>'
+ +'<div class="q q3"><div id="w"><span>Rápido.</span><span>Simple.</span><br><span>Tuyo.</span></div></div><div class="q q4"><div class="bt" id="bt">Reservar<div class="ok">✓ Listo</div></div></div></div>';
+VS.shot({variantes:[{nombre:'quad-split-parallel-scenes',etiqueta:'',dur:4,quieto:1.6,html:h,
+ init:function(f){return {ty:VS.$('#ty',f),z:VS.$('#z',f),w:VS.$$('#w span',f),bt:VS.$('#bt',f),ok:VS.$('.ok',f),q:VS.$$('.q',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.q.forEach(function(el,i){el.style.opacity=t>.1*i?1:0});                              // entran desfasados (3 cuadros)
+  c.ty.textContent='$ '+VS.typed('publicar --todo',t,.2,12);
+  var zp=VS.ease.outExpo(VS.prog(t,.5,.8));c.z.style.transform='scale('+VS.lerp(.49,1.3,zp)+') translate('+(-zp*260)+'px,'+(-zp*120)+'px)';
+  c.w.forEach(function(el,i){var p=VS.prog(t,.35+i*.3,.45+i*.3);el.style.opacity=p;el.style.transform='scale('+(1.4-.4*p)+')'});
+  var pr=t>1.2&&t<1.35;c.bt.style.transform='scale('+(pr?.92:1)+')';c.ok.style.opacity=t>1.35?1:0;
+  c.sc.style.opacity=VS.fade(t,4,.25);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

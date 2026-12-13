@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-slug="vs-data-scroll-brake-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "scroll-brake-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;overflow:hidden}
+.ls{position:absolute;left:290px;width:700px;top:0;will-change:transform}
+.it{height:84px;margin-bottom:14px;border-radius:16px;background:#fff;border:1px solid #e3ddd2;display:flex;align-items:center;gap:18px;padding:0 24px;box-sizing:border-box;font:600 22px/1 Geist,sans-serif;color:#1a1814}
+.it small{font:500 14px/1 "Geist Mono",monospace;color:#8b867e;width:80px}
+.it em{margin-left:auto;font:500 13px/1 "Geist Mono",monospace;font-style:normal;padding:6px 8px;border-radius:6px;background:#efebe3;color:#6d675f}
+.it.k{background:#17161a;color:#fff;border-color:#17161a}.it.k em{background:#ff5a3c;color:#fff}
+.rt{position:absolute;left:270px;top:300px;width:740px;height:124px;pointer-events:none;opacity:0}
+.rt i{position:absolute;width:34px;height:34px;border:4px solid #ff5a3c}
+.rt i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.rt i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.rt i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.rt i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#f4f1eb,transparent 22%,transparent 78%,#f4f1eb)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: scroll-brake-moves
+/*META {"nombre":"Lista larga que frena en seco","variantes":["changelog-scroll-brake","brake-reticle-lock"],"resumen":"Básico: un historial de versiones corre muy rápido, frena exponencialmente justo en la entrada clave y esta se levanta. Con visor: además, en el cuadro del frenazo cuatro esquinas de visor fijan el objetivo con un pequeño temblor.","usar":"Historial de novedades o listas largas: \"siempre lanzamos cosas y hoy toca la más grande\".","enVideo":"Destacar una entrada entre muchas con un golpe de frenazo.","etiquetas":["datos","lista","scroll","frenazo","historial","visor"]} META*/
+
+var N=60,K=48,h='<div class="sc"><div class="ls" id="ls">';
+for(var i=0;i<N;i++){var v='v'+Math.floor(i/10+1)+'.'+(i%10);h+='<div class="it'+(i===K?' k':'')+'"><small>'+v+'</small>'+(i===K?'Nueva tienda online':['Mejoras de velocidad','Nuevo panel','Correcciones','Modo oscuro','Exportar PDF','Pagos en cuotas'][i%6])+'<em>'+(i===K?'GRANDE':'cambio')+'</em></div>'}
+h+='</div><div class="fade"></div><div class="rt" id="rt"><i></i><i></i><i></i><i></i></div></div>';
+function mk(ret){return {nombre:'scroll-brake-moves · '+(ret?'brake-reticle-lock':'changelog-scroll-brake'),etiqueta:ret?'Con visor':'Básico',dur:5,quieto:2.4,html:h,
+ init:function(f){return {ls:VS.$('#ls',f),k:VS.$$('.it',f)[K],rt:VS.$('#rt',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var y=VS.lerp(0,K*98-300-(-20),VS.ease.outExpo(VS.prog(t,.3,2.0)));          // la entrada clave queda en y≈320
+  var stop=t>1.75;c.ls.style.transform='translate3d(0,'+(-y)+'px,0)';
+  c.ls.style.filter=!stop&&t>.3?'blur('+(Math.max(0,1-VS.prog(t,.3,1.6))*3)+'px)':'none';
+  var up=VS.spring(t-1.9,200,.5);c.k.style.transform='translateY('+(-8*up)+'px) scale('+(1+.04*up)+')';c.k.style.boxShadow='0 '+(20*up)+'px 40px rgba(0,0,0,'+(.25*up)+')';
+  if(ret){var r=VS.spring(t-1.8,320,.42);c.rt.style.opacity=t>1.8?1:0;var sh=t>1.8?4*Math.exp(-(t-1.8)/.1)*Math.sin((t-1.8)*90):0;
+   c.rt.style.transform='translate('+sh+'px,0) scale('+(t>1.8?1.35-.35*r:1.35)+')'}
+  c.sc.style.opacity=VS.fade(t,5,.3)}}}
+VS.shot({variantes:[mk(false),mk(true)]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

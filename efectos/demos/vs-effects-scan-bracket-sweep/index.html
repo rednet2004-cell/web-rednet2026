@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-scan-bracket-sweep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "scan-bracket-sweep" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#111116;font-family:Geist,sans-serif}
+.dc{position:absolute;left:440px;top:90px;width:400px;height:540px;border-radius:10px;background:#fbfaf7;padding:40px;box-sizing:border-box;overflow:hidden}
+.dc h4{margin:0 0 20px;font:800 26px/1 Geist,sans-serif;color:#17161a}
+.dc i{display:block;height:10px;border-radius:5px;background:#e3ded4;margin-bottom:14px}
+.bm{position:absolute;left:0;right:0;height:120px;background:linear-gradient(transparent,rgba(46,242,255,.25));border-bottom:3px solid #2ef2ff;box-shadow:0 4px 18px #2ef2ff}
+.c{position:absolute;width:40px;height:40px;border:4px solid #2ef2ff}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: scan-bracket-sweep
+/*META {"nombre":"Escáner que lee el documento","resumen":"Un documento salta al centro, cuatro esquinas en L caen a su alrededor y una franja de luz de escáner con estela de degradado lo recorre cinco veces de ida y vuelta; el documento nunca se mueve, solo la luz lo «lee».","usar":"Lectura automática de documentos, boletas, contratos.","enVideo":"Plano de análisis o extracción de datos con IA.","etiquetas":["luz","escaner","documento","lectura","ia","esquinas"]} META*/
+
+var li='';for(var i=0;i<16;i++)li+='<i style="width:'+(45+VS.rnd(i)*55|0)+'%"></i>';
+var h='<div class="sc"><div class="dc" id="dc"><h4>Boleta n.º 4821</h4>'+li+'<div class="bm" id="bm"></div></div>'
+ +'<i class="c" style="left:410px;top:60px;border-right:0;border-bottom:0"></i><i class="c" style="left:830px;top:60px;border-left:0;border-bottom:0"></i><i class="c" style="left:410px;top:620px;border-right:0;border-top:0"></i><i class="c" style="left:830px;top:620px;border-left:0;border-top:0"></i></div>';
+VS.shot({variantes:[{nombre:'scan-bracket-sweep',etiqueta:'',dur:5.6,quieto:1.2,html:h,
+ init:function(f){return {dc:VS.$('#dc',f),bm:VS.$('#bm',f),c:VS.$$('.c',f)}},
+ render:function(t,c){
+  var s=VS.spring(t-.1,200,.6);c.dc.style.transform='scale('+(.6+.4*s)+')';c.dc.style.opacity=VS.prog(t,.1,.25);
+  c.c.forEach(function(el,i){var d=VS.ease.outBack(VS.prog(t,.45+i*.05,.75+i*.05));el.style.transform='translateY('+(-80*(1-d))+'px)';el.style.opacity=d});
+  var u=VS.prog(t,.9,5.1)*5,k=Math.floor(u),fr=VS.ease.inOutSine(u-k),dir=k%2===0;   // 5 pasadas de ida y vuelta
+  var y=dir?VS.lerp(-120,540,fr):VS.lerp(540,-120,fr);
+  c.bm.style.top=y+'px';c.bm.style.transform=dir?'none':'scaleY(-1)';c.bm.style.opacity=t>.9&&t<5.1?1:0;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

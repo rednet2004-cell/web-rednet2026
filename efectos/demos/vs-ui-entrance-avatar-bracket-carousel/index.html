@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-avatar-bracket-carousel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "avatar-bracket-carousel" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.ln{position:absolute;left:0;right:0;top:310px;display:flex;justify-content:center;align-items:center;gap:30px;font:700 72px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em}
+.br{position:relative;width:150px;height:150px}
+.br s{position:absolute;width:30px;height:30px;border:5px solid #ff5a3c}
+.br s:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.br s:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.br s:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.br s:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.cl{position:absolute;left:0;top:0;width:150px;height:150px;overflow:visible}
+.av{position:absolute;left:25px;top:25px;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font:700 40px/1 Geist,sans-serif;color:#fff}
+.rl{min-width:360px;color:#ff5a3c}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: avatar-bracket-carousel
+/*META {"nombre":"Frase con hueco y avatares que rotan","resumen":"Una frase con un espacio en blanco tiene un visor de cuatro esquinas fijo en el medio; dentro, una fila de avatares sube con resorte tres veces, el que entra se ve nítido y grande, los que salen se achican y desenfocan, y la etiqueta del rol cambia a la par.","usar":"Mostrar que el producto sirve a distintos perfiles o roles.","enVideo":"Plano de «para quién es» con una sola frase que se completa de varias formas.","etiquetas":["entrada","avatares","frase","carrusel","roles","visor"]} META*/
+
+var A=[['#3b6cff','M'],['#13a37a','J'],['#a046e8','C'],['#e8a400','R']],R=['vendedor','contador','abogado','arquitecto'];
+var av='';A.forEach(function(a){av+='<div class="av" style="background:'+a[0]+'">'+a[1]+'</div>'});
+var h='<div class="sc"><div class="ln"><span>Tu asistente</span><div class="br"><s></s><s></s><s></s><s></s><div class="cl">'+av+'</div></div><span class="rl" id="rl">vendedor</span></div></div>';
+VS.shot({variantes:[{nombre:'avatar-bracket-carousel',etiqueta:'',dur:5,quieto:.5,html:h,
+ init:function(f){return {av:VS.$$('.av',f),rl:VS.$('#rl',f),br:VS.$('.br',f)}},
+ render:function(t,c){
+  var pos=0;[1,2.2,3.4].forEach(function(t0){pos+=VS.spring(t-t0,160,.62)});
+  c.av.forEach(function(el,i){var d=i-pos,ad=Math.abs(d);
+   el.style.transform='translateY('+(d*130)+'px) scale('+Math.max(.4,1-ad*.45)+')';
+   el.style.opacity=Math.max(0,1-ad*.7);el.style.filter='blur('+Math.min(8,ad*5)+'px)'});
+  var k=Math.round(pos);c.rl.textContent=R[Math.min(3,k)];
+  var sw=[1,2.2,3.4].some(function(x){return t>=x&&t<x+.12});c.br.style.transform='scale('+(sw?1.06:1)+')';
+  c.rl.style.opacity=[1,2.2,3.4].some(function(x){return t>=x+.05&&t<x+.2})?.2:1;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-type-entrance-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "type-entrance-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#ffe9a8;font-family:Geist,sans-serif}
+.ln{position:absolute;left:0;right:0;top:300px;text-align:center;font:900 140px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em;white-space:nowrap}
+.ln b{display:inline-block;transform-origin:50% 100%}
+.fl{position:absolute;left:200px;right:200px;top:442px;height:6px;border-radius:3px;background:#17161a;opacity:.15}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: type-entrance-moves
+/*META {"nombre":"Letras que caen con gravedad","resumen":"Las letras caen desde arriba desfasadas, aceleran con la gravedad, rebotan dos veces cada vez menos y quedan un poco torcidas; al final todas se enderezan juntas como si alguien las pusiera firmes.","usar":"Títulos juguetones para marcas cercanas o infantiles.","enVideo":"Entrada con humor y peso físico.","variantes":["letter-drop-physics"],"etiquetas":["tipografia","gravedad","rebote","letras","juguetón","fisica"]} META*/
+
+var h='<div class="sc"><div class="fl"></div><div class="ln">'+'¡A JUGAR!'.split('').map(function(x){return '<b>'+(x===' '?'&nbsp;':x)+'</b>'}).join('')+'</div></div>';
+function drop(t){if(t<=0)return -700;var T1=.42;if(t<T1)return -700+700*(t/T1)*(t/T1);   // cae
+ var u=t-T1,b1=.32,b2=.18;if(u<b1)return -90*4*(u/b1)*(1-u/b1);u-=b1;if(u<b2)return -28*4*(u/b2)*(1-u/b2);return 0}
+VS.shot({variantes:[{nombre:'letter-drop-physics',etiqueta:'',dur:3.6,quieto:3.2,html:h,
+ init:function(f){return {c:VS.$$('.ln b',f)}},
+ render:function(t,c){var st=VS.ease.outBack(VS.prog(t,2.3,2.7));
+  c.c.forEach(function(el,i){var t0=.1+i*.11,y=drop(t-t0),r=(VS.rnd(i*9)-.5)*16*VS.prog(t,t0+.42,t0+.6)*(1-st);el.style.transform='translateY('+y+'px) rotate('+r+'deg)'})}}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

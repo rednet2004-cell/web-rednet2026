@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-beat-step-list-theme-cycle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "beat-step-list-theme-cycle" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{will-change:background}
+.lst{position:absolute;left:0;right:0;top:0;will-change:transform}
+.lst div{height:110px;line-height:110px;text-align:center;font:700 76px/110px Geist,sans-serif;letter-spacing:-.04em;color:rgba(255,255,255,.28)}
+.pill{position:absolute;left:340px;top:305px;width:600px;height:110px;border-radius:55px;mix-blend-mode:normal}
+.pt{position:absolute;left:0;right:0;top:305px;height:110px;line-height:110px;text-align:center;font:700 76px/110px Geist,sans-serif;letter-spacing:-.04em}
+.lb{position:absolute;left:0;right:0;top:120px;text-align:center;font:500 18px/1 "Geist Mono",monospace;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: beat-step-list-theme-cycle
+/*META {"nombre":"Lista que avanza a cada tiempo y cambia el color","resumen":"Una lista de adjetivos sube una fila por tiempo; una píldora fija al centro \"atrapa\" la palabra siguiente y cambia de color, y el fondo entero cambia al mismo tiempo: fila, color y escena atados al mismo pulso.","usar":"Mostrar que un producto tiene muchos estilos, temas o personalidades.","enVideo":"Tramo rítmico de \"un producto, muchas caras\".","aproximada":"En el video real cada paso cae en un tiempo de la música; aquí va a un pulso fijo de 0,6 s, sin audio.","etiquetas":["ritmo","lista","color","tema","pulso","palabras"]} META*/
+
+var W=['Sobrio','Alegre','Elegante','Audaz','Natural','Sobrio'],BG=['#17161a','#ff5a3c','#2a2118','#2f5bff','#13a37a','#17161a'],PL=['#f2f0ec','#17161a','#e8c88f','#ffcc4d','#f6f4f0','#f2f0ec'];
+var h='<div class="sc" id="s"><div class="lb">UNA MARCA, MUCHOS TONOS</div><div class="lst" id="l">'+W.map(function(w){return '<div>'+w+'</div>'}).join('')+'</div><div class="pill" id="p"></div><div class="pt" id="pt"></div></div>';
+VS.shot({variantes:[{nombre:'beat-step-list-theme-cycle',etiqueta:'',dur:4.6,quieto:1.75,html:h,
+ init:function(f){return {s:VS.$('#s',f),l:VS.$('#l',f),p:VS.$('#p',f),pt:VS.$('#pt',f)}},
+ render:function(t,c){
+  var beat=.6,st=VS.clamp((t-1)/beat,0,4),k=Math.floor(st),u=st-k,e=VS.ease.outExpo(VS.clamp(u/.35)),pos=k+e;
+  c.l.style.transform='translateY('+(305-pos*110)+'px)';
+  var idx=Math.round(pos);c.s.style.background=BG[idx];c.p.style.background=PL[idx];c.pt.style.color=BG[idx];c.pt.textContent=W[idx];
+  c.p.style.transform='scale('+(1+.05*Math.sin(VS.clamp(u/.25)*Math.PI)*(t>1?1:0))+')';
+  c.s.style.opacity=VS.fade(t,4.6,.25);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

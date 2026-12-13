@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-depth-layer-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "depth-layer-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efe9df;overflow:hidden}
+.ly{position:absolute;left:0;top:0;height:720px;will-change:transform}
+.bgc{position:absolute;border-radius:50%;background:#e2d8c8}
+.cd{position:absolute;top:200px;width:300px;height:340px;border-radius:24px;background:#fff;box-shadow:0 12px 30px rgba(60,40,20,.12);padding:26px;box-sizing:border-box;color:#1a1814;font:650 26px/1.15 Geist,sans-serif}
+.cd i{display:block;height:11px;border-radius:6px;background:#ece6dc;margin-top:12px}
+.cd b{display:block;height:120px;border-radius:14px;margin-bottom:18px}
+.tg{position:absolute;padding:10px 16px;border-radius:999px;background:#17161a;color:#fff;font:500 18px/1 Geist,sans-serif;white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: depth-layer-moves
+/*META {"nombre":"Capas con paralaje","resumen":"Tres capas se deslizan de lado a distinta velocidad (fondo lento, tarjetas medias, detalles rápidos) y dan profundidad; al frenar, la tarjeta protagonista se levanta con su sombra.","usar":"Dar volumen a capturas planas: listas, tarjetas o páginas completas.","enVideo":"Recorrido lateral por un set de tarjetas con sensación de profundidad.","etiquetas":["camara","paralaje","capas","profundidad","tarjetas","deslizar"]} META*/
+
+var C=['#ff5a3c','#2f5bff','#13a37a','#c13cff','#ffb347','#38d6c4','#ff7ad9'],N=['Agenda','Pagos','Reportes','Clientes','Stock','Mensajes','Equipo'];
+var h='<div class="sc"><div class="ly" id="l0">';for(var i=0;i<8;i++)h+='<div class="bgc" style="left:'+(i*420-80)+'px;top:'+(VS.rnd(i)*400)+'px;width:'+(200+VS.rnd(i+9)*260)+'px;height:'+(200+VS.rnd(i+9)*260)+'px"></div>';
+h+='</div><div class="ly" id="l1">';for(i=0;i<7;i++)h+='<div class="cd" style="left:'+(80+i*360)+'px"><b style="background:'+C[i]+'"></b>'+N[i]+'<i style="width:80%"></i><i style="width:55%"></i></div>';
+h+='</div><div class="ly" id="l2">';for(i=0;i<9;i++)h+='<div class="tg" style="left:'+(i*380+200)+'px;top:'+(140+VS.rnd(i+3)*480)+'px">#'+['nuevo','rápido','simple','online','24/7','seguro','fácil','claro','listo'][i]+'</div>';
+h+='</div></div>';
+VS.shot({variantes:[{nombre:'depth-layer-moves',etiqueta:'',dur:6,quieto:2.2,html:h,
+ init:function(f){return {l:[VS.$('#l0',f),VS.$('#l1',f),VS.$('#l2',f)],cd:VS.$$('.cd',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var p=VS.ease.outQuint(VS.prog(t,.3,3.6)),D=1520;             // la capa media recorre D px
+  c.l[0].style.transform='translate3d('+(-p*D*.35)+'px,0,0)';
+  c.l[1].style.transform='translate3d('+(-p*D)+'px,0,0)';
+  c.l[2].style.transform='translate3d('+(-p*D*1.6)+'px,0,0)';
+  var up=VS.spring(t-3.3,120,.55),hero=c.cd[5];                // al frenar, la tarjeta del centro se eleva
+  hero.style.transform='translateY('+(-26*up)+'px) scale('+(1+.05*up)+')';
+  hero.style.boxShadow='0 '+(12+30*up)+'px '+(30+40*up)+'px rgba(60,40,20,'+(.12+.1*up)+')';
+  hero.style.zIndex=2;
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

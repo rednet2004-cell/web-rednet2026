@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-chip-grid-single-select-blackout">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "chip-grid-single-select-blackout" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.q{position:absolute;left:0;right:0;top:170px;text-align:center;font:700 44px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.02em}
+.ch{position:absolute;height:72px;margin-top:-36px;padding:0 34px;border-radius:999px;background:#fff;border:2px solid #e3ded4;color:#17161a;font:600 26px/68px Geist,sans-serif;white-space:nowrap;box-sizing:border-box;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: chip-grid-single-select-blackout
+/*META {"nombre":"Elegir una opción y apagar el resto","resumen":"Cinco opciones en forma de cápsula aparecen una a una en una grilla de 3 + 2; al elegir una, pasa por un gris de pulsación, se vuelve negra con un rebote mínimo, las demás se apagan sin moverse y la elegida sube al centro.","usar":"Mostrar una decisión del usuario: plan, rubro, objetivo.","enVideo":"Momento de elección en un onboarding o un cuestionario.","etiquetas":["interaccion","seleccion","opciones","chip","onboarding","decision"]} META*/
+
+var op=['Restaurante','Clínica','Tienda','Estudio jurídico','Constructora'],c='';
+op.forEach(function(o){c+='<div class="ch">'+o+'</div>'});
+var h='<div class="sc"><div class="q" id="q">¿Cuál es tu rubro?</div>'+c+'</div>';
+var POS=[[400,330],[640,330],[880,330],[520,430],[760,430]],SEL=1;
+VS.shot({variantes:[{nombre:'chip-grid-single-select-blackout',etiqueta:'',dur:5.5,quieto:2.6,html:h,
+ init:function(f){return {c:VS.$$('.ch',f),q:VS.$('#q',f)}},
+ render:function(t,c){
+  var TS=2.2;
+  c.c.forEach(function(el,i){
+   var a=VS.ease.outC(VS.prog(t,.2+i*.12,.5+i*.12)),x=POS[i][0],y=POS[i][1]+14*(1-a),o=a,bg='#fff',fg='#17161a',bd='#e3ded4',s=1;
+   if(i===SEL){
+    if(t>=TS&&t<TS+.04){bg='#cfcac0'}
+    else if(t>=TS+.04){var k=VS.prog(t,TS+.04,TS+.2);bg=k<1?'#3a3936':'#17161a';fg='#fff';bd='#17161a';
+     s=1+.04*Math.sin(Math.PI*VS.prog(t,TS+.04,TS+.3))}
+    var up=VS.ease.inOutC(VS.prog(t,3.1,3.6));x=VS.lerp(x,640,up);y=VS.lerp(y,380,up);s*=1+.25*up;
+   }else{
+    if(t>=TS+.1)o*=VS.lerp(1,.18,VS.prog(t,TS+.1,TS+.4));
+    if(t>=2.9)o*=1-VS.prog(t,2.9,3.1);
+   }
+   el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=o;el.style.background=bg;el.style.color=fg;el.style.borderColor=bd;
+   el.style.transform='translateX(-50%) scale('+s+')';
+  });
+  c.q.style.opacity=VS.prog(t,0,.3)*(1-VS.prog(t,2.9,3.1));
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

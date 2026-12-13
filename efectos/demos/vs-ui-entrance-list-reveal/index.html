@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-list-reveal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "list-reveal" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#17161a;font-family:Geist,sans-serif}
+.ls{position:absolute;left:400px;top:140px;width:480px}
+.it{height:76px;margin-bottom:14px;border-radius:16px;background:#24232b;display:flex;align-items:center;gap:18px;padding:0 24px;font:600 28px/1 Geist,sans-serif;color:#f4f1eb;transform-origin:0 50%}
+.it i{width:34px;height:34px;border-radius:10px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: list-reveal
+/*META {"nombre":"Menú que entra ítem por ítem","resumen":"Seis opciones de un menú vertical aparecen una tras otra creciendo hasta su tamaño con un leve sobrepaso, mientras toda la lista sube lenta y pareja; son dos movimientos independientes que se suman.","usar":"Presentar un menú, un índice o una lista de servicios.","enVideo":"Entrada ordenada y tranquila para cualquier lista.","etiquetas":["entrada","lista","menu","escalonado","deriva","servicios"]} META*/
+
+var I=[['Diseño web','#ff5a3c'],['Tienda online','#3b6cff'],['Redes sociales','#13a37a'],['Posicionamiento','#e8a400'],['Correo y dominio','#a046e8'],['Soporte','#2ec5c9']],it='';
+I.forEach(function(x){it+='<div class="it"><i style="background:'+x[1]+'"></i>'+x[0]+'</div>'});
+var h='<div class="sc"><div class="ls" id="ls">'+it+'</div></div>';
+function back(p){var s=1.4;p-=1;return p*p*((s+1)*p+s)+1}
+VS.shot({variantes:[{nombre:'list-reveal',etiqueta:'',dur:4,quieto:2.6,html:h,
+ init:function(f){return {ls:VS.$('#ls',f),it:VS.$$('.it',f)}},
+ render:function(t,c){
+  c.ls.style.transform='translateY('+(40-26*t)+'px)';                       // deriva lineal de toda la lista
+  c.it.forEach(function(el,i){var p=VS.prog(t,.2+i*.333,.75+i*.333);el.style.opacity=VS.prog(t,.2+i*.333,.35+i*.333);el.style.transform='scale('+VS.lerp(.6,1,back(p))+')'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

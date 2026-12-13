@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-impact-feedback">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "impact-feedback" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#15141a;font-family:Geist,sans-serif;overflow:hidden}
+.cd{position:absolute;top:250px;width:260px;height:200px;border-radius:20px;background:#f4f1eb;padding:22px;box-sizing:border-box;font:700 26px/1.1 Geist,sans-serif;color:#17161a}
+.dm{position:absolute;font:900 54px/1 Geist,sans-serif;color:#ffcf3c;-webkit-text-stroke:2px #17161a;opacity:0}
+.cb{position:absolute;right:80px;top:70px;text-align:right;font:900 90px/1 Geist,sans-serif;color:#ff5a3c;font-style:italic}
+.cb small{display:block;font:800 22px/1 Geist,sans-serif;color:#f4f1eb;letter-spacing:.2em}
+.st{position:absolute;inset:0;transform-origin:640px 360px}
+.ln{position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at 640px 360px,#17161a 0 1deg,transparent 1deg 7deg);-webkit-mask:radial-gradient(circle at 640px 360px,transparent 160px,#000 380px);mask:radial-gradient(circle at 640px 360px,transparent 160px,#000 380px)}
+.hero{position:absolute;left:440px;top:230px;width:400px;height:260px;border-radius:24px;background:#ff5a3c;display:grid;place-content:center;text-align:center;color:#fff;font:900 96px/1 Geist,sans-serif}
+.hero small{font:600 22px/1 Geist,sans-serif}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: impact-feedback
+/*META {"nombre":"Golpes con contador de combo","resumen":"Dos formas de marcar un impacto: tres tarjetas caen una tras otra y cada golpe congela la imagen un instante, salta un número de puntaje y crece un contador de combo; o un frenazo de zoom con tres cuadros en negativo, líneas de velocidad radiales y separación de colores, estilo anime.","usar":"Celebrar logros, cifras o el momento clave de una demo.","enVideo":"Golpe de energía de videojuego o de anime.","variantes":["hit-counter","anime-impact"],"etiquetas":["luz","impacto","combo","anime","negativo","energia"]} META*/
+
+var hA='<div class="sc"><div class="cd" style="left:110px">Primera venta</div><div class="cd" style="left:510px">Cliente nuevo</div><div class="cd" style="left:910px">Reseña 5★</div>'
+ +'<div class="dm" style="left:180px;top:200px">+10</div><div class="dm" style="left:580px;top:200px">+25</div><div class="dm" style="left:980px;top:200px">+50</div><div class="cb" id="cb"><small>COMBO</small><span id="cn">0</span>×</div></div>';
+var hB='<div class="sc" id="bg" style="background:#f4f1eb"><div class="st" id="st"><div class="hero" id="he">+120%<small>visitas este mes</small></div></div><div class="ln" id="ln"></div></div>';
+VS.shot({variantes:[
+ {nombre:'hit-counter',etiqueta:'Combo',dur:3.8,quieto:3.2,html:hA,
+  init:function(f){return {cd:VS.$$('.cd',f),dm:VS.$$('.dm',f),cn:VS.$('#cn',f),cb:VS.$('#cb',f)}},
+  render:function(t,c){var H=[.5,1.05,1.6],n=0;
+   c.cd.forEach(function(el,i){var p=VS.ease.inQ(VS.prog(t,H[i]-.25,H[i]));if(t>=H[i]+.07)n++;
+    var hit=t>=H[i]&&t<H[i]+.07;el.style.transform='translateY('+(-600*(1-p))+'px) scale('+(hit?1.06:1)+')';el.style.opacity=t>=H[i]-.25?1:0;
+    var d=VS.prog(t,H[i]+.07,H[i]+.8);c.dm[i].style.opacity=d>0?1-VS.prog(t,H[i]+.55,H[i]+.8):0;c.dm[i].style.transform='translateY('+(-60*VS.ease.outC(d))+'px) scale('+(d<.15?1.5:1)+')'});
+   c.cn.textContent=n;var lh=H.reduce(function(a,x){return t>=x+.07?x+.07:a},-9);c.cb.style.transform='scale('+(1+.35*Math.max(0,1-(t-lh)/.2))+') rotate(-4deg)'}},
+ {nombre:'anime-impact',etiqueta:'Anime',dur:3.2,quieto:2.6,html:hB,
+  init:function(f){return {st:VS.$('#st',f),ln:VS.$('#ln',f),bg:VS.$('#bg',f),he:VS.$('#he',f)}},
+  render:function(t,c){var p=VS.ease.inExpo(VS.prog(t,.3,.75)),T=.75,neg=t>=T&&t<T+.1;
+   c.st.style.transform='scale('+VS.lerp(.25,1,p)+')';
+   c.bg.style.filter=neg?'invert(1)':'none';c.ln.style.opacity=t>=T&&t<T+.6?1-VS.prog(t,T+.2,T+.6):0;
+   var ab=t>=T&&t<T+.3?8*(1-VS.prog(t,T,T+.3)):0;c.he.style.textShadow=ab?(-ab)+'px 0 #2ef2ff,'+ab+'px 0 #ff2a55':'none';
+   c.st.style.translate=t>=T&&t<T+.25?((VS.rnd(Math.floor(t*60))-.5)*24)+'px 0':'0 0'}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

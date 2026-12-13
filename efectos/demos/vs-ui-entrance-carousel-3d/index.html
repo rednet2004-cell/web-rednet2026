@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-carousel-3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "carousel-3d" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(circle at 50% 40%,#2a2833,#111015 70%);perspective:1400px;font-family:Geist,sans-serif}
+.rg{position:absolute;left:640px;top:330px;transform-style:preserve-3d}
+.cd{position:absolute;left:-110px;top:-140px;width:220px;height:280px;border-radius:20px;padding:18px;box-sizing:border-box;color:#17161a;font:700 22px/1.1 Geist,sans-serif;backface-visibility:hidden}
+.cd small{display:block;margin-top:6px;font:400 15px/1.3 Geist,sans-serif;opacity:.7}
+.cd i{display:block;height:150px;border-radius:12px;background:rgba(255,255,255,.45);margin-bottom:14px}
+.fl{position:absolute;left:340px;right:340px;top:560px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: carousel-3d
+/*META {"nombre":"Carrusel 3D de ocho tarjetas","resumen":"Ocho tarjetas forman un anillo que da una vuelta completa: avanza parejo pero hace una pausa breve cada 45°, y cada tarjeta gira alrededor del centro mirando siempre hacia afuera, así nunca se ve al revés.","usar":"Mostrar una colección: proyectos, productos, plantillas.","enVideo":"Plano de galería con sensación de espacio.","etiquetas":["entrada","carrusel","3d","anillo","galeria","giro"]} META*/
+
+var C=[['#ff5a3c','Café'],['#3b6cff','Clínica'],['#13a37a','Vivero'],['#e8a400','Panadería'],['#a046e8','Estudio'],['#2ec5c9','Taller'],['#f06ba8','Florería'],['#f4f1eb','Hostal']],cd='';
+C.forEach(function(c){cd+='<div class="cd" style="background:'+c[0]+'"><i></i>'+c[1]+'<small>Sitio de ejemplo</small></div>'});
+var h='<div class="sc"><div class="fl"></div><div class="rg" id="rg">'+cd+'</div></div>';
+VS.shot({variantes:[{nombre:'carousel-3d',etiqueta:'',dur:6,quieto:.5,html:h,
+ init:function(f){return {cd:VS.$$('.cd',f)}},
+ render:function(t,c){
+  var u=VS.prog(t,.2,5.8)*8,k=Math.floor(u),fr=u-k,step=VS.ease.inOutC(Math.min(1,fr*1.6));
+  var ang=(t>=5.8?8:k+step)*45;                                   // avanza y se detiene cada 45°
+  c.cd.forEach(function(el,i){var a=(i*45-ang)*Math.PI/180,x=Math.sin(a)*430,z=Math.cos(a)*300;
+   el.style.transform='translate3d('+x+'px,0,'+z+'px)';el.style.zIndex=Math.round(z+400);el.style.filter='brightness('+(0.55+.45*(z+300)/600)+')'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

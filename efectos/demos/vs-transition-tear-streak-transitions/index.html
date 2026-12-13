@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-tear-streak-transitions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "tear-streak-transitions" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000}
+.st{position:absolute;left:0;width:1280px;overflow:hidden;will-change:transform}
+.st .in{position:absolute;left:0;width:1280px;height:720px}
+.st .in.b{visibility:hidden}
+.rgb{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: tear-streak-transitions
+
+var N=16,SH=720/N,
+    A=VS.ui({tema:'claro',titulo:'version-1.app',h:'Versión anterior'}),
+    B=VS.ui({tema:'oscuro',titulo:'version-2.app',h:'Versión nueva',tipo:'grafico',semilla:9});
+var html='<div class="sc">';
+for(var i=0;i<N;i++)html+='<div class="st" style="top:'+(i*SH)+'px;height:'+(SH+1)+'px"><div class="in a" style="top:'+(-i*SH)+'px">'+A+'</div><div class="in b" style="top:'+(-i*SH)+'px">'+B+'</div></div>';
+html+='<div class="rgb" id="rgb"></div></div>';
+VS.shot({variantes:[{nombre:'tear-streak-transitions · glitch-displace',etiqueta:'',dur:4.5,quieto:1.95,html:html,
+ init:function(f){return {s:VS.$$('.st',f),a:VS.$$('.in.a',f),b:VS.$$('.in.b',f),rgb:VS.$('#rgb',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var g=VS.prog(t,1.5,2.3), on=g>0&&g<1, amp=Math.sin(g*Math.PI);   // intensidad del desgarro
+  var fr=Math.floor(t*30);                                          // ruido nuevo cada cuadro de video (30 fps)
+  c.s.forEach(function(el,i){
+   var r=VS.rnd(i*31+fr), dx=on?(r-.5)*2*220*amp*(VS.rnd(i+fr*7)>.35?1:.15):0;
+   el.style.transform='translate3d('+dx+'px,0,0)';
+   // corte duro: cada franja cambia a la versión nueva en su propio cuadro, alrededor del centro
+   var showB=t>1.9+(VS.rnd(i*13)-.5)*.25;
+   c.a[i].style.visibility=showB?'hidden':'visible';c.b[i].style.visibility=showB?'visible':'hidden';
+   el.style.filter=on&&r>.7?'drop-shadow(8px 0 0 rgba(255,0,80,.7)) drop-shadow(-8px 0 0 rgba(0,220,255,.7))':'none';
+  });
+  c.rgb.style.opacity=on?.25*amp:0;
+  c.rgb.style.background='repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 2px,transparent 2px 4px)';
+  c.sc.style.opacity=VS.fade(t,4.5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

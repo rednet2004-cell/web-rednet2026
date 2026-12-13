@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-text-column-converge">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "text-column-converge" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.l,.r{position:absolute;top:300px;font:800 96px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.04em;white-space:nowrap}
+.r{color:#ff5a3c}
+.sb{position:absolute;left:0;right:0;top:440px;text-align:center;font:400 28px/1 Geist,sans-serif;color:#7a766f;opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: text-column-converge
+/*META {"nombre":"Dos palabras enfrentadas que se juntan","resumen":"«NUEVO» queda fijo a la izquierda y a la derecha, con el mismo margen, cambia la palabra con cortes secos y sin achicarse; recién con la última palabra ambas se deslizan una sola vez al centro y forman la frase, con una línea de apoyo debajo.","usar":"Anunciar novedades o un lanzamiento con varias funciones.","enVideo":"Plano de anuncio: «nuevo X, nuevo Y… nueva versión».","etiquetas":["tipografia","nuevo","lanzamiento","converger","cortes","anuncio"]} META*/
+
+var R=['panel','agenda','tienda','sitio'];
+var h='<div class="sc"><div class="l" id="l">NUEVO</div><div class="r" id="r">panel</div><div class="sb" id="sb">Disponible desde hoy para todos los planes</div></div>';
+VS.shot({variantes:[{nombre:'text-column-converge',etiqueta:'',dur:4.4,quieto:3.6,html:h,
+ init:function(f){return {l:VS.$('#l',f),r:VS.$('#r',f),sb:VS.$('#sb',f)}},
+ render:function(t,c){
+  var k=Math.min(3,Math.floor(Math.max(0,t-.2)/.5));c.r.textContent=R[k];
+  var M=90,wl=c.l.offsetWidth,wr=c.r.offsetWidth,g=30,tot=wl+wr+g;
+  var p=VS.ease.inOutC(VS.prog(t,1.9,2.6));
+  c.l.style.left=VS.lerp(M,640-tot/2,p)+'px';c.r.style.left=VS.lerp(1280-M-wr,640-tot/2+wl+g,p)+'px';
+  c.l.style.opacity=c.r.style.opacity=VS.prog(t,0,.15);
+  var s=VS.ease.outC(VS.prog(t,2.6,3));c.sb.style.opacity=s;c.sb.style.transform='translateY('+(12*(1-s))+'px)';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

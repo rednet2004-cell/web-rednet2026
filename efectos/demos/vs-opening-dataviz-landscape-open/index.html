@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-dataviz-landscape-open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "dataviz-landscape-open" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 60% 60%,#0f1a2c,#04060b 70%)}
+.wd{position:absolute;left:-200px;top:-100px;width:1800px;height:920px;will-change:transform}
+svg{position:absolute;inset:0}
+.tg{position:absolute;font:500 13px/1 "Geist Mono",monospace;color:#9fe8de;padding:5px 8px;border:1px solid rgba(56,214,196,.4);border-radius:5px;background:rgba(4,10,16,.6);white-space:nowrap}
+.blur{filter:blur(3px);opacity:.5}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: dataviz-landscape-open
+/*META {"nombre":"Paisaje de flujos de datos","resumen":"En la oscuridad, muchas líneas de luz confluyen en un cauce principal como afluentes de un río; etiquetas inventadas flotan sobre ellas y la cámara vuela lento con mucha profundidad de campo.","usar":"Apertura abstracta tipo \"universo de datos\" antes de mostrar el producto.","enVideo":"Apertura de marca abstracta; después se pasa a una escena clara del producto.","libreria":"SVG + JS (demo propia)","peso":"medio","etiquetas":["apertura","datos","lineas","flujo","oscuro","abstracto"]} META*/
+
+var P=[],i,h='<div class="sc"><div class="wd" id="w"><svg width="1800" height="920" viewBox="0 0 1800 920"><defs><linearGradient id="vs-fl" x1="0" x2="1"><stop offset="0" stop-color="#38d6c4" stop-opacity="0"/><stop offset=".5" stop-color="#38d6c4"/><stop offset="1" stop-color="#7c8cff"/></linearGradient></defs>';
+// afluentes que nacen a la izquierda y se juntan en el cauce (1100,480) que sigue a la derecha
+for(i=0;i<22;i++){var y0=40+i*40+VS.rnd(i)*20,c1=300+VS.rnd(i+3)*300;P.push('M0 '+y0+' C'+c1+' '+y0+' '+(700+VS.rnd(i+5)*200)+' '+(480+(y0-480)*.25)+' 1100 '+(480+(i-11)*2)+' L1800 '+(470+(i-11)*1.2));
+ h+='<path d="'+P[i]+'" fill="none" stroke="url(#vs-fl)" stroke-width="'+(1+VS.rnd(i+9)*1.6)+'" stroke-opacity=".75"/><path class="pk" d="'+P[i]+'" fill="none" stroke="#e8fffb" stroke-width="2.4" stroke-linecap="round"/>'}
+h+='</svg>';
+var TG=['ID-2041','flujo-07','nodo-a3','ID-5520','ruta-12','ID-0938'];TG.forEach(function(s,k){h+='<span class="tg'+(k%3===2?' blur':'')+'" style="left:'+(200+k*230)+'px;top:'+(150+VS.rnd(k+20)*560)+'px">'+s+'</span>'});
+h+='</div></div>';
+VS.shot({variantes:[{nombre:'dataviz-landscape-open',etiqueta:'',dur:8,quieto:3,html:h,
+ init:function(f){var pk=VS.$$('.pk',f);pk.forEach(function(p){var L=p.getTotalLength();p._L=L;p.style.strokeDasharray='60 '+L});return {w:VS.$('#w',f),pk:pk,tg:VS.$$('.tg',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.w.style.transform='translate3d('+(-t*28)+'px,'+(Math.sin(t*.6)*10)+'px,0) scale('+(1+t*.012)+')';
+  c.pk.forEach(function(p,k){var u=((t*.32+VS.rnd(k)*1)%1);p.style.strokeDashoffset=-u*p._L;p.style.opacity=Math.sin(u*Math.PI)});
+  c.tg.forEach(function(el,k){el.style.transform='translateY('+(Math.sin(t*1.3+k)*6)+'px)';el.style.opacity=VS.prog(t,.5+k*.3,1+k*.3)*(k%3===2?.5:1)});
+  c.sc.style.opacity=VS.fade(t,8,.5);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

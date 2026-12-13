@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-icon-performance-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "icon-performance-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.cam{position:absolute;inset:0;transform-origin:640px 470px}
+.ic{position:absolute;left:580px;top:410px;width:120px;height:120px;border-radius:30px;background:#ff5a3c;display:grid;place-items:center;transform-origin:50% 100%;box-shadow:0 10px 20px rgba(255,90,60,.3)}
+.ic svg{width:60px}
+.sh{position:absolute;left:590px;top:530px;width:100px;height:16px;border-radius:50%;background:rgba(0,0,0,.18)}
+.ot{position:absolute;top:410px;width:120px;height:120px;border-radius:30px;background:#e3ded4}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: icon-performance-moves
+/*META {"nombre":"Ícono que salta para llamar la atención","resumen":"Un ícono da saltos cada vez más altos: se estira en el aire según la velocidad, se aplasta al caer y la cámara termina acercándose a él, como si el salto la atrajera.","usar":"Indicar dónde tocar o qué función mirar.","enVideo":"Llamado de atención simpático antes de una demo.","variantes":["attention-bounce"],"etiquetas":["luz","icono","rebote","atencion","aplastar","camara"]} META*/
+
+var h='<div class="sc"><div class="cam" id="cam"><div class="ot" style="left:300px"></div><div class="ot" style="left:440px"></div><div class="ot" style="left:720px"></div><div class="ot" style="left:860px"></div>'
+ +'<div class="sh" id="sh"></div><div class="ic" id="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div></div></div>';
+var H=[40,80,140];
+VS.shot({variantes:[{nombre:'attention-bounce',etiqueta:'',dur:4,quieto:.2,html:h,
+ init:function(f){return {ic:VS.$('#ic',f),sh:VS.$('#sh',f),cam:VS.$('#cam',f)}},
+ render:function(t,c){
+  var tt=.3,y=0,sx=1,sy=1;
+  for(var i=0;i<3;i++){var d=.22*Math.sqrt(H[i]/40);                // duración ∝ √altura
+   if(t>=tt&&t<tt+d){var u=(t-tt)/d;y=-4*H[i]*u*(1-u);var v=Math.abs(1-2*u);sy=1+.18*v;sx=1-.1*v}
+   else if(t>=tt+d&&t<tt+d+.1){var q=(t-tt-d)/.1;sy=1-.22*Math.sin(Math.PI*q);sx=1+.18*Math.sin(Math.PI*q)}
+   tt+=d+.12}
+  c.ic.style.transform='translateY('+y+'px) scale('+sx+','+sy+')';
+  c.sh.style.transform='scale('+(1+y/400)+')';c.sh.style.opacity=.9+y/300;
+  var z=VS.ease.inOutC(VS.prog(t,1.6,2.6));c.cam.style.transform='scale('+(1+.5*z)+')';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

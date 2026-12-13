@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-tension-camera-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "tension-camera-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 50%,#22182e,#08070c 70%);perspective:1200px}
+.or{position:absolute;left:640px;top:360px;transform-style:preserve-3d;will-change:transform}
+.fc{position:absolute;width:220px;height:140px;margin:-70px 0 0 -110px;border-radius:14px;background:#f6f4f0;box-shadow:0 20px 40px rgba(0,0,0,.45);padding:18px;box-sizing:border-box}
+.fc b{display:block;width:40px;height:40px;border-radius:10px;margin-bottom:12px}.fc i{display:block;height:9px;border-radius:5px;background:#e3ddd2;margin-top:8px}
+.tag{position:absolute;left:30px;top:24px;font:500 15px/1 "Geist Mono",monospace;letter-spacing:.12em;color:#ffb199}
+.world{position:absolute;inset:0;will-change:transform}
+.grid{position:absolute;inset:-600px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 80px)}
+.obj{position:absolute;left:520px;top:280px;width:240px;height:160px;border-radius:20px;background:#ff5a3c;box-shadow:0 0 60px rgba(255,90,60,.5)}
+.peer{position:absolute;width:200px;height:130px;border-radius:16px;background:#2a2633}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: tension-camera-moves
+/*META {"nombre":"Cámara que congela o aísla","variantes":["bullet-time-freeze-orbit","pull-back-isolation"],"resumen":"Congelado: tarjetas que vuelan se detienen en el aire y la cámara gira alrededor de ellas, luego todo sigue. Alejarse: la cámara retrocede despacio, el entorno se apaga y el objeto queda solo en el centro.","usar":"Momentos de impacto o de cierre emotivo.","enVideo":"Énfasis emocional: el impacto (congelado) o la soledad del protagonista (alejarse).","libreria":"CSS 3D + JS (demo propia)","etiquetas":["camara","bullet time","congelado","orbita","alejarse","emocion"]} META*/
+
+var C=['#ff5a3c','#2f5bff','#13a37a','#c13cff','#ffb347','#38d6c4','#ff7ad9'];
+var bt='<div class="sc"><div class="tag" id="tg"></div><div class="or" id="or">';C.forEach(function(c,i){bt+='<div class="fc"><b style="background:'+c+'"></b><i></i><i style="width:60%"></i></div>'});bt+='</div></div>';
+// trayectoria de cada tarjeta: sale del centro hacia afuera; en el congelado quedan suspendidas
+function pos(i,u){var a=i/7*Math.PI*2,r=40+u*420;return [Math.cos(a)*r,Math.sin(a)*r*.6-80*u+120*u*u,Math.sin(a*2)*200*u,(i*47+u*360)%360]}
+var vBt={nombre:'tension-camera-moves · bullet-time-freeze-orbit',etiqueta:'Congelado',dur:6,quieto:2.6,html:bt,
+ init:function(f){return {or:VS.$('#or',f),fc:VS.$$('.fc',f),tg:VS.$('#tg',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  // tiempo de la acción: corre, se congela en 1,2 s y se reanuda en 4,2 s
+  var a=t<1.2?t:t<4.2?1.2+(t-1.2)*.02:1.26+(t-4.2);var u=VS.clamp(a/2.4);
+  c.fc.forEach(function(el,i){var p=pos(i,u);el.style.transform='translate3d('+p[0]+'px,'+p[1]+'px,'+p[2]+'px) rotateZ('+p[3]+'deg)';el.style.opacity=u>.95?1-(u-.95)*20:1});
+  var orb=VS.ease.inOutSine(VS.prog(t,1.3,4.1));c.or.style.transform='rotateY('+(orb*360)+'deg)';
+  c.tg.textContent=t>1.2&&t<4.2?'TIEMPO CONGELADO':'';c.sc.style.opacity=VS.fade(t,6,.3);
+ }};
+var pb='<div class="sc"><div class="world" id="wd"><div class="grid"></div>';for(var i=0;i<24;i++){pb+='<div class="peer" style="left:'+(-500+(i%6)*480)+'px;top:'+(-260+Math.floor(i/6)*330)+'px"></div>'}pb+='<div class="obj" id="ob"></div></div></div>';
+var vPb={nombre:'tension-camera-moves · pull-back-isolation',etiqueta:'Alejarse',dur:6,quieto:3.6,html:pb,
+ init:function(f){return {wd:VS.$('#wd',f),pe:VS.$$('.peer',f),ob:VS.$('#ob',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var p=VS.ease.inOutSine(VS.prog(t,.4,5.2));
+  c.wd.style.transform='scale('+VS.lerp(2.2,.55,p)+')';c.wd.style.transformOrigin='640px 360px';
+  c.pe.forEach(function(el,i){el.style.opacity=VS.lerp(1,.08,VS.ease.inOutC(VS.prog(t,1+VS.rnd(i)*1.5,3.5+VS.rnd(i)*1.2)))});
+  c.ob.style.boxShadow='0 0 '+(60+80*p)+'px rgba(255,90,60,'+(.5+.3*p)+')';c.sc.style.opacity=VS.fade(t,6,.3);
+ }};
+VS.shot({variantes:[vBt,vPb]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

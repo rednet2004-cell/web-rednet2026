@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-canvas-materialize-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "canvas-materialize-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#fbfaf7;font-family:Geist,sans-serif;background-image:radial-gradient(#dcd7cd 1.2px,transparent 1.2px);background-size:28px 28px}
+.pn{position:absolute;left:0;top:0;bottom:0;width:440px;background:#fff;border-right:1px solid #e9e5dd;padding:40px 30px;box-sizing:border-box}
+.pn h4{margin:0 0 24px;font:700 24px/1 Geist,sans-serif;color:#17161a}
+.rw{height:60px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #f0ede7;font:500 19px/1 Geist,sans-serif;color:#17161a}
+.ck{width:22px;height:22px;border-radius:6px;border:2px solid #cfc9be;display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.ck.on{background:#3b6cff;border-color:#3b6cff}
+.bt{margin-top:30px;display:inline-block;padding:14px 22px;border-radius:12px;background:#17161a;color:#fff;font:600 18px/1 Geist,sans-serif}
+.fly{position:absolute;left:0;top:0;width:360px;height:60px;border-radius:10px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.12);padding:16px;box-sizing:border-box;font:600 19px/1.2 Geist,sans-serif;color:#17161a;opacity:0;overflow:hidden}
+.fly small{display:block;margin-top:10px;font:400 15px/1.3 Geist,sans-serif;color:#7a766f}
+.fly i{display:block;height:8px;border-radius:4px;margin-top:14px}
+.pr{position:absolute;left:340px;top:50px;width:600px;height:64px;border-radius:16px;background:#fff;border:2px solid #e3ded4;font:500 24px/60px Geist,sans-serif;color:#17161a;padding:0 22px;box-sizing:border-box}
+.nd{position:absolute;width:190px;height:64px;margin:-32px 0 0 -95px;border-radius:14px;background:#fff;border:2px solid #17161a;display:grid;place-items:center;font:600 19px/1 Geist,sans-serif;color:#17161a;transform:scale(0)}
+.nd.r{background:#17161a;color:#fff}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: canvas-materialize-moves
+/*META {"nombre":"Contenido que salta al lienzo","resumen":"Dos formas de llevar contenido a un lienzo: filas de una tabla que se marcan, saltan en arco y aterrizan transformadas en tarjetas; o un texto que se escribe y genera un diagrama en cascada, donde las líneas crecen antes de que aparezca cada nodo.","usar":"Mostrar que el producto convierte datos o una instrucción en algo visual.","enVideo":"Demo de IA o de una herramienta de pizarra que genera contenido.","variantes":["panel-to-canvas","diagram-cascade"],"etiquetas":["interaccion","lienzo","tarjetas","diagrama","ia","generar"]} META*/
+
+var R=['Lanzar tienda','Fotos de productos','Campaña de correo'],C=['#ff5a3c','#3b6cff','#13a37a'];
+var rows='',fl='';R.forEach(function(r,i){rows+='<div class="rw"><span class="ck">✓</span>'+r+'</div>';
+ fl+='<div class="fly">'+r+'<small>Tarea · semana '+(i+1)+'</small><i style="width:'+(40+i*20)+'%;background:'+C[i]+'"></i></div>'});
+var hA='<div class="sc"><div class="pn"><h4>Pendientes</h4>'+rows+'<div class="rw"><span class="ck"></span>Revisar precios</div><div class="bt" id="bt">Pasar al tablero</div></div>'+fl+VS.cur('cu')+'</div>';
+var NB=[['Lanzamiento',640,220,1],['Web',430,380],['Redes',850,380],['Fotos',320,540],['Textos',540,540],['Videos',760,540],['Anuncios',960,540]];
+var LN=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]],nd='',ln='';
+NB.forEach(function(n){nd+='<div class="nd'+(n[3]?' r':'')+'" style="left:'+n[1]+'px;top:'+n[2]+'px">'+n[0]+'</div>'});
+LN.forEach(function(l){var a=NB[l[0]],b=NB[l[1]];ln+='<path d="M'+a[1]+' '+(a[2]+32)+' C '+a[1]+' '+(a[2]+90)+', '+b[1]+' '+(b[2]-90)+', '+b[1]+' '+(b[2]-32)+'" fill="none" stroke="#17161a" stroke-width="2.5"/>'});
+var hB='<div class="sc"><div class="pr" id="pr"><span id="pt"></span></div><svg style="position:absolute;inset:0" viewBox="0 0 1280 720"><path id="drip" d="M640 116 L640 188" stroke="#ff5a3c" stroke-width="3" fill="none"/>'+ln+'</svg>'+nd+'</div>';
+var SLOT=[[540,140],[860,260],[600,430]];
+VS.shot({variantes:[
+ {nombre:'panel-to-canvas',etiqueta:'Filas a tarjetas',dur:5,quieto:4.4,html:hA,
+  init:function(f){return {ck:VS.$$('.ck',f),fl:VS.$$('.fly',f),bt:VS.$('#bt',f),cu:VS.$('#cu',f),rw:VS.$$('.rw',f)}},
+  render:function(t,c){
+   var P=[[60,130],[60,190],[60,250],[110,360]],ts=[.5,.95,1.4,1.95],cx=P[0][0],cy=P[0][1];
+   for(var k=0;k<4;k++){if(t>=ts[k]-.35){var e=VS.ease.inOutC(VS.prog(t,ts[k]-.35,ts[k]-.05));var A=k?P[k-1]:[300,600];cx=VS.lerp(A[0],P[k][0],e);cy=VS.lerp(A[1],P[k][1],e)}}
+   if(t<ts[0]-.35){cx=300;cy=600}
+   var pr=ts.some(function(x){return t>=x&&t<x+.1});VS.at(c.cu,cx,cy,pr?.85:1);c.cu.style.opacity=t<2.3?1:0;
+   c.ck.forEach(function(el,i){el.classList.toggle('on',i<3&&t>=ts[i])});
+   c.bt.style.transform='scale('+(t>=ts[3]&&t<ts[3]+.1?.94:1)+')';
+   c.fl.forEach(function(el,i){var t0=2.1+i*.12,p=VS.prog(t,t0,t0+.75),e=VS.ease.inOutC(p);
+    var y0=c.rw[i].offsetTop+0,x=VS.lerp(30,SLOT[i][0],e),y=VS.lerp(y0,SLOT[i][1],e)-Math.sin(Math.PI*e)*160-(t>=t0&&t<t0+.1?10*VS.prog(t,t0,t0+.1):0);
+    el.style.opacity=t>=t0?1:0;el.style.height=VS.lerp(60,170,VS.ease.inOutC(VS.prog(t,t0+.2,t0+.6)))+'px';el.style.width=VS.lerp(380,300,e)+'px';
+    var land=VS.prog(t,t0+.75,t0+.9),sq=land>0&&land<1?Math.sin(Math.PI*land)*.06:0;
+    el.style.transform='translate('+x+'px,'+y+'px) rotate('+((i-1)*3*e)+'deg) scale('+(1+sq)+','+(1-sq)+')'});
+   c.rw.forEach(function(el,i){if(i<3)el.style.opacity=t>=2.1+i*.12?.35:1});
+  }},
+ {nombre:'diagram-cascade',etiqueta:'Diagrama',dur:6,quieto:5.4,html:hB,
+  init:function(f){var c={pt:VS.$('#pt',f),pr:VS.$('#pr',f),nd:VS.$$('.nd',f),ln:VS.$$('svg path:not(#drip)',f),dr:VS.$('#drip',f)};
+   c.L=c.ln.map(function(p){return p.getTotalLength()});return c},
+  render:function(t,c){
+   c.pt.textContent=VS.typed('Plan de lanzamiento por canales',t,.2,24);
+   c.pr.style.borderColor=t>1.6?'#ff5a3c':'#e3ded4';
+   c.dr.style.strokeDasharray=72;c.dr.style.strokeDashoffset=72*(1-VS.prog(t,1.8,2.05));
+   var lvl=function(i){return i===0?0:i<3?1:2},T=[2.05,2.55,3.1];
+   c.nd.forEach(function(el,i){var t0=T[lvl(i)]+.12+(i%2)*.05;el.style.transform='scale('+VS.spring(t-t0,220,.55)+')'});
+   c.ln.forEach(function(p,i){var t0=T[lvl(LN[i][1])]-.3;p.style.strokeDasharray=c.L[i];p.style.strokeDashoffset=c.L[i]*(1-VS.ease.outC(VS.prog(t,t0,t0+.4)))});
+  }}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

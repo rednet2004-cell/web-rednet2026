@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-aurora-bloom-bg-flip">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "aurora-bloom-bg-flip" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{font-family:Geist,sans-serif}
+.bl{position:absolute;width:900px;height:600px;border-radius:50%;filter:blur(90px)}
+.tx{position:absolute;left:0;right:0;top:320px;text-align:center;font:700 72px/1 Geist,sans-serif;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: aurora-bloom-bg-flip
+/*META {"nombre":"Aurora que se enciende y apaga el fondo","resumen":"Sobre un gris claro sube desde abajo una mancha suave violeta y naranja; luego todo el fondo se oscurece casi a negro en un tercio de segundo y la mancha queda como resplandor; el texto sale desenfocándose y entra la frase nueva, con un pequeño silencio entre ambas.","usar":"Cambio de tono: del problema a la solución, del día a la noche.","enVideo":"Giro de narrativa con color y atmósfera.","etiquetas":["luz","aurora","fondo","degradado","cambio","frase"]} META*/
+
+var h='<div class="sc" id="sc"><div class="bl" id="b1" style="left:80px;background:#8b5cf6"></div><div class="bl" id="b2" style="left:420px;background:#ff8a3c"></div>'
+ +'<div class="tx" id="t1">¿Pierdes clientes de noche?</div><div class="tx" id="t2">Tu asistente atiende 24/7.</div></div>';
+VS.shot({variantes:[{nombre:'aurora-bloom-bg-flip',etiqueta:'',dur:4.6,quieto:4,html:h,
+ init:function(f){return {sc:VS.$('#sc',f),b:[VS.$('#b1',f),VS.$('#b2',f)],t1:VS.$('#t1',f),t2:VS.$('#t2',f)}},
+ render:function(t,c){
+  var up=VS.ease.outC(VS.prog(t,.2,1.6)),dk=VS.ease.inOutC(VS.prog(t,1.9,2.26));
+  var g=Math.round(VS.lerp(232,14,dk));c.sc.style.background='rgb('+g+','+g+','+(g+3)+')';
+  c.b.forEach(function(el,i){el.style.top=VS.lerp(760,340-i*40,up)+'px';el.style.opacity=VS.lerp(.75,.35,dk)*up;el.style.transform='scaleY('+VS.lerp(1,.55,dk)+') translateY('+(dk*260)+'px)'});
+  var o1=VS.prog(t,.3,.7)*(1-VS.prog(t,1.75,2)),o2=VS.prog(t,2.45,2.85);
+  c.t1.style.opacity=o1;c.t1.style.filter='blur('+(12*(1-o1))+'px)';c.t1.style.color='#17161a';
+  c.t2.style.opacity=o2;c.t2.style.filter='blur('+(12*(1-o2))+'px)';c.t2.style.color='#f4f1eb';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-voice-waveform-live">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "voice-waveform-live" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efece6;font-family:Geist,sans-serif}
+.pl{position:absolute;left:290px;top:310px;width:700px;height:100px;border-radius:999px;background:#17161a;overflow:hidden;transform-origin:100% 50%}
+.rec{position:absolute;left:30px;top:38px;width:24px;height:24px;border-radius:50%;background:#ff5a3c}
+.tm{position:absolute;right:34px;top:0;line-height:100px;font:500 22px/100px "Geist Mono",monospace;color:#bdb8ae}
+.wv{position:absolute;left:80px;right:110px;top:0;bottom:0;display:flex;align-items:center;justify-content:space-between}
+.wv i{width:4px;border-radius:2px;background:#f4f1eb}
+.bb{position:absolute;right:290px;top:316px;padding:22px 30px;border-radius:26px 26px 6px 26px;background:#ff5a3c;color:#fff;font:500 26px/1.2 Geist,sans-serif;opacity:0;transform-origin:100% 100%}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: voice-waveform-live
+/*META {"nombre":"Onda de voz en vivo","resumen":"Una cápsula de grabación con 64 barras finas que suben cuando se habla (más altas al centro), se achatan a una línea de puntos en la pausa y se desplazan de derecha a izquierda; al enviar, la onda se recoge y se convierte en una burbuja de mensaje.","usar":"Notas de voz, asistentes por voz, dictado.","enVideo":"Muestra el ciclo completo: hablar, pausar, hablar y enviar.","aproximada":"En el video real la onda sigue la voz grabada; aquí el movimiento es simulado y no hay audio.","etiquetas":["interaccion","voz","audio","onda","grabar","mensaje"]} META*/
+
+var b='';for(var i=0;i<64;i++)b+='<i></i>';
+var h='<div class="sc"><div class="pl" id="pl"><i class="rec" id="rc"></i><div class="wv" id="wv">'+b+'</div><div class="tm" id="tm">0:00</div></div><div class="bb" id="bb">▶ Nota de voz · 0:04</div></div>';
+function hab(t){return (t>.47&&t<1.87)||(t>2.67&&t<4.07)}
+VS.shot({variantes:[{nombre:'voice-waveform-live',etiqueta:'',dur:5.7,quieto:2.8,html:h,
+ init:function(f){return {pl:VS.$('#pl',f),w:VS.$$('#wv i',f),tm:VS.$('#tm',f),bb:VS.$('#bb',f),rc:VS.$('#rc',f)}},
+ render:function(t,c){
+  var a=VS.ease.outBack(VS.prog(t,0,.47));c.pl.style.transform='scale('+VS.lerp(.6,1,a)+')';c.pl.style.opacity=VS.prog(t,0,.2);
+  var col=VS.ease.inOutC(VS.prog(t,4.1,4.7));
+  c.w.forEach(function(el,i){
+   var tt=t-(63-i)*.03,amp=0;                                         // la onda se desplaza: cada barra ve el pasado
+   if(hab(tt)){var cen=1-Math.abs(i-32)/40;amp=(.35+.65*Math.abs(Math.sin(tt*11.3+i*.7)*Math.sin(tt*4.1+i*.23)))*cen}
+   el.style.height=Math.max(4,amp*70*(1-col))+'px';
+  });
+  c.pl.style.width=VS.lerp(700,100,col)+'px';c.pl.style.left=VS.lerp(290,890,col)+'px';c.pl.style.opacity=t>4.7?0:c.pl.style.opacity;
+  c.tm.textContent='0:0'+Math.min(4,Math.floor(Math.max(0,t-.47)));c.tm.style.opacity=1-col;
+  c.rc.style.opacity=Math.floor(t*2)%2?.35:1;
+  var bp=VS.spring(t-4.65,200,.55);c.bb.style.opacity=t>4.65?1:0;c.bb.style.transform='scale('+VS.lerp(.4,1,bp)+')';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

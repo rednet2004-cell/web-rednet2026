@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-white-flash-logo-simplify-cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "white-flash-logo-simplify-cut" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0c0b10;display:grid;place-content:center}
+.wm{position:absolute;left:0;right:0;top:50%;margin-top:-90px;text-align:center;font:800 180px/1 Geist,sans-serif;letter-spacing:-.06em}
+.met{background:linear-gradient(100deg,#6b6f80 0%,#e8ecf5 18%,#8a5cff 32%,#ff7a59 46%,#fff4d6 52%,#38d6c4 64%,#5b6075 80%,#e8ecf5 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(140,110,255,.35))}
+.flat{color:#f2f0ec;opacity:0}
+.sub{position:absolute;left:0;right:0;top:50%;margin-top:120px;text-align:center;font:500 20px/1 "Geist Mono",monospace;letter-spacing:.2em;color:#8d8a95;opacity:0}
+.fl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff 0,#fff 30%,rgba(255,255,255,.0) 70%);opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: white-flash-logo-simplify-cut
+
+VS.shot({variantes:[{nombre:'white-flash-logo-simplify-cut',etiqueta:'',dur:4.4,quieto:1.75,
+ html:'<div class="sc"><div class="wm met" id="m">tumarca</div><div class="wm flat" id="f">tumarca</div><div class="sub" id="s">MARCA DE EJEMPLO</div><div class="fl" id="fl"></div></div>',
+ init:function(f){return {m:VS.$('#m',f),f:VS.$('#f',f),s:VS.$('#s',f),fl:VS.$('#fl',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var CUT=1.75;
+  c.m.style.backgroundPosition=(100-t*38)+'% 0';                     // brillo líquido que corre
+  var ch=VS.prog(t,1.13,1.53);                                       // carga: se contrae y brilla
+  c.m.style.transform='scale('+(1-.03*VS.ease.inQ(ch))+')';
+  c.m.style.filter='drop-shadow(0 0 '+(10+40*ch)+'px rgba(200,180,255,'+(.35+.5*ch)+'))';
+  c.m.style.opacity=t<CUT?1:0;
+  var up=VS.prog(t,1.47,CUT), dn=VS.prog(t,CUT,2.55);
+  var I=t<CUT?VS.ease.inExpo(up):1-VS.ease.outC(dn);
+  c.fl.style.opacity=I;c.fl.style.transform='scale('+(.6+up*1.6)+')';
+  var lk=VS.ease.outC(VS.prog(t,CUT,2.5));
+  c.f.style.opacity=t<CUT?0:1;c.f.style.transform='scale('+(1.04-.04*lk)+')';
+  c.f.style.filter='brightness('+(1+2*(1-lk))+')';
+  c.s.style.opacity=VS.ease.outC(VS.prog(t,2.4,3));
+  c.sc.style.opacity=VS.fade(t,4.4,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

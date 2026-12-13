@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-glass-pill-dictation-typing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "glass-pill-dictation-typing" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(circle at 30% 30%,#3a2a4a,#141218 60%);font-family:Geist,sans-serif}
+.amb{position:absolute;left:300px;top:250px;width:680px;height:220px;border-radius:999px;background:radial-gradient(closest-side,rgba(255,140,80,.55),transparent);filter:blur(40px)}
+.pl{position:absolute;left:290px;top:316px;width:700px;height:88px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.gl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,140,80,0),rgba(255,140,80,.55))}
+.tx{position:absolute;left:40px;top:0;line-height:88px;font:500 28px/88px Geist,sans-serif;color:#fff;white-space:nowrap}
+.ca{display:inline-block;width:3px;height:30px;background:#ffb08a;vertical-align:-6px;margin-left:3px}
+.mic{position:absolute;right:24px;top:22px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.mic i{width:10px;height:18px;border-radius:6px;background:#fff}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: glass-pill-dictation-typing
+/*META {"nombre":"Cápsula de vidrio que escribe lo dictado","resumen":"Una cápsula translúcida aparece un poco grande y se asienta; por dentro se enciende un brillo cálido de izquierda a derecha, el cursor va delante y la frase dictada se escribe pareja mientras el brillo se apaga de a poco.","usar":"Dictado por voz, asistentes, campos que se llenan solos.","enVideo":"Plano corto de entrada de texto con IA o dictado.","etiquetas":["interaccion","dictado","voz","vidrio","escribir","asistente"]} META*/
+
+var FR='Agenda una reunión con el equipo el jueves';
+var h='<div class="sc"><div class="amb" id="am"></div><div class="pl" id="pl"><div class="gl" id="gl"></div><div class="tx"><span id="tx"></span><i class="ca" id="ca"></i></div><div class="mic"><i></i></div></div></div>';
+VS.shot({variantes:[{nombre:'glass-pill-dictation-typing',etiqueta:'',dur:4.2,quieto:3.3,html:h,
+ init:function(f){return {pl:VS.$('#pl',f),gl:VS.$('#gl',f),am:VS.$('#am',f),tx:VS.$('#tx',f),ca:VS.$('#ca',f)}},
+ render:function(t,c){
+  var a=VS.prog(t,0,.18),s=VS.lerp(1.25,1,VS.ease.outC(VS.prog(t,.1,.6)));
+  c.pl.style.opacity=a;c.pl.style.transform='scale('+s+')';
+  var T0=.75,T1=2.9,p=VS.prog(t,T0,T1);
+  c.tx.textContent=FR.slice(0,Math.floor(FR.length*p));
+  var glow=VS.prog(t,.25,.6)*(1-VS.ease.inOutSine(p));
+  c.gl.style.opacity=glow;c.am.style.opacity=glow*.9+.1*a;
+  c.ca.style.opacity=t<T1?1:(Math.floor(t*2.5)%2?0:1);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

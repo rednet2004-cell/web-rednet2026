@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-paper-title-card">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "paper-title-card" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efe8da;display:grid;place-content:center;font-family:Geist,sans-serif;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:5px 5px}
+.t{width:1000px;font:700 78px/1.12 Geist,sans-serif;color:#1e1c19;letter-spacing:-.03em}
+.t span{display:inline-block;margin-right:.22em}
+.t em{color:#d44a2a;font-family:Georgia,serif;font-weight:400}
+.dh{width:0;height:6px;background:#1e1c19;margin-top:34px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: paper-title-card
+/*META {"nombre":"Rótulo impreso sobre papel","resumen":"Una frase se estampa palabra por palabra sobre papel, cada una con un pequeño golpe de prensa; una palabra queda en cursiva y color de acento, y una raya corta cierra la composición.","usar":"Rótulos de capítulo o citas con tono editorial.","enVideo":"Tarjeta de título entre secciones.","etiquetas":["tipografia","papel","impreso","cursiva","rotulo","editorial"]} META*/
+
+var W='Lo simple también se nota'.split(' '),w='';W.forEach(function(x,i){w+='<span>'+(i===4?'<em>'+x+'</em>':x)+'</span>'});
+var h='<div class="sc"><div class="t" id="t">'+w+'</div><div class="dh" id="dh"></div></div>';
+VS.shot({variantes:[{nombre:'paper-title-card',etiqueta:'',dur:3.6,quieto:3,html:h,
+ init:function(f){return {w:VS.$$('#t span',f),dh:VS.$('#dh',f)}},
+ render:function(t,c){
+  c.w.forEach(function(el,i){var t0=.2+i*.24,p=VS.prog(t,t0,t0+.12);el.style.opacity=t>=t0?1:0;
+   el.style.transform='scale('+(p<1?VS.lerp(1.12,.98,p):1)+')';el.style.filter=p<1&&t>=t0?'blur(1px)':'none'});
+  c.dh.style.width=VS.ease.outC(VS.prog(t,1.6,1.9))*90+'px';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

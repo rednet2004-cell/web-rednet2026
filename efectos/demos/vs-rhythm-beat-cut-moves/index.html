@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-beat-cut-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "beat-cut-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#000}
+.cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.bt{position:absolute;right:30px;top:24px;font:500 14px/1 "Geist Mono",monospace;color:#ff5a3c;letter-spacing:.12em;z-index:3}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: beat-cut-moves
+/*META {"nombre":"Cortes que marcan el ritmo","resumen":"Tres destellos blancos, cada uno con un corte seco a un encuadre más cerrado de la misma imagen (general, tarjeta, detalle); el último queda quieto mientras se apaga el eco del obturador.","usar":"Momentos de impacto: premios, lanzamientos, la cifra clave.","enVideo":"Los cortes mismos funcionan como golpes de batería sobre la música.","aproximada":"En el video real los cortes caen en los golpes de la música; aquí van a un pulso fijo de 0,4 s, sin audio.","etiquetas":["ritmo","cortes","flash","musica","encuadre","impacto"]} META*/
+
+var Z=[{x:640,y:360,z:1},{x:740,y:330,z:1.9},{x:740,y:170,z:4}];
+VS.shot({variantes:[{nombre:'beat-cut-moves',etiqueta:'',dur:4.8,quieto:2.1,
+ html:'<div class="sc"><div class="cam" id="c">'+VS.ui({tema:'claro',titulo:'resultados.app',h:'Resultados del año'})+'</div><div class="fl" id="fl"></div><div class="bt" id="bt"></div></div>',
+ init:function(f){return {c:VS.$('#c',f),fl:VS.$('#fl',f),bt:VS.$('#bt',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var B=[1.0,1.4,1.8],k=0;B.forEach(function(b,i){if(t>=b)k=i});           // pulso fijo: tres golpes
+  var p=Z[t<B[0]?0:k],drift=t<B[0]?0:(t-B[k])*.04;
+  c.c.style.transform='translate(640px,360px) scale('+(p.z*(1+drift))+') translate('+(-p.x)+'px,'+(-p.y)+'px)';
+  var f=0;B.forEach(function(b){var u=t-b;if(u>=0&&u<.25)f=Math.max(f,1-u/.25)});c.fl.style.opacity=f;
+  var tail=VS.prog(t,1.8,2.6);c.c.style.filter='brightness('+(1+.5*(1-tail)*(t>1.8?1:0))+')';
+  c.bt.textContent=B.map(function(b){return t>=b?'●':'○'}).join(' ');c.sc.style.opacity=VS.fade(t,4.8,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

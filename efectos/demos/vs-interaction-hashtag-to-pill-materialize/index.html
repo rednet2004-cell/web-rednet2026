@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-hashtag-to-pill-materialize">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "hashtag-to-pill-materialize" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.ty{position:absolute;left:0;right:0;top:310px;text-align:center;font:700 84px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em}
+.ty i{display:inline-block;width:6px;height:78px;background:#ff5a3c;vertical-align:-8px;margin-left:6px}
+.pi{position:absolute;left:0;top:0;padding:0 46px;height:110px;line-height:110px;border-radius:999px;background:#ff5a3c;color:#fff;font:700 64px/110px Geist,sans-serif;white-space:nowrap;transform-origin:0 0}
+.pg{position:absolute;inset:0;background:#fff;opacity:0}
+.pg h1{position:absolute;left:80px;top:150px;margin:0;font:800 72px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em}
+.pg p{position:absolute;left:80px;top:250px;margin:0;width:520px;font:400 24px/1.45 Geist,sans-serif;color:#5d5a55}
+.pg .im{position:absolute;right:80px;top:90px;width:480px;height:520px;border-radius:24px;background:linear-gradient(135deg,#e9e3d8,#d7cfc1)}
+.pg .im:after{content:"";position:absolute;left:60px;right:60px;bottom:60px;height:180px;border-radius:16px;background:rgba(255,255,255,.6)}
+.pg .bt{position:absolute;left:80px;top:380px;padding:18px 32px;border-radius:999px;background:#17161a;color:#fff;font:600 22px/1 Geist,sans-serif}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: hashtag-to-pill-materialize
+/*META {"nombre":"De hashtag a etiqueta de la página","resumen":"Se escribe «#ferreteria» al centro con un cursor rojo fijo; corte seco a una etiqueta grande en forma de cápsula, que se encoge y se desliza a su lugar arriba a la izquierda, y otro corte seco muestra la página terminada con esa etiqueta.","usar":"Mostrar que una palabra clave se convierte en contenido real.","enVideo":"Ritmo de dos cortes secos y un deslizamiento para conectar idea y resultado.","etiquetas":["interaccion","hashtag","etiqueta","escribir","corte seco","pagina"]} META*/
+
+var W='#ferreteria';
+var h='<div class="sc"><div class="ty" id="ty"><span id="tw"></span><i></i></div>'
+ +'<div class="pg" id="pg"><h1>Todo para tu obra</h1><p>Herramientas, pinturas y asesoría en un solo lugar, con despacho en el día.</p><div class="bt">Ver catálogo</div><div class="im"></div></div>'
+ +'<div class="pi" id="pi">'+W+'</div></div>';
+VS.shot({variantes:[{nombre:'hashtag-to-pill-materialize',etiqueta:'',dur:4,quieto:3.7,html:h,
+ init:function(f){return {ty:VS.$('#ty',f),tw:VS.$('#tw',f),pi:VS.$('#pi',f),pg:VS.$('#pg',f)}},
+ render:function(t,c){
+  var T1=1.35,T2=1.95,T3=2.42;
+  c.tw.textContent=W.slice(0,Math.ceil(W.length*VS.prog(t,.1,1.2)));
+  c.ty.style.opacity=t<T1?1:0;
+  c.pi.style.opacity=t>=T1?1:0;
+  var w=c.pi.offsetWidth||520,p=VS.ease.inOutC(VS.prog(t,T2,T3));
+  var x=VS.lerp(640-w/2,80,p),y=VS.lerp(305,70,p),s=VS.lerp(1,.38,p);
+  c.pi.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+  c.pg.style.opacity=t>=T3+.05?1:0;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

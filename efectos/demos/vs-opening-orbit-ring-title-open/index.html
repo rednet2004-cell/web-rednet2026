@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-slug="vs-opening-orbit-ring-title-open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "orbit-ring-title-open" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 50%,#24232a,#0e0d11 70%)}
+.cd{position:absolute;left:640px;top:360px;width:220px;height:124px;margin:-62px 0 0 -110px;border-radius:12px;overflow:hidden;will-change:transform,filter;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.cd .in{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(.172);transform-origin:0 0}
+.tt{position:absolute;left:0;right:0;top:318px;text-align:center;color:#f2f0ec;z-index:50}
+.tt h2{font:750 64px/1 Geist,sans-serif;letter-spacing:-.05em;margin:0}
+.tt small{font:500 16px/1 "Geist Mono",monospace;letter-spacing:.2em;color:#a8a39b}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: orbit-ring-title-open
+/*META {"nombre":"Anillo de tarjetas en órbita","resumen":"Ocho tarjetas giran parejo en una elipse alrededor del título; nunca se inclinan, la profundidad se nota solo en el tamaño, el orden y el desenfoque de las que quedan atrás.","usar":"Mostrar que hay una colección completa: plantillas, servicios, casos o funciones.","enVideo":"Primera toma: \"este producto trae un set entero\".","etiquetas":["apertura","orbita","tarjetas","coleccion","anillo","titulo"]} META*/
+
+var T=['claro','oscuro','arena','noche'],h='<div class="sc">';
+for(var i=0;i<8;i++)h+='<div class="cd"><div class="in">'+VS.ui({tema:T[i%4],titulo:'plantilla-'+(i+1),h:'Plantilla '+(i+1),tipo:['panel','lista','grafico'][i%3],semilla:i*2})+'</div></div>';
+h+='<div class="tt" id="tt"><small>COLECCIÓN</small><h2>48 plantillas</h2></div></div>';
+VS.shot({variantes:[{nombre:'orbit-ring-title-open',etiqueta:'',dur:8,quieto:1.5,html:h,
+ init:function(f){return {cd:VS.$$('.cd',f),tt:VS.$('#tt',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var a0=t*Math.PI*2/8;                                            // una vuelta en 8 s: loop perfecto
+  c.cd.forEach(function(el,i){var a=a0+i*Math.PI/4,s=Math.sin(a),x=Math.cos(a)*430,y=s*215,k=1+.12*s;
+   el.style.transform='translate('+x+'px,'+y+'px) scale('+k+')';el.style.zIndex=Math.round(100+s*40);
+   el.style.filter='brightness('+(.75+.25*s)+') blur('+Math.max(0,-s)*2.5+'px)'});
+  c.tt.style.zIndex=100;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

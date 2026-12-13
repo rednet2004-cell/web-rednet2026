@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-terminal-3d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "terminal-3d" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 30%,#152030,#06080c 70%);perspective:1300px}
+.wd{position:absolute;left:640px;top:360px;transform-style:preserve-3d;will-change:transform}
+.tm{position:absolute;width:640px;height:380px;margin:-190px 0 0 -320px;border-radius:14px;background:#0d1117;border:1px solid #2a3344;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;font:400 20px/1.55 "Geist Mono",monospace;color:#c9d4e5}
+.tm .hd{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#161b24;border-bottom:1px solid #2a3344}
+.tm .hd i{width:11px;height:11px;border-radius:50%;background:#3a4456}
+.tm .hd span{margin-left:10px;font-size:13px;color:#7d8aa0}
+.tm .bd{padding:18px 22px}
+.tm .p{color:#38d6c4}.tm .ok{color:#7be3b5}.tm .dim{color:#7d8aa0}
+.tm .cr{display:inline-block;width:11px;height:20px;background:#c9d4e5;vertical-align:-3px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: terminal-3d
+/*META {"nombre":"Tres terminales en el espacio","resumen":"Tres ventanas de terminal flotan en 3D; la cámara viaja de una a otra alejándose un poco en el trayecto, y en cada una se escribe un comando y aparecen los resultados línea a línea.","usar":"Productos para desarrolladores o flujos técnicos de tres pasos.","enVideo":"Demostrar un flujo de comandos como un viaje en tres estaciones.","libreria":"CSS 3D + JS (demo propia)","etiquetas":["camara","terminal","3d","comandos","desarrolladores","escribir"]} META*/
+
+var S=[{x:0,y:0,z:0,ry:0},{x:900,y:-120,z:-500,ry:-30},{x:1700,y:200,z:-200,ry:-60}];
+var CMD=[['npm create sitio@latest','✓ proyecto creado','✓ 12 archivos listos'],['npm run build','compilando…','✓ listo en 4,2 s'],['npm run deploy','subiendo…','✓ publicado en sitio.ejemplo']];
+var h='<div class="sc"><div class="wd" id="w">'+S.map(function(p,i){return '<div class="tm" style="transform:translate3d('+p.x+'px,'+p.y+'px,'+p.z+'px) rotateY('+p.ry+'deg)"><div class="hd"><i></i><i></i><i></i><span>paso '+(i+1)+' · terminal</span></div><div class="bd"><div><span class="p">~ $ </span><span class="c"></span><span class="cr"></span></div><div class="o"></div></div></div>'}).join('')+'</div></div>';
+var A=[.3,3.2,6.1]; // llegada a cada terminal
+VS.shot({variantes:[{nombre:'terminal-3d',etiqueta:'',dur:9,quieto:1.9,html:h,
+ init:function(f){return {w:VS.$('#w',f),c:VS.$$('.c',f),o:VS.$$('.o',f),cr:VS.$$('.cr',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var K=[[0,S[0]],[2.3,S[0]],[3.2,S[1]],[5.2,S[1]],[6.1,S[2]],[9,S[2]]],k=VS.kf(t,K,VS.ease.inOutC);
+  var fl=t>2.3&&t<3.2?Math.sin(Math.PI*VS.prog(t,2.3,3.2)):t>5.2&&t<6.1?Math.sin(Math.PI*VS.prog(t,5.2,6.1)):0;
+  c.w.style.transform='translateZ('+(-350*fl)+'px) rotateY('+(-k.ry)+'deg) translate3d('+(-k.x)+'px,'+(-k.y)+'px,'+(-k.z)+'px)';
+  for(var i=0;i<3;i++){var t0=A[i]+.3;c.c[i].textContent=VS.typed(CMD[i][0],t,t0,20);
+   var lines='',d=t0+CMD[i][0].length/20+.25;
+   for(var j=1;j<3;j++)if(t>d+(j-1)*.45)lines+='<div class="'+(CMD[i][j][0]==='✓'?'ok':'dim')+'" style="opacity:'+VS.prog(t,d+(j-1)*.45,d+(j-1)*.45+.2)+'">'+CMD[i][j]+'</div>';
+   c.o[i].innerHTML=lines;c.cr[i].style.opacity=Math.floor(t*2.5)%2?1:0}
+  c.sc.style.opacity=VS.fade(t,9,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-countdown-arc-scatter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "countdown-arc-scatter" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#efe9dc;font-family:Geist,sans-serif}
+.n{position:absolute;left:0;top:0;width:120px;margin-left:-60px;text-align:center;font:800 120px/1 Geist,sans-serif;color:#17161a;transform-origin:50% 50%}
+.n.k{color:#ff5a3c}
+.rs{position:absolute;left:0;top:308px;font:800 100px/1 Geist,sans-serif;color:#17161a;letter-spacing:-.03em;white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: countdown-arc-scatter
+/*META {"nombre":"Esfera de números que se detiene","resumen":"Nueve números grandes sobre papel, dispuestos a lo largo de un arco como un dial, giran 96° y frenan en seco; el «5» queda arriba, se desliza para ser la primera letra del título y el resto de los números se disuelve en su lugar.","usar":"Presentar una cifra clave o una lista numerada («5 claves para…»).","enVideo":"Apertura de un video tipo lista o cuenta regresiva.","etiquetas":["tipografia","numeros","dial","cuenta regresiva","lista","titulo"]} META*/
+
+var n='';for(var i=1;i<=9;i++)n+='<div class="n'+(i===5?' k':'')+'">'+i+'</div>';
+var h='<div class="sc">'+n+'<div class="rs" id="rs">claves para vender</div></div>';
+VS.shot({variantes:[{nombre:'countdown-arc-scatter',etiqueta:'',dur:4.5,quieto:3.6,html:h,
+ init:function(f){return {n:VS.$$('.n',f),rs:VS.$('#rs',f)}},
+ render:function(t,c){
+  var R=900,CX=640,CY=1220,sw=96*VS.ease.outQuint(VS.prog(t,.2,1.6)),step=12;
+  var mv=VS.ease.inOutC(VS.prog(t,1.9,2.5)),tx=170,ty=360;
+  c.n.forEach(function(el,i){var a=((i-4)*step+96-sw)*Math.PI/180,x=CX+Math.sin(a)*R,y=CY-Math.cos(a)*R;
+   if(i===4){x=VS.lerp(x,tx,mv);y=VS.lerp(y,ty,mv);el.style.transform='translate('+x+'px,'+(y-60)+'px) rotate('+(a*180/Math.PI*(1-mv))+'deg)'}
+   else{var d=VS.prog(t,1.8,2.3);el.style.transform='translate('+x+'px,'+(y-60)+'px) rotate('+(a*180/Math.PI)+'deg)';el.style.opacity=1-d;el.style.filter='blur('+(12*d)+'px)'}});
+  var r=VS.ease.outC(VS.prog(t,2.4,2.9));c.rs.style.left=(tx+90)+'px';c.rs.style.opacity=r;c.rs.style.transform='translateX('+(30*(1-r))+'px)';
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

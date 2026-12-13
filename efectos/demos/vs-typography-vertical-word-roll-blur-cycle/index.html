@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-vertical-word-roll-blur-cycle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "vertical-word-roll-blur-cycle" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb;font-family:Geist,sans-serif}
+.st{position:absolute;right:660px;top:315px;font:700 80px/90px Geist,sans-serif;color:#17161a;letter-spacing:-.03em;white-space:nowrap}
+.rw{position:absolute;left:640px;top:315px;font:700 80px/90px Geist,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: vertical-word-roll-blur-cycle
+/*META {"nombre":"Rodillo de palabras con desenfoque","resumen":"La última palabra de la frase es un rodillo vertical que cambia tres veces, cada cambio en medio segundo: rápido al comienzo y muy lento al final con un mínimo sobrepaso; las palabras vecinas se ven desenfocadas y grises según su distancia.","usar":"Una frase base con varios finales: rubros, públicos, beneficios.","enVideo":"Plano de «para quién es» elegante y legible.","etiquetas":["tipografia","rodillo","desenfoque","frase","rotar","palabras"]} META*/
+
+var W=['cafeterías','clínicas','talleres','abogados','ferreterías'],rw='';W.forEach(function(w){rw+='<div class="rw">'+w+'</div>'});
+var h='<div class="sc"><div class="st">Webs para</div>'+rw+'</div>';
+function roll(p){return p<.7?VS.ease.outQuint(p/.7)*.92:.92+.08*VS.ease.outBack((p-.7)/.3)}
+VS.shot({variantes:[{nombre:'vertical-word-roll-blur-cycle',etiqueta:'',dur:4,quieto:3.4,html:h,
+ init:function(f){return {r:VS.$$('.rw',f)}},
+ render:function(t,c){
+  var pos=0;for(var k=0;k<3;k++)pos+=roll(VS.prog(t,.5+k*.85,1.05+k*.85));
+  c.r.forEach(function(el,i){var d=i-pos,ad=Math.abs(d);el.style.transform='translateY('+(d*100)+'px)';
+   el.style.filter='blur('+Math.min(8,ad*4)+'px)';el.style.opacity=Math.max(0,1-ad*.55);el.style.color=ad<.4?'#ff5a3c':'#9a958c'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-slug="vs-rhythm-speed-ramp-freeze">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "speed-ramp-freeze" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#ebe7df;overflow:hidden;font-family:Geist,sans-serif}
+.rw{position:absolute;left:0;top:220px;height:280px;white-space:nowrap}
+.cd{position:absolute;top:0;width:300px;height:280px;border-radius:20px;background:#fff;padding:26px;box-sizing:border-box;color:#5d5a55;font-size:18px;transition:none}
+.cd b{display:block;color:#17161a;font:700 30px/1.15 Geist,sans-serif;margin:10px 0 16px;white-space:normal}
+.cd i{display:block;height:12px;border-radius:6px;background:#efebe4;margin-top:12px}
+.cd.t{background:#17161a;color:#bdb8ae}.cd.t b{color:#fff}.cd.t i{background:#ff5a3c}
+.fl{position:absolute;inset:0;background:#fff;opacity:0}
+.vf{position:absolute;inset:40px;opacity:0}
+.vf s{position:absolute;width:44px;height:44px;border:4px solid #17161a}
+.vf s:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf s:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf s:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf s:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.tc{position:absolute;right:70px;top:62px;font:600 18px/1 "Geist Mono",monospace;color:#17161a}
+.tc:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5a3c;margin-right:8px}
+svg.mk{position:absolute;inset:0;overflow:visible}
+.nt{position:absolute;left:840px;top:560px;font:800 44px/1 Geist,sans-serif;color:#ff5a3c;letter-spacing:-.02em;opacity:0}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;background:#ff5a3c;transform:rotate(-45deg);opacity:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: speed-ramp-freeze
+/*META {"nombre":"Congelar y marcar lo importante","resumen":"Una fila de tarjetas corre de lado con desenfoque de movimiento; de golpe se congela con un destello y esquinas de visor, un plumón encierra la tarjeta clave con una flecha y una nota, y la fila arranca de nuevo dejando un pin en esa tarjeta.","usar":"Detener un recorrido para señalar un punto concreto, como en una clase o una revisión.","enVideo":"El cambio de velocidad es el golpe: corre, se detiene, se explica, sigue.","variantes":["freeze-annotate"],"etiquetas":["ritmo","congelar","plumon","anotacion","velocidad","explicar"]} META*/
+
+var cs='',tx=['Inicio','Catálogo','Carrito','Pago en un paso','Despacho','Seguimiento','Reseñas','Soporte'];
+for(var i=0;i<8;i++)cs+='<div class="cd'+(i===3?' t':'')+'">Paso '+(i+1)+'<b>'+tx[i]+'</b><i style="width:'+(50+VS.rnd(i)*45|0)+'%"></i><i style="width:'+(40+VS.rnd(i+9)*40|0)+'%"></i></div>';
+var h='<div class="sc"><div class="rw" id="rw">'+cs+'</div>'
+ +'<svg class="mk" viewBox="0 0 1280 720"><path id="ov" d="M640 196 C 830 196 830 196 830 360 C 830 530 800 526 640 526 C 470 526 450 520 450 360 C 452 210 480 200 650 200" fill="none" stroke="#ff5a3c" stroke-width="9" stroke-linecap="round"/>'
+ +'<path id="ar" d="M840 620 L 792 520 M792 520 l 2 26 M792 520 l 22 12" fill="none" stroke="#ff5a3c" stroke-width="8" stroke-linecap="round"/></svg>'
+ +'<div class="nt" id="nt">Esto es lo nuevo</div><div class="pin" id="pn"></div>'
+ +'<div class="fl" id="fl"></div><div class="vf" id="vf"><s></s><s></s><s></s><s></s></div><div class="tc" id="tc">EN VIVO</div></div>';
+VS.shot({variantes:[{nombre:'freeze-annotate',etiqueta:'',dur:5.3,quieto:2.6,html:h,
+ init:function(f){var c={rw:VS.$('#rw',f),cd:VS.$$('.cd',f),fl:VS.$('#fl',f),vf:VS.$('#vf',f),tc:VS.$('#tc',f),ov:VS.$('#ov',f),ar:VS.$('#ar',f),nt:VS.$('#nt',f),pn:VS.$('#pn',f)};
+  c.L1=c.ov.getTotalLength();c.L2=c.ar.getTotalLength();return c},
+ render:function(t,c){
+  var V=520,T1=1.45,T2=3.7,T3=4.45,S=1020,pos,vel;           // remap: corre, se congela, arranca
+  if(t<T1){pos=V*t;vel=V}else if(t<T2){pos=V*T1;vel=0}
+  else{var p=VS.prog(t,T2,T3),ss=p*p*p*(p*(p*6-15)+10);pos=V*T1+S*ss+Math.max(0,t-T3)*V*1.6;vel=t<T3?S*30*p*(1-p)/(T3-T2):V*1.6}
+    c.cd.forEach(function(el,i){var x=490+(i-3)*340-(pos-V*T1);      // la tarjeta 4 queda centrada al congelar
+  el.style.left=x+'px';el.style.top=(i===3&&t>=T1&&t<T2?-14:0)+'px';
+   el.style.transform=i===3&&t>=T1&&t<T2?'scale(1.04)':'';el.style.boxShadow=i===3&&t>=T1&&t<T2?'0 24px 40px rgba(0,0,0,.22)':'';
+   el.style.opacity=i!==3&&t>=T1&&t<T2?.5:1});
+  c.rw.style.filter=vel>480?'blur('+Math.min(6,vel/260)+'px)':'none';
+  c.fl.style.opacity=t>=T1&&t<T1+.1?.85:0;
+  c.vf.style.opacity=t>=T1&&t<T2?1:0;c.vf.style.transform='scale('+(1.04-.04*VS.ease.outBack(VS.prog(t,T1,T1+.2)))+')';
+  c.tc.textContent=t>=T1&&t<T2?'PAUSA':'EN VIVO';
+  var a=VS.prog(t,T1+.15,T1+.5),ink=1-VS.prog(t,T2,T2+.27);
+  c.ov.style.strokeDasharray=c.L1;c.ov.style.strokeDashoffset=c.L1*(1-a);c.ov.style.opacity=ink;
+  c.ar.style.strokeDasharray=c.L2;c.ar.style.strokeDashoffset=c.L2*(1-VS.prog(t,T1+.5,T1+.8));c.ar.style.opacity=ink;
+  c.nt.style.opacity=VS.prog(t,T1+.75,T1+.95)*ink;
+  var tx=parseFloat(c.cd[3].style.left);c.pn.style.left=(tx+270)+'px';c.pn.style.top='200px';c.pn.style.opacity=t>=T1+.9?1:0;
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

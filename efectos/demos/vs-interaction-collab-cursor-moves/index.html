@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-slug="vs-interaction-collab-cursor-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "collab-cursor-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#fbfaf7;font-family:Geist,sans-serif;background-image:radial-gradient(#d8d3c9 1.2px,transparent 1.2px);background-size:28px 28px}
+.hd{position:absolute;left:60px;top:40px;font:700 30px/1 Geist,sans-serif;color:#17161a}
+.av{position:absolute;right:60px;top:32px;display:flex}
+.av i{width:44px;height:44px;border-radius:50%;border:3px solid #fbfaf7;margin-left:-10px;transform:scale(0)}
+.nt{position:absolute;width:220px;height:150px;border-radius:6px;padding:18px;box-sizing:border-box;font:500 20px/1.3 Geist,sans-serif;color:#17161a;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.nt small{display:block;margin-top:8px;font-size:14px;color:rgba(0,0,0,.5)}
+.cc{position:absolute;left:0;top:0;z-index:5}
+.cc svg{width:26px;display:block}
+.cc span{position:absolute;left:20px;top:24px;padding:4px 10px;border-radius:6px;color:#fff;font:600 14px/1 Geist,sans-serif;white-space:nowrap}
+.tc{display:inline-block;width:2px;height:20px;vertical-align:-3px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: collab-cursor-moves
+/*META {"nombre":"Cursores de un equipo trabajando","resumen":"Cinco cursores con nombre y color entran desfasados a una pizarra de planificación, flotan con un vaivén suave, uno se queda escribiendo en una nota y al final todos se juntan alrededor de la misma tarjeta.","usar":"Transmitir trabajo colaborativo en tiempo real.","enVideo":"Capa de ambiente sobre una pantalla de producto para que se sienta habitada.","variantes":["cast-ensemble"],"etiquetas":["interaccion","colaboracion","cursores","equipo","pizarra","tiempo real"]} META*/
+
+var P=[['Ana','#ff5a3c'],['Luis','#3b6cff'],['Sofía','#13a37a'],['Tomás','#a046e8'],['Vale','#e8a400']];
+var N=[[120,170,'#fff3b0','Guion del video','Ana'],[400,150,'#d8ecff','Tomas de cámara','Luis'],[680,190,'#ffd9cf','Música','Sofía'],[960,160,'#dff5e7','Textos en pantalla','Tomás'],
+ [260,420,'#efe1fb','Fecha de entrega',"Vale"],[560,440,'#fff3b0','','Ana'],[860,420,'#d8ecff','Revisión final','Luis']];
+var n='';N.forEach(function(x,i){n+='<div class="nt" style="left:'+x[0]+'px;top:'+x[1]+'px;background:'+x[2]+';transform:rotate('+((i%3-1)*1.5)+'deg)">'+(i===5?'<span id="ty"></span><i class="tc" style="background:#ff5a3c"></i>':x[3])+'<small>'+x[4]+'</small></div>'});
+var av='',cc='';P.forEach(function(p,i){av+='<i style="background:'+p[1]+'"></i>';
+ cc+='<div class="cc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="'+p[1]+'" stroke="#fff" stroke-width="1.6"/></svg><span style="background:'+p[1]+'">'+p[0]+'</span></div>'});
+var h='<div class="sc"><div class="hd">Plan del lanzamiento</div><div class="av" id="av">'+av+'</div>'+n+cc+'</div>';
+var HOME=[[300,300],[560,120],[860,330],[1100,300],[420,600]],END=[[600,560],[690,600],[740,520],[560,630],[660,500]];
+VS.shot({variantes:[{nombre:'cast-ensemble',etiqueta:'',dur:5.2,quieto:3.2,html:h,
+ init:function(f){return {cc:VS.$$('.cc',f),av:VS.$$('#av i',f),ty:VS.$('#ty',f)}},
+ render:function(t,c){
+  c.av.forEach(function(el,i){el.style.transform='scale('+VS.spring(t-.1-i*.06,260,.5)+')'});
+  c.cc.forEach(function(el,i){
+   var e=VS.spring(t-.25-i*.18,90,.7),fx=i%2?1400:-120,fy=i<3?-80:800;
+   var hx=HOME[i][0]+Math.sin(t*1.3+i)*16+Math.sin(t*2.9+i*2)*6,hy=HOME[i][1]+Math.cos(t*1.1+i*1.7)*12;
+   if(i===0){hx=VS.lerp(hx,612,VS.ease.inOutC(VS.prog(t,1.4,1.9)));hy=VS.lerp(hy,470,VS.ease.inOutC(VS.prog(t,1.4,1.9)))}
+   var g=VS.ease.inOutC(VS.prog(t,3.4+i*.06,4.1+i*.06));
+   var x=VS.lerp(VS.lerp(fx,hx,e),END[i][0]+Math.sin(t*2+i)*5,g),y=VS.lerp(VS.lerp(fy,hy,e),END[i][1]+Math.cos(t*2+i)*4,g);
+   el.style.transform='translate('+x+'px,'+y+'px)';
+  });
+  c.ty.textContent=VS.typed('Llamado a la acción',t,2,10);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-slug="vs-effects-glow-flyline-moves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "glow-flyline-moves" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#07070b;font-family:Geist,sans-serif;overflow:hidden}
+.ob{position:absolute;border-radius:50%;mix-blend-mode:screen;filter:blur(30px)}
+.tx{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 60px/1 Geist,sans-serif;color:#f4f1eb;letter-spacing:-.02em}
+.dm{position:absolute;inset:0;opacity:.28}
+.nd{position:absolute;width:110px;height:110px;margin:-55px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);display:grid;place-items:center;color:#fff;font:700 18px/1 Geist,sans-serif}
+.gw{position:absolute;width:360px;height:360px;margin:-180px;border-radius:50%;filter:blur(40px);mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: glow-flyline-moves
+/*META {"nombre":"Halos de luz y líneas que conectan","resumen":"Tres formas de luz en escena oscura: grandes halos de color que respiran lentamente como ambiente; líneas curvas que vuelan de tarjeta en tarjeta sobre un panel atenuado; o ambas juntas, con nodos de vidrio, cada uno con su halo, que se encienden cuando la línea llega.","usar":"Mostrar conexiones, flujo de datos o dar atmósfera premium.","enVideo":"Fondo vivo o explicación de cómo se conectan las partes.","variantes":["glow-orb-ambient","flyline-arc","orb-flyline-relay"],"etiquetas":["luz","halo","lineas","conexion","flujo","ambiente"]} META*/
+
+function orb(x,y,r,c){return '<div class="ob" style="left:'+(x-r)+'px;top:'+(y-r)+'px;width:'+2*r+'px;height:'+2*r+'px;background:radial-gradient(closest-side,'+c+',transparent)"></div>'}
+var hA='<div class="sc">'+orb(300,250,480,'rgba(139,92,246,.7)')+orb(1000,300,420,'rgba(255,90,60,.6)')+orb(640,620,500,'rgba(46,197,201,.5)')+'<div class="tx">Siempre encendido</div></div>';
+var K=[[260,200],[640,470],[1020,230]],fl='';for(var i=0;i<2;i++){var a=K[i],b=K[i+1];fl+='<path d="M'+a[0]+' '+a[1]+' Q '+((a[0]+b[0])/2)+' '+(Math.min(a[1],b[1])-200)+' '+b[0]+' '+b[1]+'" fill="none" stroke="#ffb08a" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ff5a3c)"/>'}
+var hB='<div class="sc"><div class="dm">'+VS.ui({tema:'noche',titulo:'panel.app',h:'Flujo',tipo:'panel',semilla:8})+'</div><svg style="position:absolute;inset:0" viewBox="0 0 1280 720">'+fl+'</svg></div>';
+var G=['#8b5cf6','#ff5a3c','#2ec5c9'],N=['Web','CRM','Correo'],nd='';
+K.forEach(function(k,i){nd+='<div class="gw" style="left:'+k[0]+'px;top:'+k[1]+'px;background:radial-gradient(closest-side,'+G[i]+',transparent)"></div><div class="nd" style="left:'+k[0]+'px;top:'+k[1]+'px">'+N[i]+'</div>'});
+var hC='<div class="sc">'+nd+'<svg style="position:absolute;inset:0" viewBox="0 0 1280 720">'+fl+'</svg></div>';
+function lines(c,t,t0){c.p.forEach(function(p,i){var L=c.L[i],a=VS.ease.inOutC(VS.prog(t,t0+i*.9,t0+.7+i*.9)),z=VS.ease.inOutC(VS.prog(t,t0+.5+i*.9,t0+1.2+i*.9));
+ p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L*(1-a);p.style.opacity=1-z*.75})}
+VS.shot({variantes:[
+ {nombre:'glow-orb-ambient',etiqueta:'Halos',dur:6,quieto:1,html:hA,
+  init:function(f){return {o:VS.$$('.ob',f)}},
+  render:function(t,c){c.o.forEach(function(el,i){var w=t/6*Math.PI*2;el.style.transform='translate('+(Math.sin(w+i*2)*60)+'px,'+(Math.cos(w+i*1.3)*40)+'px) scale('+(1+.08*Math.sin(w*2+i))+')'})}},
+ {nombre:'flyline-arc',etiqueta:'Líneas',dur:3.6,quieto:2.4,html:hB,
+  init:function(f){var c={p:VS.$$('path',f)};c.L=c.p.map(function(p){return p.getTotalLength()});return c},
+  render:function(t,c){lines(c,t,.3)}},
+ {nombre:'orb-flyline-relay',etiqueta:'Nodos',dur:3.8,quieto:3,html:hC,
+  init:function(f){var c={p:VS.$$('path',f),g:VS.$$('.gw',f),n:VS.$$('.nd',f)};c.L=c.p.map(function(p){return p.getTotalLength()});return c},
+  render:function(t,c){lines(c,t,.5);var on=[.3,1.2,2.1];
+   c.g.forEach(function(el,i){var k=VS.prog(t,on[i],on[i]+.3),pu=Math.max(0,1-(t-on[i])/.6);el.style.opacity=.25+.6*k;el.style.transform='scale('+(1+.3*pu*(t>=on[i]))+')';c.n[i].style.borderColor=k>0?'rgba(255,255,255,.7)':'rgba(255,255,255,.25)'})}}
+]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

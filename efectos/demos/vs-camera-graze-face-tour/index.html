@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-graze-face-tour">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "graze-face-tour" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#07070c;perspective:900px;perspective-origin:50% 20%}
+.pl{position:absolute;left:50%;top:50%;width:1400px;height:2000px;margin:-1000px 0 0 -700px;transform-style:preserve-3d;will-change:transform}
+.pl .ui{border-radius:20px;box-shadow:0 0 0 2px rgba(124,140,255,.6),0 0 60px rgba(124,140,255,.25)}
+.fl{position:absolute;font:700 44px/1 Geist,sans-serif;color:#e8eefc;letter-spacing:-.02em;transform-style:preserve-3d;white-space:nowrap}
+.fl s{position:absolute;left:0;top:0;color:rgba(0,0,0,.55);filter:blur(6px);text-decoration:none}
+.fog{position:absolute;inset:0;background:linear-gradient(#07070c 0,rgba(7,7,12,0) 35%);pointer-events:none}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: graze-face-tour
+/*META {"nombre":"Cámara rasante sobre la interfaz","resumen":"La cámara vuela bajo y rasante sobre la interfaz, como si fuera un paisaje; los textos flotan sobre la superficie con su sombra y van cayendo a su lugar a medida que la cámara pasa.","usar":"Mostrar el producto \"por dentro\", en estilo oscuro con bordes de neón.","enVideo":"Tramo de recorrido por las zonas de la interfaz con mucha profundidad.","libreria":"CSS 3D + JS (demo propia)","peso":"medio","etiquetas":["camara","rasante","3d","perspectiva","neon","recorrido"]} META*/
+
+var W=['Agenda','Ventas','Clientes','Reportes','Ajustes'];
+var h='<div class="sc"><div class="pl" id="p">'+VS.ui({tema:'oscuro',titulo:'producto.app',h:'Tu negocio en un panel',tipo:'panel'});
+W.forEach(function(w,i){h+='<div class="fl" style="left:'+(260+(i%2)*420)+'px;top:'+(300+i*330)+'px"><s>'+w+'</s><span>'+w+'</span></div>'});
+h+='</div><div class="fog"></div></div>';
+VS.shot({variantes:[{nombre:'graze-face-tour',etiqueta:'',dur:6,quieto:2.6,html:h,
+ init:function(f){var ui=VS.$('.ui',f);ui.style.height='2000px';return {p:VS.$('#p',f),fl:VS.$$('.fl',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var go=VS.ease.inOutSine(VS.prog(t,0,5.6));
+  var y=VS.lerp(700,-200,go), x=VS.lerp(-60,80,go);              // la cámara avanza sobre la superficie
+  c.p.style.transform='translate3d('+x+'px,'+(y+220)+'px,-120px) rotateX(68deg) rotateZ('+VS.lerp(-8,6,go)+'deg)';
+  c.fl.forEach(function(el,i){
+   // cada palabra cae cuando la cámara se acerca a su fila
+   var at=.4+i*1.0, d=VS.ease.inC(VS.prog(t,at,at+.7)), z=VS.lerp(140,2,d);
+   el.style.transform='translateZ('+z+'px)';
+   var sh=el.firstChild;sh.style.transform='translate('+(z*.25)+'px,'+(z*.35)+'px) translateZ('+(-z+1)+'px)';sh.style.opacity=.35+.4*d;
+  });
+  c.sc.style.opacity=VS.fade(t,6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

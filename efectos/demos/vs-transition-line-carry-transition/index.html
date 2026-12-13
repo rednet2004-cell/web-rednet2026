@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-line-carry-transition">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "line-carry-transition" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#f4f1eb}
+.w{position:absolute;left:0;top:0;width:2560px;height:720px;will-change:transform}
+.ca{position:absolute;left:150px;top:200px;width:460px;height:300px;background:#fff;border:1px solid #e3ddd2;border-radius:24px;padding:36px;box-sizing:border-box;color:#1a1814;box-shadow:0 20px 60px rgba(30,20,10,.1)}
+.ca small{font:500 16px/1 "Geist Mono",monospace;color:#8b867e;letter-spacing:.1em}
+.ca h4{font:650 38px/1.1 Geist,sans-serif;letter-spacing:-.02em;margin:14px 0 0}
+.ca .pc{position:absolute;right:36px;top:36px;font:600 22px/1 "Geist Mono",monospace;color:#ff5a3c}
+.trk{position:absolute;left:36px;right:36px;bottom:60px;height:6px;border-radius:3px;background:#ebe6dc}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.po{position:absolute;left:1680px;top:150px;width:560px;height:420px;display:grid;place-content:center;text-align:center;color:#1a1814}
+.po small{font:500 18px/1 "Geist Mono",monospace;letter-spacing:.14em;color:#ff5a3c}
+.po h3{font:700 84px/.95 Geist,sans-serif;letter-spacing:-.045em;margin:18px 0 12px}
+.po p{font:400 24px/1.35 Geist,sans-serif;color:#6d675f;margin:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: line-carry-transition
+
+// trazado: la barra (y=446) sale de la tarjeta, cruza y dibuja el marco de la escena B (1680..2240 × 150..570)
+var X0=186,Y=437,P='M'+X0+' '+Y+' L1680 '+Y+' L1680 150 L2240 150 L2240 570 L1680 570 L1680 '+Y;
+VS.shot({variantes:[{nombre:'line-carry-transition',etiqueta:'',dur:6.6,quieto:2.6,
+ html:'<div class="sc"><div class="w" id="w"><div class="ca"><small>EXPORTANDO</small><h4>Video del producto</h4><span class="pc" id="pc">0 %</span><div class="trk"></div></div>'
+  +'<svg width="2560" height="720"><path id="p" d="'+P+'" fill="none" stroke="#ff5a3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  +'<div class="po" id="po"><small>LISTO PARA PUBLICAR</small><h3>Tu lanzamiento</h3><p>Una sola línea te trajo hasta aquí.</p></div></div></div>',
+ init:function(f){var p=VS.$('#p',f),L=p.getTotalLength();p.style.strokeDasharray=L+' '+L;
+  // largo del tramo de barra dentro de la tarjeta (de X0 a 574)
+  return {w:VS.$('#w',f),p:p,L:L,pc:VS.$('#pc',f),po:VS.$('#po',f),bar:574-X0,sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var fill=VS.ease.inOutC(VS.prog(t,.3,1.5));               // barra llena
+  var run=VS.ease.inOutC(VS.prog(t,1.5,4.2));                // la línea sigue sola
+  var len=fill*c.bar+run*(c.L-c.bar);
+  c.p.style.strokeDashoffset=c.L-len;
+  c.pc.textContent=Math.round(fill*100)+' %';
+  var head=c.p.getPointAtLength(len);
+  var cam=VS.clamp(head.x-820,0,1280);                       // cámara sigue la punta
+  var settle=VS.ease.inOutC(VS.prog(t,3.4,4.4));
+  cam=VS.lerp(cam,1280,settle);
+  c.w.style.transform='translate3d('+(-cam)+'px,0,0)';
+  var po=VS.ease.outC(VS.prog(t,4.2,5.1));c.po.style.opacity=po;c.po.style.transform='translateY('+(1-po)*24+'px)';
+  c.sc.style.opacity=VS.fade(t,6.6,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

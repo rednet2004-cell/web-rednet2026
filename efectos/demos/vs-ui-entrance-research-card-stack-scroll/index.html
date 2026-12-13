@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-research-card-stack-scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "research-card-stack-scroll" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:linear-gradient(90deg,#16151b,#1f1d26,#16151b);font-family:Geist,sans-serif}
+.cd{position:absolute;left:390px;top:170px;width:500px;height:320px;border-radius:20px;background:#24232b;border:1px solid #3a3944;padding:28px;box-sizing:border-box;color:#f4f1eb;transform-origin:50% 50%}
+.cd h4{margin:0;font:700 26px/1.2 Geist,sans-serif}
+.cd small{display:block;margin:10px 0 18px;font:500 15px/1 "Geist Mono",monospace;color:#ff8a6c}
+.cd p{margin:0;font:400 17px/1.5 Geist,sans-serif;color:#bdb8ae}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: research-card-stack-scroll
+/*META {"nombre":"Pila de informes que se acumula","resumen":"Tarjetas oscuras de informes llegan cada 0,4 s desde abajo a la derecha y se apilan al centro con un pequeño golpe; solo la de arriba se ve nítida con título, autor y resumen, las de abajo se oscurecen y desenfocan según la profundidad.","usar":"Mostrar volumen de documentos, investigación o fuentes revisadas.","enVideo":"Plano de «leímos todo esto por ti».","etiquetas":["entrada","pila","documentos","informes","profundidad","desenfoque"]} META*/
+
+var D=[['Hábitos de compra en línea 2026','Estudio regional','El 64 % de las compras parte en el celular y termina en el computador.'],['Tiempo de respuesta y ventas','Informe sectorial','Responder en menos de una hora duplica la tasa de cierre.'],
+ ['Reseñas y confianza','Encuesta a 2.000 clientes','Nueve de cada diez leen reseñas antes de agendar.'],['Velocidad del sitio','Análisis técnico','Cada segundo extra de carga baja las conversiones.'],
+ ['Búsquedas locales','Datos de buscadores','Las búsquedas «cerca de mí» siguen creciendo cada año.'],['Correo que sí se abre','Prueba A/B','Los asuntos cortos superan a los largos.']],cd='';
+D.forEach(function(d){cd+='<div class="cd"><h4>'+d[0]+'</h4><small>'+d[1]+'</small><p>'+d[2]+'</p></div>'});
+var h='<div class="sc">'+cd+'</div>';
+VS.shot({variantes:[{nombre:'research-card-stack-scroll',etiqueta:'',dur:4.4,quieto:3.6,html:h,
+ init:function(f){return {cd:VS.$$('.cd',f)}},
+ render:function(t,c){
+  var n=c.cd.length;c.sc=c.sc||c.cd[0].parentNode;c.sc.style.backgroundPosition=(-t*40)+'px 0';
+  var top=-1;c.cd.forEach(function(el,i){if(t>=.2+i*.4)top=i});
+  c.cd.forEach(function(el,i){var t0=.2+i*.4,p=VS.ease.outC(VS.prog(t,t0,t0+.35)),depth=Math.max(0,top-i);
+   var x=VS.lerp(700,0,p),y=VS.lerp(500,0,p)-depth*14,sq=t>=t0+.35&&t<t0+.4?.97:1;
+   el.style.transform='translate('+x+'px,'+y+'px) scale('+((1-depth*.04)*sq)+')';el.style.zIndex=i;el.style.opacity=t>=t0?1:0;
+   el.style.filter='blur('+Math.min(6,depth*2)+'px) brightness('+(1-Math.min(.6,depth*.18))+')'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

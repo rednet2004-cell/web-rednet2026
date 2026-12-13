@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-transition-hidden-cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "transition-hidden-cut" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0b0e}
+.ly{position:absolute;inset:0;will-change:transform}
+.pane{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:Geist,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:18px 34px;border-radius:999px;background:#1a1814;color:#fff;font:600 24px/1 Geist,sans-serif}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff}
+.tk{width:520px;padding:40px;border-radius:26px;background:#fff;color:#1a1814;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.25);position:relative}
+.tk h3{font:700 56px/1 Geist,sans-serif;letter-spacing:-.04em;margin:0 0 12px}
+.tk p{font:400 22px/1.4 Geist,sans-serif;color:#6d675f;margin:0}
+.stamp{position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;border:6px solid #ff5a3c;color:#ff5a3c;display:grid;place-content:center;font:800 26px/1 Geist,sans-serif;transform:rotate(-14deg)}
+.fg{position:absolute;top:-80px;bottom:-80px;width:3280px;left:0;will-change:transform;
+ background:linear-gradient(90deg,transparent 0,rgba(38,24,16,.7) 140px,#26180f 340px,#2b1b12 2940px,rgba(38,24,16,.7) 3140px,transparent 3280px);filter:blur(14px)}
+.fg::before{content:"";position:absolute;left:300px;top:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(214,110,70,.55),transparent)}
+.half{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 56px;box-sizing:border-box;font-family:Geist,sans-serif;will-change:transform}
+.half small{font:500 20px/1 "Geist Mono",monospace;letter-spacing:.12em;opacity:.8}
+.half b{font:800 100px/.9 Geist,sans-serif;letter-spacing:-.06em;margin:16px 0}
+.half span{font:400 28px/1.3 Geist,sans-serif;opacity:.85}
+.vs{position:absolute;left:640px;top:360px;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:#fff;color:#1a1814;display:grid;place-content:center;font:900 64px/1 Geist,sans-serif;letter-spacing:-.04em;box-shadow:0 10px 40px rgba(0,0,0,.4);opacity:0}
+.flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
+.ring{position:absolute;left:640px;top:360px;border-radius:50%;border:4px solid #fff;opacity:0;transform:translate(-50%,-50%)}
+.leak{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;will-change:transform}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: transition-hidden-cut
+
+// A · invisible-cut: un objeto oscuro cruza pegado a la cámara y esconde el corte
+var vInv={nombre:'transition-hidden-cut · invisible-cut',etiqueta:'Corte oculto',dur:4.6,quieto:1.9,
+ html:'<div class="sc" style="background:#f4f1eb"><div class="ly" id="a"><div class="pane" style="color:#1a1814"><h2 class="big" style="font-size:96px">Tu video, listo<br>en un clic</h2><div><span class="btn" id="bt">Renderizar <i class="spin" id="sp" style="display:none"></i></span></div></div></div>'
+  +'<div class="ly" id="b" style="visibility:hidden;background:#f4f1eb"><div class="pane"><div class="tk"><h3>Listo.</h3><p>Video exportado en 1080p.<br>(Pantalla de ejemplo.)</p><div class="stamp" id="st">OK ✓</div></div></div></div>'
+  +'<div class="fg" id="fg"></div></div>',
+ init:function(f){return {a:VS.$('#a',f),b:VS.$('#b',f),fg:VS.$('#fg',f),bt:VS.$('#bt',f),sp:VS.$('#sp',f),st:VS.$('#st',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var press=VS.prog(t,.8,.95), CUT=1.83;
+  c.bt.style.transform='scale('+(1-.04*Math.sin(press*Math.PI))+')';c.sp.style.display=t>.9?'inline-block':'none';
+  c.sp.style.transform='rotate('+(t*720)+'deg)';
+  var pan=VS.lerp(40,-40,VS.ease.inOutSine(VS.prog(t,0,4.6)));      // paneo lento que cruza el corte
+  var drag=-28*VS.ease.inC(VS.prog(t,1.4,CUT)), back=28*(1-VS.ease.outC(VS.prog(t,CUT,CUT+.5)));
+  c.a.style.transform='translateX('+(pan+drag)+'px)';c.b.style.transform='translateX('+(pan+(t>CUT?back:0))+'px)';
+  c.a.style.visibility=t<CUT?'visible':'hidden';c.b.style.visibility=t<CUT?'hidden':'visible';
+  var sw=VS.prog(t,1.4,2.27);                                        // el objeto cruza de derecha a izquierda
+  c.fg.style.transform='translate3d('+VS.lerp(1300,-3300,VS.ease.inOutSine(sw))+'px,0,0)';
+  var s=VS.spring(t-2.3,260,.42);c.st.style.transform='rotate(-14deg) scale('+(t<2.3?0:1.9-.9*s)+')';c.st.style.opacity=t<2.3?0:1;
+  c.sc.style.opacity=VS.fade(t,4.6,.3);
+ }};
+// B · versus-slam: dos mitades chocan; el golpe es el corte
+var vVs={nombre:'transition-hidden-cut · versus-slam',etiqueta:'Choque (versus)',dur:4.6,quieto:1.05,
+ html:'<div class="sc" style="background:#0b0b0e"><div class="ly" id="sh">'
+  +'<div class="half" id="l" style="background:#17161a;color:#f2f0ec;clip-path:polygon(0 0,1075px 0,845px 100%,0 100%)"><small>A LA ANTIGUA</small><b>14 días</b><span>de idas y vueltas</span></div>'
+  +'<div class="half" id="r" style="background:#e8452a;color:#fff;align-items:flex-end;text-align:right;justify-content:flex-end;padding-bottom:110px;clip-path:polygon(1075px 0,100% 0,100% 100%,845px 100%)"><small>FLUJO NUEVO</small><b>1 paso</b><span>(ejemplo)</span></div>'
+  +'<div class="vs" id="vs">VS</div></div><div class="ring" id="rg"></div><div class="flash" id="fl"></div></div>',
+ init:function(f){return {l:VS.$('#l',f),r:VS.$('#r',f),vs:VS.$('#vs',f),fl:VS.$('#fl',f),sh:VS.$('#sh',f),rg:VS.$('#rg',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var HIT=.93, p=VS.ease.inC(VS.prog(t,.6,HIT));
+  c.l.style.transform='translateX('+(-1240*(1-p))+'px)';c.r.style.transform='translateX('+(1240*(1-p))+'px)';
+  var vel=t<HIT&&t>.6?p:0;c.l.style.filter=c.r.style.filter=vel>.2?'blur('+(vel*8)+'px)':'none';
+  var u=t-HIT;
+  c.fl.style.opacity=u>=0&&u<.1?.85*(1-u/.1):0;
+  var sk=u>0?16*Math.exp(-u/.06)*Math.sin(u*90):0;c.sh.style.transform='translate('+sk+'px,'+(-sk*.6)+'px)';
+  var s=VS.spring(u,260,.38);c.vs.style.opacity=u>0?1:0;c.vs.style.transform='scale('+(u>0?1.9-.9*s:0)+') rotate(-8deg)';
+  var rr=VS.ease.outC(VS.prog(t,HIT,HIT+.53));c.rg.style.width=c.rg.style.height=(170+rr*900)+'px';c.rg.style.opacity=u>0?(1-rr)*.8:0;
+  c.sc.style.opacity=VS.fade(t,4.6,.3);
+ }};
+// C · light-leak-burn: una fuga de luz cálida cruza en diagonal y el corte ocurre en su peak
+var vLeak={nombre:'transition-hidden-cut · light-leak-burn',etiqueta:'Fuga de luz',dur:4.6,quieto:1.75,
+ html:'<div class="sc"><div class="ly" id="a">'+VS.ui({tema:'claro',titulo:'capitulo-1.app',h:'Capítulo uno'})+'</div><div class="ly" id="b" style="visibility:hidden">'+VS.ui({tema:'arena',titulo:'capitulo-2.app',h:'Capítulo dos',tipo:'lista'})+'</div>'
+  +'<div class="leak" id="k1" style="width:3000px;height:2222px;background:radial-gradient(closest-side,rgba(194,49,26,.9),transparent)"></div>'
+  +'<div class="leak" id="k2" style="width:2300px;height:1700px;background:radial-gradient(closest-side,rgba(255,90,31,.9),transparent)"></div>'
+  +'<div class="leak" id="k3" style="width:1700px;height:1260px;background:radial-gradient(closest-side,rgba(255,179,71,.95),transparent)"></div>'
+  +'<div class="flash" id="hot" style="background:#fff3dc"></div></div>',
+ init:function(f){return {a:VS.$('#a',f),b:VS.$('#b',f),k:[VS.$('#k1',f),VS.$('#k2',f),VS.$('#k3',f)],hot:VS.$('#hot',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var PEAK=1.75, up=VS.prog(t,.8,PEAK), dn=VS.prog(t,PEAK,3.2);
+  var I=t<PEAK?up*up:1-VS.ease.outC(dn);                              // intensidad: sube lento, baja rápido
+  var sw=VS.prog(t,.8,3.2);
+  c.k.forEach(function(el,i){var x=VS.lerp(1500,-200,sw)-i*120,y=VS.lerp(-300,900,sw)-i*80,w=parseFloat(el.style.width),h=parseFloat(el.style.height);
+   el.style.transform='translate('+(x-w/2)+'px,'+(y-h/2)+'px) rotate(-34deg)';el.style.opacity=I});
+  c.hot.style.opacity=Math.pow(I,3)*.85+(I>.98?.1:0);
+  var flt='brightness('+(1+.85*I)+') contrast('+(1-.5*I)+') saturate('+(1-.25*I)+')';
+  c.a.style.filter=c.b.style.filter=flt;
+  c.a.style.visibility=t<PEAK?'visible':'hidden';c.b.style.visibility=t<PEAK?'hidden':'visible';
+  c.sc.style.opacity=VS.fade(t,4.6,.3);
+ }};
+VS.shot({variantes:[vInv,vVs,vLeak]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

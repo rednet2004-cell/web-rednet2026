@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-slug="vs-typography-pill-slot-cycle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "pill-slot-cycle" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#121116;font-family:Geist,sans-serif}
+.ln{position:absolute;left:0;right:0;top:320px;text-align:center;font:700 64px/80px Geist,sans-serif;color:#f4f1eb;letter-spacing:-.02em;white-space:nowrap}
+.sl{position:relative;display:inline-block;width:380px;height:84px;vertical-align:middle;margin-left:16px}
+.pl{position:absolute;left:0;top:0;height:84px;line-height:84px;padding:0 30px;border-radius:999px;font-size:48px;white-space:nowrap}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: pill-slot-cycle
+/*META {"nombre":"Insignia final que gira como tragamonedas","resumen":"La frase queda fija y solo la insignia del final cambia cada 0,7 s como un tragamonedas: la palabra anterior sale hacia arriba acelerando y se desvanece, la nueva sube desde abajo con desenfoque; tras varias funciones se detiene en la última.","usar":"Enumerar funciones de un producto en un mismo plano.","enVideo":"Ritmo de lista rápida sin cambiar de escena.","etiquetas":["tipografia","insignia","tragamonedas","funciones","frase","rotar"]} META*/
+
+var P=[['Agenda','#3b6cff'],['Pagos','#13a37a'],['Recordatorios','#e8a400'],['Reseñas','#a046e8'],['Todo junto','#ff5a3c']],pl='';
+P.forEach(function(p){pl+='<span class="pl" style="background:'+p[1]+'">'+p[0]+'</span>'});
+var h='<div class="sc"><div class="ln">Incluye<span class="sl">'+pl+'</span></div></div>';
+VS.shot({variantes:[{nombre:'pill-slot-cycle',etiqueta:'',dur:4.6,quieto:4,html:h,
+ init:function(f){return {p:VS.$$('.pl',f)}},
+ render:function(t,c){
+  c.p.forEach(function(el,i){var tin=.3+(i-1)*.7,tout=.3+i*.7;
+   var a=i===0?1:VS.ease.outC(VS.prog(t,tin,tin+.25)),b=i===4?0:VS.ease.inC(VS.prog(t,tout,tout+.2));
+   var y=(1-a)*70-b*80;el.style.transform='translateY('+y+'px)';el.style.opacity=(i===0?VS.prog(t,0,.2):a)*(1-b);el.style.filter='blur('+(8*(1-a)+6*b)+'px)'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

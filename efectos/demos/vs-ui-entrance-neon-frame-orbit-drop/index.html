@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-neon-frame-orbit-drop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "neon-frame-orbit-drop" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0a12;perspective:1300px;font-family:Geist,sans-serif}
+.pl{position:absolute;left:190px;top:90px;width:900px;height:540px;transform-style:preserve-3d}
+.pg{position:absolute;inset:0;border-radius:12px;background:#f4f1eb;overflow:hidden;transform-style:preserve-3d}
+.pc{position:absolute;border-radius:12px}
+svg.fr{position:absolute;left:-10px;top:-10px;width:920px;height:560px;overflow:visible}
+.gl{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(160,70,232,.25))}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: neon-frame-orbit-drop
+/*META {"nombre":"Marco de neón con giro de cámara","resumen":"El marco de neón se dibuja primero; luego la cámara rodea la página en arco de izquierda a derecha y todas las piezas de la página bajan del aire al mismo tiempo, con sus sombras cerrándose a la par, hasta quedar en su sitio.","usar":"Presentar una página completa de una sola vez con aire de evento.","enVideo":"Entrada conjunta de interfaz con movimiento de cámara.","etiquetas":["entrada","neon","marco","orbita","camara","pagina"]} META*/
+
+var PC=[[40,40,820,60,'#17161a'],[40,130,500,180,'#3b6cff'],[560,130,300,180,'#fff'],[40,330,260,170,'#fff'],[320,330,260,170,'#fff'],[600,330,260,170,'#fff']],pc='';
+PC.forEach(function(p){pc+='<div class="pc" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+p[2]+'px;height:'+p[3]+'px;background:'+p[4]+'"></div>'});
+var h='<div class="sc"><div class="gl"></div><div class="pl" id="pl"><div class="pg">'+pc+'</div>'
+ +'<svg class="fr" viewBox="0 0 920 560"><rect id="r" x="10" y="10" width="900" height="540" rx="14" fill="none" stroke="#c86bff" stroke-width="5" style="filter:drop-shadow(0 0 9px #c86bff)"/></svg></div></div>';
+VS.shot({variantes:[{nombre:'neon-frame-orbit-drop',etiqueta:'',dur:4.8,quieto:4,html:h,
+ init:function(f){var c={r:VS.$('#r',f),pl:VS.$('#pl',f),pc:VS.$$('.pc',f),pg:VS.$('.pg',f)};c.L=c.r.getTotalLength();return c},
+ render:function(t,c){
+  var d=VS.ease.inOutC(VS.prog(t,.1,1));c.r.style.strokeDasharray=c.L;c.r.style.strokeDashoffset=c.L*(1-d);
+  var o=VS.ease.inOutC(VS.prog(t,.9,3.2));c.pl.style.transform='rotateY('+VS.lerp(-32,0,o)+'deg) rotateX('+VS.lerp(14,4,o)+'deg)';
+  c.pg.style.opacity=VS.prog(t,.8,1.1);
+  var p=VS.ease.outC(VS.prog(t,1.2,2.6));                                // todas a la vez
+  c.pc.forEach(function(el){el.style.transform='translateZ('+(260*(1-p))+'px)';el.style.boxShadow='0 '+(50*(1-p)+2)+'px '+(60*(1-p)+4)+'px rgba(0,0,0,'+(.3*(1-p)+.06)+')'});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

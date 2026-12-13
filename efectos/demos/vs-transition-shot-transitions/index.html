@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" data-slug="vs-transition-shot-transitions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "shot-transitions" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0b0e}
+.ly{position:absolute;inset:0;will-change:transform}
+.wh{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.wo{position:absolute;left:0;top:0;width:2760px;height:720px;will-change:transform}
+.wo>div{position:absolute;top:0;width:1280px;height:720px}
+.gd{position:absolute;inset:0;padding:70px 80px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;background:#f4f1eb}
+.gd>div{position:relative;border-radius:22px;background:#fff;border:1px solid #e3ddd2;padding:24px;color:#1a1814;font:650 24px/1.2 Geist,sans-serif;box-shadow:0 10px 30px rgba(30,20,10,.08)}
+.gd>div i{display:block;height:10px;border-radius:5px;background:#ebe6dc;margin-top:12px}
+.gd>div b{display:block;width:44px;height:44px;border-radius:12px;margin-bottom:16px}
+.pt{position:absolute;overflow:hidden;border-radius:22px;will-change:left,top,width,height}
+.pt .in{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: shot-transitions
+
+var A=VS.ui({tema:'claro',titulo:'panel.app',h:'Todas las funciones'}),
+    Bd=VS.ui({tema:'oscuro',titulo:'detalle.app',h:'Detalle de la función',tipo:'grafico',semilla:4}),
+    C=VS.ui({tema:'noche',titulo:'reportes.app',h:'Reportes',tipo:'grafico',semilla:11});
+var COL=['#ff5a3c','#2f5bff','#13a37a','#c13cff','#ffb347','#38d6c4'],NOM=['Agenda','Pagos','Reportes','Clientes','Inventario','Mensajes'];
+function grid(){return '<div class="gd">'+NOM.map(function(n,i){return '<div><b style="background:'+COL[i]+'"></b>'+n+'<i style="width:80%"></i><i style="width:55%"></i></div>'}).join('')+'</div>'}
+// A · flash-cut: la cámara empuja hacia una tarjeta y un destello blanco tapa el corte
+var vFlash={nombre:'shot-transitions · flash-cut',etiqueta:'Destello (flash-cut)',dur:4,quieto:1.62,
+ html:'<div class="sc"><div class="ly" id="a">'+A+'</div><div class="ly" id="b" style="visibility:hidden">'+Bd+'</div><div class="wh" id="w"></div></div>',
+ init:function(f){return {a:VS.$('#a',f),b:VS.$('#b',f),w:VS.$('#w',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var CUT=1.7, push=VS.ease.inC(VS.prog(t,.5,CUT));
+  c.a.style.transform='scale('+(1+push*.35)+')';c.a.style.transformOrigin='62% 40%';
+  c.a.style.visibility=t<CUT?'visible':'hidden';c.b.style.visibility=t<CUT?'hidden':'visible';
+  var bp=VS.ease.outC(VS.prog(t,CUT,CUT+.9));c.b.style.transform='scale('+(1.12-.12*bp)+')';
+  c.w.style.opacity=Math.max(0,1-Math.abs(t-CUT)/.17);
+  c.sc.style.opacity=VS.fade(t,4,.3);
+ }};
+// B · whip-pan: barrido lateral con desenfoque de movimiento y frenada larga
+var vWhip={nombre:'shot-transitions · whip-pan',etiqueta:'Barrido (whip-pan)',dur:4,quieto:1.05,
+ html:'<div class="sc"><svg width="0" height="0" style="position:absolute"><filter id="vs-mb" x="-5%" width="110%"><feGaussianBlur id="vs-mbg" stdDeviation="0 0"/></filter></svg>'
+  +'<div class="wo" id="wo"><div style="left:0">'+A+'</div><div style="left:1480px">'+C+'</div></div></div>',
+ init:function(f){return {wo:VS.$('#wo',f),g:VS.$('#vs-mbg',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  // posición = integral de una velocidad que sube en 0,1 s y decae exponencialmente
+  var t0=.8, k=4.2, u=Math.max(0,t-t0), ramp=VS.clamp(u/.1);
+  var pos=u<=0?0:(1-Math.exp(-k*u))/(1-Math.exp(-k*2.4));
+  pos=Math.min(1,pos)*ramp+(1-ramp)*0;
+  var vel=u<=0?0:k*Math.exp(-k*u)*ramp;                   // velocidad relativa
+  c.wo.style.transform='translate3d('+(-pos*1480)+'px,0,0)';
+  var blur=Math.min(60,vel*14);c.g.setAttribute('stdDeviation',blur.toFixed(1)+' 0');
+  c.wo.style.filter=blur>.5?'url(#vs-mb)':'none';
+  c.sc.style.opacity=VS.fade(t,4,.3);
+ }};
+// C · mask-wipe (portal): una tarjeta se agranda hasta ser ventana y la escena nueva crece adentro
+var vPortal={nombre:'shot-transitions · mask-wipe',etiqueta:'Portal (mask-wipe)',dur:4.6,quieto:1.9,
+ html:'<div class="sc"><div class="ly" id="a">'+grid()+'</div><div class="pt" id="pt"><div class="in" id="in">'+Bd+'</div></div></div>',
+ init:function(f){var g=VS.$$('.gd>div',f);return {g:g,pt:VS.$('#pt',f),in:VS.$('#in',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  var T=c.g[2], lift=VS.ease.outC(VS.prog(t,.7,1.1)), p=VS.ease.inOutC(VS.prog(t,1.2,2.55));
+  c.g.forEach(function(el,i){el.style.opacity=i===2?1:1-.55*lift;el.style.transform=i===2?'translateY('+(-10*lift)+'px) scale('+(1+.03*lift)+')':''});
+  // rectángulo de la tarjeta 3 (columna 3, fila 1) → cuadro completo
+  var x0=80+2*(1120-52)/3+52,y0=70,w0=(1120-52)/3,h0=(580-26)/2;
+  var x=VS.lerp(x0,0,p),y=VS.lerp(y0-10*lift,0,p),w=VS.lerp(w0*(1+.03*lift),1280,p),h=VS.lerp(h0*(1+.03*lift),720,p),r=VS.lerp(22,0,p);
+  c.pt.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;border-radius:'+r+'px;opacity:'+(t<1.2?0:1);
+  c.in.style.transform='scale('+VS.lerp(.42,1,p)+')';
+  c.in.style.opacity=VS.clamp((p-.05)*3.6);
+  c.sc.style.opacity=VS.fade(t,4.6,.3);
+ }};
+VS.shot({variantes:[vFlash,vWhip,vPortal]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

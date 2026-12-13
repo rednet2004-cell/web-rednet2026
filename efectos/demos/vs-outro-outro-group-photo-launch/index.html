@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-slug="vs-outro-outro-group-photo-launch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "outro-group-photo-launch" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:radial-gradient(ellipse at 50% 110%,#3a2410,#0b0806 60%)}
+.stg{position:absolute;inset:0;will-change:transform}
+.it{position:absolute;left:640px;top:360px;will-change:transform;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.logo{position:absolute;left:640px;top:350px;transform:translate(-50%,-50%);font:800 96px/1 Geist,sans-serif;letter-spacing:-.05em;color:#fff6e6;text-shadow:0 0 30px rgba(255,200,120,.5)}
+.sp{position:absolute;top:-100px;width:260px;height:900px;background:linear-gradient(rgba(255,230,180,.25),transparent);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);filter:blur(10px);transform-origin:130px 0}
+canvas{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: outro-group-photo-launch
+/*META {"nombre":"Foto grupal de lanzamiento","resumen":"Todas las piezas del video (tarjetas, íconos, ventanas) llegan volando desde los bordes y rodean el logo como en una foto grupal; la cámara baja, se encienden luces de escenario y cae polvo dorado.","usar":"Cierre de lanzamiento de un producto con muchas funciones.","enVideo":"Plano final tipo \"foto de familia\" de todo lo que se mostró.","peso":"medio","etiquetas":["cierre","lanzamiento","logo","escenario","dorado","grupo"]} META*/
+
+var IT=[[-430,-180,180,110,'#f6f4f0'],[420,-200,200,120,'#1f1f27'],[-470,120,160,100,'#2f5bff'],[460,140,190,110,'#f6f4f0'],[-250,-260,80,80,'#ff5a3c'],[250,-270,80,80,'#13a37a'],[-180,230,90,90,'#ffb347'],[200,240,90,90,'#c13cff'],[-600,-30,110,110,'#38d6c4'],[610,-20,110,110,'#ff7ad9']];
+var h='<div class="sc"><div class="sp" style="left:200px;transform:rotate(-18deg)"></div><div class="sp" style="left:820px;transform:rotate(18deg)"></div><div class="stg" id="sg">';
+IT.forEach(function(it,i){h+='<div class="it" style="width:'+it[2]+'px;height:'+it[3]+'px;margin:'+(-it[3]/2)+'px 0 0 '+(-it[2]/2)+'px;background:'+it[4]+'"></div>'});
+h+='<div class="logo" id="lg">tumarca</div></div><canvas id="cv" width="1280" height="720"></canvas></div>';
+VS.shot({variantes:[{nombre:'outro-group-photo-launch',etiqueta:'',dur:5.4,quieto:3.2,html:h,
+ init:function(f){return {it:VS.$$('.it',f),sg:VS.$('#sg',f),lg:VS.$('#lg',f),x:VS.$('#cv',f).getContext('2d'),sp:VS.$$('.sp',f),sc:VS.$('.sc',f)}},
+ render:function(t,c){
+  c.it.forEach(function(el,i){var it=IT[i],a=.2+i*.08,p=VS.ease.outBack(VS.prog(t,a,a+.9),1.1),ang=Math.atan2(it[1],it[0]),fx=Math.cos(ang)*1100,fy=Math.sin(ang)*800;
+   el.style.transform='translate('+VS.lerp(fx,it[0],p)+'px,'+VS.lerp(fy,it[1],p)+'px) rotate('+((1-p)*(VS.rnd(i)-.5)*180+(VS.rnd(i+4)-.5)*8)+'deg)';el.style.opacity=VS.clamp(p*3)});
+  var l=VS.spring(t-1.1,180,.5);c.lg.style.transform='translate(-50%,-50%) scale('+(t<1.1?0:l)+')';
+  var cr=VS.ease.inOutC(VS.prog(t,1.4,3));c.sg.style.transform='translateY('+VS.lerp(-40,20,cr)+'px) scale('+VS.lerp(1.08,.96,cr)+')';
+  c.sp.forEach(function(s,i){s.style.opacity=VS.prog(t,1.6+i*.2,2.2+i*.2)});
+  var x=c.x;x.clearRect(0,0,1280,720);var g=VS.prog(t,1.8,2.4);           // polvo dorado que cae
+  for(var i=0;i<120;i++){var px=VS.rnd(i)*1280,py=((VS.rnd(i+7)*720+t*60*(0.5+VS.rnd(i+3)))%760)-20,s=1+VS.rnd(i+2)*2.5;
+   x.fillStyle='rgba(255,210,140,'+(g*(.3+.7*Math.abs(Math.sin(t*3+i))))+')';x.fillRect(px,py,s,s)}
+  c.sc.style.opacity=VS.fade(t,5.4,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

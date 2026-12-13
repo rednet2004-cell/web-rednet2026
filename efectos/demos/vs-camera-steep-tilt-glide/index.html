@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-slug="vs-camera-steep-tilt-glide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "steep-tilt-glide" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#06070c;perspective:1100px;perspective-origin:60% 50%}
+.rig{position:absolute;left:380px;top:60px;width:900px;height:600px;transform-style:preserve-3d;transform:rotateY(-60deg)}
+.strip{position:absolute;left:0;top:0;height:600px;display:flex;gap:40px;will-change:transform}
+.strip>div{position:relative;flex:none;width:900px;height:600px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px rgba(56,214,196,.55),0 0 40px rgba(56,214,196,.25)}
+.strip .in{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(.703);transform-origin:0 0}
+.gh{opacity:.18;filter:blur(3px)}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: steep-tilt-glide
+/*META {"nombre":"Página inclinada que pasa frente a la cámara","resumen":"Una página larga, muy inclinada en perspectiva, se desliza frente a una cámara fija con estela de velocidad; sale de la oscuridad y sus componentes caen a su lugar mientras pasa.","usar":"Mostrar páginas largas o muchas secciones en una sola toma, en estilo oscuro.","enVideo":"Recorrido vistoso por una web completa sin mover la cámara.","libreria":"CSS 3D + JS (demo propia)","peso":"medio","etiquetas":["camara","perspectiva","inclinada","deslizar","pagina larga","neon"]} META*/
+
+var T=['noche','oscuro','noche','oscuro'],H=['Inicio','Servicios','Precios','Contacto'];
+function strip(cl){return '<div class="strip '+cl+'">'+T.map(function(m,i){return '<div><div class="in">'+VS.ui({tema:m,titulo:'sitio.app/'+H[i].toLowerCase(),h:H[i],tipo:['panel','lista','grafico','lista'][i],semilla:i*3})+'</div></div>'}).join('')+'</div>'}
+VS.shot({variantes:[{nombre:'steep-tilt-glide',etiqueta:'',dur:5,quieto:2.2,
+ html:'<div class="sc"><div class="rig">'+strip('gh g1')+strip('gh g2')+strip('m')+'</div></div>',
+ init:function(f){return {m:VS.$('.strip.m',f),g:[VS.$('.g1',f),VS.$('.g2',f)],sc:VS.$('.sc',f),it:VS.$$('.strip.m .ui-main>*',f)}},
+ render:function(t,c){
+  var p=VS.ease.inOutSine(VS.prog(t,0,4.6)), x=VS.lerp(900,-2900,p);
+  var v=Math.sin(Math.PI*VS.prog(t,0,4.6));                        // velocidad relativa para la estela
+  c.m.style.transform='translate3d('+x+'px,0,0)';
+  c.g[0].style.transform='translate3d('+(x+60*v)+'px,0,0)';c.g[1].style.transform='translate3d('+(x+120*v)+'px,0,0)';
+  c.g[0].style.opacity=c.g[1].style.opacity=.2*v;
+  c.m.style.filter='brightness('+VS.lerp(.25,1,VS.ease.outC(VS.prog(t,0,1.4)))+')';
+  c.it.forEach(function(el,i){var d=VS.ease.outBack(VS.prog(t,.2+i*.07,.8+i*.07));el.style.transform='translateY('+((1-d)*-40)+'px)';el.style.opacity=VS.clamp(d*1.5)});
+  c.sc.style.opacity=VS.fade(t,5,.3);
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>

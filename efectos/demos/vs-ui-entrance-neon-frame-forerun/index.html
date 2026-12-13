@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-slug="vs-ui-entrance-neon-frame-forerun">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Efectos Rednet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/vs.css">
+<!-- Demo Video / Motion: imita el shot "neon-frame-forerun" de video-shotcraft (Apache-2.0).
+     Código propio de Rednet, hecho desde cero; en producción el shot se genera con el skill (Remotion). -->
+<style>
+.sc{background:#0b0a12;perspective:1300px;font-family:Geist,sans-serif}
+.bg i{position:absolute;width:2px;border-radius:2px;background:#ff3cac;box-shadow:0 0 12px #ff3cac;opacity:.35}
+.pl{position:absolute;left:190px;top:90px;width:900px;height:540px;transform:rotateY(-24deg) rotateX(8deg);transform-style:preserve-3d}
+.pg{position:absolute;inset:0;border-radius:12px;background:#f4f1eb;overflow:hidden}
+.pc{position:absolute;border-radius:12px;background:#fff;box-shadow:0 0 0 rgba(0,0,0,0)}
+.ov{position:absolute;inset:0;background:#0b0a12}
+svg.fr{position:absolute;left:-10px;top:-10px;width:920px;height:560px;overflow:visible}
+</style>
+</head>
+<body>
+<script src="../../assets/vs.js"></script>
+<script>
+// shot: neon-frame-forerun
+/*META {"nombre":"Marco de neón que se adelanta","resumen":"Un marco de neón en fuerte perspectiva se dibuja desde el borde izquierdo por sus dos extremos a la vez; dentro, la página pasa de oscura a encendida y sus piezas bajan desde el aire con una sombra suave que se achica hasta calzar justo cuando la página termina de iluminarse.","usar":"Presentar una página con un toque futurista o de evento.","enVideo":"Entrada de interfaz vistosa para lanzamientos o tecnología.","etiquetas":["entrada","neon","marco","perspectiva","3d","pagina"]} META*/
+
+var bg='';for(var i=0;i<14;i++)bg+='<i style="left:'+(40+i*92)+'px;top:'+(VS.rnd(i)*500|0)+'px;height:'+(60+VS.rnd(i+3)*140|0)+'px"></i>';
+var PC=[[40,40,820,60,'#17161a'],[40,130,500,180,'#ff5a3c'],[560,130,300,180,'#fff'],[40,330,260,170,'#fff'],[320,330,260,170,'#fff'],[600,330,260,170,'#fff']],pc='';
+PC.forEach(function(p){pc+='<div class="pc" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+p[2]+'px;height:'+p[3]+'px;background:'+p[4]+'"></div>'});
+var h='<div class="sc"><div class="bg">'+bg+'</div><div class="pl"><div class="pg">'+pc+'<div class="ov" id="ov"></div></div>'
+ +'<svg class="fr" viewBox="0 0 920 560"><path id="a" d="M10 280 L10 10 L910 10 L910 280" fill="none" stroke="#2ef2ff" stroke-width="5" style="filter:drop-shadow(0 0 8px #2ef2ff)"/><path id="b" d="M10 280 L10 550 L910 550 L910 280" fill="none" stroke="#2ef2ff" stroke-width="5" style="filter:drop-shadow(0 0 8px #2ef2ff)"/></svg></div></div>';
+VS.shot({variantes:[{nombre:'neon-frame-forerun',etiqueta:'',dur:4.5,quieto:3.6,html:h,
+ init:function(f){var c={a:VS.$('#a',f),b:VS.$('#b',f),ov:VS.$('#ov',f),pc:VS.$$('.pc',f)};c.L=c.a.getTotalLength();return c},
+ render:function(t,c){
+  var d=VS.ease.inOutC(VS.prog(t,.1,1.1));[c.a,c.b].forEach(function(p){p.style.strokeDasharray=c.L;p.style.strokeDashoffset=c.L*(1-d)});
+  var lit=VS.ease.inOutSine(VS.prog(t,.9,2.4));c.ov.style.opacity=1-lit;
+  c.pc.forEach(function(el,i){var p=VS.ease.outC(VS.prog(t,1+i*.15,2.2+i*.1));
+   el.style.transform='translateZ('+(220*(1-p))+'px)';el.style.boxShadow='0 '+(40*(1-p)+2)+'px '+(50*(1-p)+4)+'px rgba(0,0,0,'+(.25*(1-p)+.06)+')';el.style.opacity=VS.prog(t,1+i*.15,1.3+i*.15)});
+ }}]});
+</script>
+<script src="../../assets/catalogo.js"></script>
+<script src="../../assets/demo.js"></script>
+</body>
+</html>
