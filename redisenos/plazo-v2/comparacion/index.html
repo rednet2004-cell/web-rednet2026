@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Plazo: v1 vs v2</title>
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-variable.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}
+body{margin:0;background:#F3F2EC;color:#14202B;font:400 1.05rem/1.6 Archivo,system-ui,sans-serif;padding:clamp(2rem,6vw,4rem) clamp(1.25rem,5vw,4rem)}
+main{max-width:76rem;margin:0 auto}h1,h2{font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.05}h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:0 0 1rem}h2{margin-top:2.6rem}
+a{color:#B3261E}li{max-width:70ch;margin:.3rem 0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;margin-top:1.2rem}.par figure{margin:0}.par figcaption{font-weight:650;margin-bottom:.5rem}
+.par img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px #D5D9D4}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.live iframe{width:100%;height:80vh;border:1px solid #D5D9D4;border-radius:10px;background:#fff}
+@media(max-width:800px){.par,.live{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Plazo: v1 contra v2</h1>
+<p>Misma landing, mismo contenido, cifras, precios, fotos y video. v1 es el flujo actual de rediseño; v2 aplica la auditoría de la skill <em>redesign-existing-projects</em> y suma 3 efectos del catálogo. <a href="../">Abrir v2</a> · <a href="../../plazo/">Abrir v1</a></p>
+<h2>En vivo</h2>
+<div class="live"><iframe src="../../plazo/" title="Plazo v1"></iframe><iframe src="../" title="Plazo v2"></iframe></div>
+<h2>Página completa</h2>
+<div class="par"><figure><figcaption>v1</figcaption><img src="v1.webp" alt="Plazo v1, página completa" loading="lazy"></figure><figure><figcaption>v2</figcaption><img src="v2.webp" alt="Plazo v2, página completa" loading="lazy"></figure></div>
+<h2>Qué cambia en v2</h2>
+<p><strong>Auditoría (redesign-existing-projects):</strong></p><ul>
+<li>"Cómo funciona" pasa de bloque oscuro a un tono más oscuro del mismo papel: la skill marca como error un salto a oscuro en medio de una página clara.</li>
+<li>Preguntas frecuentes: el acordeón se reemplaza por una lista abierta en dos columnas, escalonada.</li>
+<li>Planes: el plan Pyme se destaca por color y sombra roja tintada, ya no por ser una "torre" más alta.</li>
+<li>Textura de grano sutil, sombras tintadas al tono del fondo y estados hover con elevación.</li>
+<li>Cierre: pasa del rojo plano a un fondo oscuro con aurora; el rojo queda solo en el botón.</li>
+<li>Arreglo: el timbre PAGADA ya no desborda en pantallas de 390 px.</li></ul>
+<p><strong>Efectos del catálogo (<a href="../../../efectos/">efectos/</a>):</strong></p><ul>
+<li><strong>gsap-texto-pintado:</strong> el titular "El problema no es vender. Es cobrar." se pinta palabra por palabra con el scroll (sin fijar la sección).</li>
+<li><strong>borde-luz:</strong> borde que se ilumina en rojo donde pasa el cursor, en tarjetas de funciones, pasos y planes (solo con mouse).</li>
+<li><strong>codrops-ambient · Aurora:</strong> versión adaptada y propia en el cierre, con haces rojo y ámbar. Idea original de Sean Free (Codrops); licencia de uso adaptado, sin copiar su librería.</li></ul>
+<p>Todo respeta prefers-reduced-motion. Mismo contenido que v1: sin testimonios ni cifras nuevas.</p>
+</main></body></html>

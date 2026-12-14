@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plazo v2 · Cobranza automática de facturas para pymes en Chile</title>
+<meta name="description" content="Conecta tu cuenta del SII y Plazo sigue cada factura, recuerda a tu cliente por WhatsApp y correo, calcula intereses por atraso y proyecta tu caja a ocho semanas. 14 días gratis.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F2EC">
+<link rel="preload" href="fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/taller.webp" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F3F2EC'/%3E%3Crect x='10' y='20' width='44' height='24' fill='none' stroke='%23B3261E' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grano" aria-hidden="true"></div>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="Plazo, inicio"><span class="marca__sello" aria-hidden="true"></span>Plazo</a>
+  <nav class="cab__nav" aria-label="Principal">
+    <a href="#como">Cómo funciona</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#precios">Precios</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn btn--tinta cab__cta" href="#probar">Probar 14 días gratis</a>
+</header>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero__texto">
+    <h1>Te deben plata.<br><em>Plazo la cobra por ti.</em></h1>
+    <p class="hero__bajada">Conecta tu cuenta del SII y Plazo sigue cada factura que emites, le recuerda a tu cliente por WhatsApp y correo antes y después del vencimiento, y te muestra cuánta caja vas a tener las próximas semanas.</p>
+    <div class="hero__acciones">
+      <a class="btn btn--rojo" href="#probar">Probar 14 días gratis</a>
+      <a class="enlace" href="#calculadora">Calcula tu plata atrapada <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="nota">Sin tarjeta para empezar. Funciona con la facturación electrónica gratuita del SII o tu software actual.</p>
+  </div>
+
+  <div class="hero__visual">
+    <figure class="foto-hero">
+      <img src="img/taller.webp" width="1376" height="768" alt="Dueña de un taller de carpintería revisando una factura en su notebook" fetchpriority="high">
+    </figure>
+    <figure class="factura" aria-label="Ejemplo de una factura seguida por Plazo">
+      <header class="factura__cab">
+        <div class="factura__emisor">
+          <strong>Tu Empresa SpA</strong>
+          <span>Cliente: Distribuidora Los Aromos SpA</span>
+          <span>Recepción conforme: 2 de septiembre</span>
+        </div>
+        <div class="sello-sii"><span>R.U.T.: 77.XXX.XXX-X</span><span>FACTURA ELECTRÓNICA</span><span>N° 004812</span></div>
+      </header>
+      <div class="factura__total"><span>Total</span><b class="mono">$2.380.000</b></div>
+      <ol class="linea" data-linea>
+        <li><time class="mono">2 sep</time><span>Emitida y recibida por el cliente</span><i>Día 0</i></li>
+        <li><time class="mono">27 sep</time><span>Recordatorio amable por WhatsApp</span><i>Automático</i></li>
+        <li class="venc"><time class="mono">2 oct</time><span>Se cumplen los 30 días legales</span><i>Vencida</i></li>
+        <li><time class="mono">5 oct</time><span>Aviso firme con intereses por atraso calculados</span><i>Automático</i></li>
+        <li class="pago"><time class="mono">7 oct</time><span>Pagada por transferencia</span><i>Pagada</i></li>
+      </ol>
+      <div class="timbre" aria-hidden="true">PAGADA</div>
+    </figure>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema" aria-labelledby="t-problema">
+  <div class="cont">
+    <h2 id="t-problema" class="titulo-xl" data-pinta>El problema no es vender.<br>Es cobrar.</h2>
+    <div class="cifras">
+      <article class="cifra">
+        <b class="cifra__n" data-n="1" data-fmt="uno">1 de cada 2</b>
+        <p>facturas de pymes se paga después de los 30 días que fija la ley. En las pymes más chicas la espera promedio llega a 40 días.</p>
+        <a href="https://www.revistaeconomia.com/el-dilema-de-la-caja-en-las-pymes-el-50-de-las-facturas-se-paga-a-mas-de-30-dias-pese-a-leve-mejora-en-los-plazos/" rel="noopener">Estudio Xepelin, julio 2026</a>
+      </article>
+      <article class="cifra">
+        <b class="cifra__n" data-n="44" data-suf=" días">44 días</b>
+        <p>es el plazo promedio de pago entre julio de 2025 y junio de 2026: 14 días más de lo que permite la Ley de Pago a 30 Días.</p>
+        <a href="https://www.ex-ante.cl/?p=370583" rel="noopener">Ranking de Pagadores, Bolsa de Productos</a>
+      </article>
+      <article class="cifra">
+        <b class="cifra__n" data-n="74" data-suf="%">74%</b>
+        <p>de las pymes está poniendo plata de su propio bolsillo para sostener la operación.</p>
+        <a href="https://www.emol.com/noticias/Economia/2026/08/20/1209046/estudio-pymes-ventas.html" rel="noopener">Termómetro Pyme PROPYME, agosto 2026</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calc" id="calculadora" aria-labelledby="t-calc">
+  <div class="cont calc__grid">
+    <div class="calc__intro">
+      <h2 id="t-calc" class="titulo-l">¿Cuánta plata tienes atrapada en facturas?</h2>
+      <p>Mueve los controles con los números de tu empresa. El cálculo es simple: lo que vendes en un mes, por los días que tardan en pagarte.</p>
+    </div>
+    <form class="calc__panel" onsubmit="return false" aria-label="Calculadora de plata atrapada">
+      <div class="calc__controles">
+        <div class="ctl">
+          <div class="ctl__fila"><label for="ventas">Facturación mensual</label><output id="ventasO" class="mono" for="ventas">$30.000.000</output></div>
+          <input id="ventas" type="range" min="2000000" max="150000000" step="1000000" value="30000000">
+        </div>
+        <div class="ctl">
+          <div class="ctl__fila"><label for="dias">Días promedio que tardan en pagarte</label><output id="diasO" class="mono" for="dias">44 días</output></div>
+          <input id="dias" type="range" min="15" max="120" step="1" value="44">
+        </div>
+        <p class="calc__ayuda">Si no sabes tus días promedio, el último ranking de la Bolsa de Productos da 44 días para las pymes.</p>
+      </div>
+      <div class="calc__resultado" aria-live="polite">
+        <span class="calc__rotulo">Tienes por cobrar en todo momento</span>
+        <b id="porCobrar" class="calc__monto mono">$44.000.000</b>
+        <p id="exceso" class="calc__exceso"></p>
+        <p class="calc__diez">Cada 10 días que acortes tu cobranza liberan <b id="liberan" class="mono"></b> de caja, sin pedir un crédito.</p>
+        <div class="barra" aria-hidden="true"><i id="barraLegal"></i><i id="barraExceso"></i></div>
+        <div class="barra__leyenda" aria-hidden="true"><span>Dentro de los 30 días</span><span>Retraso</span></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video" id="video" aria-labelledby="t-video">
+  <div class="cont">
+    <div class="video__cab">
+      <h2 id="t-video" class="titulo-l">Plazo en menos de un minuto</h2>
+      <p>De la factura que nadie paga al lunes en que sabes cuánta caja vas a tener.</p>
+    </div>
+    <div class="video__marco">
+      <video controls preload="none" poster="img/video-poster.webp" playsinline>
+        <source src="video/plazo-explicativo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <details class="transcripcion">
+      <summary>Leer el texto del video</summary>
+      <ol>
+        <li>Vendiste. Facturaste. Y ahora toca perseguir el pago.</li>
+        <li>La ley dice 30 días. 1 de cada 2 facturas de pymes se paga después de ese plazo (Estudio Xepelin, julio 2026).</li>
+        <li>Conecta el SII. Plazo sigue cada factura que emites.</li>
+        <li>Le recuerda a tu cliente por WhatsApp y correo, con el nombre de tu empresa.</li>
+        <li>Y te avisa cuando te pagan.</li>
+        <li>Cada lunes sabes cuánta caja vas a tener las próximas ocho semanas.</li>
+        <li>Plazo. Te deben plata, Plazo la cobra por ti. Probar 14 días gratis.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="pasos" id="como" aria-labelledby="t-pasos">
+  <div class="cont pasos__grid">
+    <div class="pasos__fijo">
+      <h2 id="t-pasos" class="titulo-l">Listo en una tarde</h2>
+      <p class="pasos__sub">Tres pasos y dejas de perseguir pagos a mano.</p>
+      <div class="riel" aria-hidden="true"><i data-riel></i></div>
+    </div>
+    <ol class="pasos__lista">
+      <li class="paso" data-spot>
+        <span class="paso__n mono" aria-hidden="true">1</span>
+        <h3>Conecta el SII</h3>
+        <p>Plazo lee tus facturas emitidas desde el Registro de Compras y Ventas y sabe cuáles tienen recepción conforme, porque desde ahí corren los 30 días.</p>
+        <div class="mini mini--sii" aria-hidden="true"><span>Registro de Compras y Ventas</span><b class="mono">Factura N° 004812</b><em>Recepción conforme · 2 sep · corren los 30 días</em></div>
+      </li>
+      <li class="paso" data-spot>
+        <span class="paso__n mono" aria-hidden="true">2</span>
+        <h3>Elige cómo cobrar</h3>
+        <p>Define el tono para cada cliente, amable o firme, y cuándo se envía cada mensaje. Los avisos salen con el nombre de tu empresa, no el nuestro.</p>
+        <div class="mini mini--tono" aria-hidden="true"><span class="on">Amable</span><span>Firme</span></div>
+      </li>
+      <li class="paso" data-spot>
+        <span class="paso__n mono" aria-hidden="true">3</span>
+        <h3>Plazo cobra y te avisa</h3>
+        <p>Recibes un resumen cada lunes: qué entró, qué venció, quién paga tarde y cuánta caja proyectas para las próximas ocho semanas.</p>
+        <div class="mini mini--semana" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:72%"></i><i style="--h:92%"></i></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- FUNCIONES -->
+<section class="funciones" id="funciones" aria-labelledby="t-func">
+  <div class="cont">
+    <h2 id="t-func" class="titulo-l">Todo lo que hoy haces en una planilla y a mano</h2>
+    <div class="bento">
+      <article data-spot class="b b--foto">
+        <img src="img/oficina.webp" width="1376" height="768" alt="Contador de una pyme respondiendo desde su celular, con una factura en la bandeja del escritorio" loading="lazy">
+        <div class="b__txt"><h3>Tu cliente recibe el recordatorio con el nombre de tu empresa y la factura adjunta.</h3></div>
+      </article>
+      <article data-spot class="b b--oscuro">
+        <h3>Recordatorios por WhatsApp y correo</h3>
+        <p>Con el PDF de la factura y tus datos de transferencia en cada mensaje.</p>
+        <div class="burbuja" aria-hidden="true"><span>Hola, te recordamos la factura N° 004812 por $2.380.000. Adjuntamos el PDF y los datos de transferencia.</span><i class="mono">09:12 ✓✓</i></div>
+      </article>
+      <article data-spot class="b">
+        <h3>Intereses por atraso calculados</h3>
+        <p>Plazo calcula lo que la Ley 21.131 te permite cobrar por cada día de atraso y lo incluye en el aviso firme.</p>
+      </article>
+      <article data-spot class="b b--rojo">
+        <h3>Proyección de caja a ocho semanas</h3>
+        <p>Basada en cómo te ha pagado cada cliente, no en la fecha que dice la factura.</p>
+      </article>
+      <article data-spot class="b b--ancho">
+        <h3>Ranking de quién te paga tarde</h3>
+        <p>Para decidir a quién pedirle abono, a quién cambiarle condiciones y cuándo anticipar una factura con factoring.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="precios" id="precios" aria-labelledby="t-precios">
+  <div class="cont">
+    <div class="precios__cab">
+      <h2 id="t-precios" class="titulo-l">Un plan mensual, sin permanencia</h2>
+      <p>Todos los planes parten con 14 días gratis. Precios en pesos, más IVA, con factura.</p>
+    </div>
+    <div class="planes">
+      <article data-spot class="plan">
+        <h3>Inicio</h3>
+        <p class="plan__precio"><b class="mono">$19.990</b><span>+ IVA al mes</span></p>
+        <ul><li>Hasta 40 facturas al mes</li><li>Recordatorios por correo y WhatsApp</li><li>Un usuario</li></ul>
+        <a class="btn btn--linea" href="#probar">Probar 14 días gratis</a>
+      </article>
+      <article data-spot class="plan plan--top">
+        <p class="plan__tag">El más elegido</p>
+        <h3>Pyme</h3>
+        <p class="plan__precio"><b class="mono">$44.990</b><span>+ IVA al mes</span></p>
+        <ul><li>Hasta 200 facturas al mes</li><li>Intereses por atraso y aviso firme</li><li>Proyección de caja a ocho semanas</li><li>Tres usuarios, incluido tu contador</li></ul>
+        <a class="btn btn--rojo" href="#probar">Probar 14 días gratis</a>
+      </article>
+      <article data-spot class="plan">
+        <h3>Equipo</h3>
+        <p class="plan__precio"><b class="mono">$89.990</b><span>+ IVA al mes</span></p>
+        <ul><li>Facturas sin límite</li><li>Varias empresas con distinto RUT</li><li>Ranking de clientes y reportes</li><li>Diez usuarios</li></ul>
+        <a class="btn btn--linea" href="#probar">Probar 14 días gratis</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="cont faq__grid">
+    <h2 id="t-faq" class="titulo-l">Preguntas frecuentes</h2>
+    <div class="faq__lista" data-spot-grupo>
+      <div class="qa"><h3>¿Plazo emite o modifica mis facturas?</h3><p>No. Solo lee las facturas que ya emitiste. Sigues facturando como siempre, en el portal del SII o en tu software.</p></div>
+      <div class="qa"><h3>¿Mis clientes van a saber que uso Plazo?</h3><p>Los mensajes salen con el nombre de tu empresa, desde tu WhatsApp Business o tu correo. Para tu cliente, eres tú recordándole una factura.</p></div>
+      <div class="qa"><h3>¿Qué pasa con las facturas sin recepción conforme?</h3><p>Plazo te las muestra aparte, porque los 30 días se cuentan desde la recepción conforme. Resolverlas a tiempo es parte de cobrar a tiempo.</p></div>
+      <div class="qa"><h3>¿Puedo cancelar cuando quiera?</h3><p>Sí. El plan es mensual, sin permanencia y sin costo de salida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre" id="probar" aria-labelledby="t-cierre">
+  <canvas class="aurora" id="aurora" aria-hidden="true"></canvas>
+  <div class="cont">
+    <h2 id="t-cierre">Deja de perseguir pagos<br>a las once de la noche.</h2>
+    <form class="cierre__form" id="formProbar">
+      <label class="sr" for="correo">Tu correo</label>
+      <input id="correo" type="email" required placeholder="tu@empresa.cl" autocomplete="email">
+      <button class="btn btn--rojo" type="submit">Probar 14 días gratis</button>
+    </form>
+    <p class="cierre__ok" id="okProbar" role="status" hidden>Maqueta de rediseño: el formulario aún no está conectado. Aquí iría el alta de la prueba.</p>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="cont pie__fila">
+    <a class="marca marca--pie" href="#inicio"><span class="marca__sello" aria-hidden="true"></span>Plazo</a>
+    <p>© 2026 Plazo, Santiago de Chile</p>
+    <p>Hecho para pymes que facturan con el SII</p>
+  </div>
+</footer>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="efectos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
