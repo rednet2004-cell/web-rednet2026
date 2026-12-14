@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Informe de rediseño · Plazo</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-variable.woff2) format("woff2");font-weight:300 900;font-stretch:62% 125%;font-display:swap}
+body{margin:0;background:#F3F2EC;color:#14202B;font:400 1.05rem/1.6 Archivo,system-ui,sans-serif;padding:clamp(2rem,6vw,5rem) clamp(1.25rem,5vw,4rem)}
+main{max-width:72rem;margin:0 auto}
+h1,h2{font-weight:800;font-stretch:115%;letter-spacing:-.03em;line-height:1.05;margin:0 0 1rem}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)}h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-top:3rem}
+p,li{max-width:68ch}a{color:#B3261E}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;margin-top:1.2rem}
+.par figure{margin:0}.par figcaption{font-weight:650;margin-bottom:.5rem}
+.par img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px #D5D9D4;max-height:85vh;object-fit:cover;object-position:top}
+.cta{display:inline-block;margin-top:1rem;padding:.9rem 1.5rem;border-radius:6px;background:#B3261E;color:#fff;text-decoration:none;font-weight:650}
+@media(max-width:700px){.par{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Plazo: antes y después</h1>
+<p>Rediseño de la landing de Plazo (cobranza automática para pymes), hecho de cero a partir del HTML entregado. Se conservó todo el texto, las cifras con sus fuentes, los precios, las fotos y el video. Preparado por Rednet, diciembre 2026.</p>
+<a class="cta" href="./">Ver la propuesta en vivo</a>
+
+<h2>Escritorio</h2>
+<div class="par">
+<figure><figcaption>Antes</figcaption><img src="antes/antes-desktop.webp" alt="Landing original de Plazo en escritorio" loading="lazy"></figure>
+<figure><figcaption>Después</figcaption><img src="despues/despues-desktop.webp" alt="Propuesta de rediseño en escritorio" loading="lazy"></figure>
+</div>
+
+<h2>Qué cambió</h2>
+<ul>
+<li><strong>Marca conservada:</strong> sello rojo de factura, tinta azul oscuro, papel claro y Archivo expandida. Se suma JetBrains Mono para cifras y montos.</li>
+<li><strong>Hero:</strong> titular partido en dos tonos y la factura de ejemplo montada sobre la foto, con línea de tiempo que se arma sola y un timbre PAGADA al final.</li>
+<li><strong>Cifras:</strong> lista editorial gigante en vez de tres filas pequeñas; las dos cifras numéricas cuentan al llegar.</li>
+<li><strong>Calculadora:</strong> misma fórmula, ahora con barra que separa plata dentro del plazo legal y plata atrasada.</li>
+<li><strong>Cómo funciona:</strong> sección oscura con título fijo y tres tarjetas con mini-ilustraciones; la bajada "Tres pasos y dejas de perseguir pagos a mano" es texto nuevo.</li>
+<li><strong>Funciones:</strong> bento con las dos fotos y un mensaje de WhatsApp de ejemplo.</li>
+<li><strong>Planes y preguntas:</strong> plan Pyme destacado, preguntas en acordeón.</li>
+<li><strong>Accesibilidad:</strong> sin autoplay, transcripción del video, foco visible, <code>prefers-reduced-motion</code> respetado, sin scroll horizontal en celular.</li>
+</ul>
+
+<h2>Pendiente</h2>
+<ul>
+<li>Las páginas "Cómo se conecta", "Tonos de cobro", "Resumen semanal", "Funciones" y "Prueba" del original no venían en el archivo: los botones de prueba llevan al cierre, que tiene un formulario de maqueta sin conexión.</li>
+<li>Falta definir a dónde va el alta real de la prueba y el dominio final.</li>
+</ul>
+</main></body></html>
