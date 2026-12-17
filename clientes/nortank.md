@@ -1,2 +1,2 @@
 # Nortank SpA (www.nortank.cl)
-Ingeniería, instalaciones de combustibles y permisología SEC, Antofagasta. Rediseño demo v1 en redisenos/nortank/. Contenido en redisenos/nortank/fuente/contenido.md. Sitio original con anti-bot: sin fotos/logo extraídos. Contacto: hrivera@nortank.cl, WhatsApp +56 9 4490 0097.
+Ingeniería, instalaciones de combustibles y permisología SEC, Antofagasta. Rediseño v1.0 (2026-12-17) en redisenos/nortank/, hecho desde el index completo del sitio original (zip de Benito) con sus fotos reales y logo. Arquetipo: industrial claro/oscuro, Oswald, azul logo + ámbar. Contacto: hrivera@nortank.cl, WhatsApp +56 9 4490 0097. Pendientes: hero mp4, reel 9:16, detalle de estanques, clientes/faenas.

@@ -1,12 +1,8 @@
-# Nortank SpA: contenido extraído (2026-12-16)
-Fuente: nortank.cl (index, nuestra-empresa, servicios, profesionales, contacto) leído con Exa; el sitio tiene un desafío anti-bot, por eso NO se pudieron bajar fotos ni logo. Pendiente: logo y fotos reales.
-Título: Nortank SpA - Ingeniería, Proyectos Eléctricos, Instalaciones de Combustibles y asesorías en Prevención de Riesgos y Medio Ambiente.
-Empresa de ingeniería con experiencia en proyectos eléctricos, instalaciones de combustibles y asesorías en prevención de riesgos y medio ambiente. Asesoría técnica y legal, integral en terreno, soluciones rentables de diseño y operación. Normalización de plantas industriales de proceso y generación de energía; todas las gestiones ante organismos fiscalizadores. Lenguaje técnico y jurídico.
-Líneas: Instalaciones de combustibles, Obras de ingeniería, Fabricación de tanques, Maquinarias y equipos.
-Permisología (MR): inscripciones y regularizaciones de plantas industriales, centrales eléctricas, subestaciones y líneas de transmisión, estaciones de servicio, instalaciones de gas, instalaciones de combustibles líquidos, permisos sectoriales.
-Arriendo y venta: instalaciones de combustibles de consumo propio inscritas en SEC; estanques de combustibles líquidos con certificación según normativa SEC. Gestión de permisos para instalaciones fijas y equipos de transporte.
-Trámites SEC (LinkedIn): TC4A, TE1, TE2, TE3, TC9A, TC9B, TC10A; recursos, formulaciones de cargo, oficios, líneas de transmisión; auditorías D.S. 160.
-Equipo: Lic. Gestión Ambiental; Ing. Prevención de Riesgos y Medio Ambiente; Magíster Medio Ambiente y Desarrollo Sustentable; Ing. Civil en Geomática; Ing. Eléctrico; Abogada; Dibujante de Ingeniería.
-Actividades económicas: Servicios de ingeniería N.C.P. (742141); Alquiler de maquinarias y equipos N.C.P. (712900).
-Contacto: Sierra Nevada #12988, Antofagasta. WhatsApp +56 9 4490 0097. hrivera@nortank.cl. Administrador: Héctor Rivera Quiñones (desde 2016).
-Marca: verde del sitio original ~#267A48.
+# Nortank SpA: contenido extraído (2026-12-17)
+Fuente: nortank.zip (copia completa del sitio original que subió Benito; el sitio en vivo tiene anti-bot). Plantilla original "Solana" con slider de 5 fotos.
+Páginas: index, nuestra-empresa, servicios, profesionales, contacto. Textos usados sin cambios en index.html.
+Fotos reales usadas (de images/sliders/slider-1 y images/content/port-2-*): estanques SEC, estación de combustible, planta minera, equipo con estanque; ingeniero en terreno (img-ingenieros), planos (img-prof), central (about.jpg, stock). Retrato de Héctor Rivera Quiñones (Gerente) de img-conatcto.jpg. Logo: logo-retina.png (azul/grafito). Fuente Oswald del sitio original.
+Datos: Sierra Nevada #12988 Antofagasta; WhatsApp +56 9 4490 0097; hrivera@nortank.cl. Actividades: 742141 y 712900.
+Formulario: abre WhatsApp con el mensaje (el send.php original requiere PHP).
+Pendientes: hero mp4 y reel (no hechos), texto de "Arriendo y venta" con modelos/capacidades, clientes/faenas, dirección (directorios dicen El Olivo).
+Banners con texto horneado del original (SERVICIOS, NUESTRO EQUIPO, ARRIENDO Y VENTAS) no se usaron.
