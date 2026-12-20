@@ -57,7 +57,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
           <label>Horario de tarde
             <span class="tramo"><input type="number" id="t2a" min="0" max="24" step="0.5" value="15" aria-label="Desde"> a <input type="number" id="t2b" min="0" max="24" step="0.5" value="17" aria-label="Hasta"></span></label>
           <label>Días de atención por semana <input type="number" id="dias" min="1" max="7" step="1" value="5"></label>
-          <label>Costo mensual de la persona que responde <span class="u">(sueldo + cargas, CLP)</span><input type="number" id="costo" min="0" step="10000" value="900000"></label>
+          <label><span class="lt">Costo por mes de la persona <small>(sueldo + cargas, CLP)</small></span><input type="number" id="costo" min="0" step="10000" value="900000"></label>
         </div>
         <p class="hint" id="hAt"></p>
       </fieldset>
@@ -74,10 +74,10 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
         <legend>Consultas que hoy se pierden</legend>
         <label class="chk"><input type="checkbox" id="incIng"> Incluir trámites recuperados</label>
         <div class="row ing" id="ingBox" hidden>
-          <label>% de consultas sin respuesta o respondidas tarde <input type="number" id="perd" min="0" max="100" step="1" value="20"></label>
+          <label>% sin respuesta o respondidas tarde <input type="number" id="perd" min="0" max="100" step="1" value="20"></label>
           <label>% de esas que el asistente recupera <input type="number" id="recu" min="0" max="100" step="5" value="60"></label>
           <label>% que termina en un trámite <input type="number" id="conv" min="0" max="100" step="1" value="25"></label>
-          <label>Ingreso promedio por trámite <span class="u">(CLP)</span><input type="number" id="ticket" min="0" step="1000" value="25000"></label>
+          <label><span class="lt">Ingreso promedio por trámite <small>(CLP)</small></span><input type="number" id="ticket" min="0" step="1000" value="25000"></label>
         </div>
         <p class="hint" id="hIng">Escenario conservador: solo se cuenta el tiempo liberado.</p>
       </fieldset>
@@ -193,8 +193,8 @@ function draw(){
   const small=W<420,pl=small?8:56,pr=12,pt=14,pb=26;
   const x=m=>pl+(W-pl-pr)*m/M, y=v=>pt+(H-pt-pb)*(1-v/max);
   let s='';
-  for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#34343a"/>`;if(!small)s+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#9a9aa0">${v>=1e6?N1.format(v/1e6)+' M':N0.format(v/1e3)+' mil'}</text>`}
-  for(const m of [0,12,24,36])s+=`<text x="${x(m)}" y="${H-8}" text-anchor="${m===0?'start':m===36?'end':'middle'}" font-size="11" fill="#9a9aa0">${m===0?'Inicio':'Año '+m/12}</text>`;
+  for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#34343a"/>`;if(!small)s+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#e6e6e6">${v>=1e6?N1.format(v/1e6)+' M':N0.format(v/1e3)+' mil'}</text>`}
+  for(const m of [0,12,24,36])s+=`<text x="${x(m)}" y="${H-8}" text-anchor="${m===0?'start':m===36?'end':'middle'}" font-size="11" fill="#e6e6e6">${m===0?'Inicio':'Año '+m/12}</text>`;
   // inversión en escalones
   let p=`M${x(0)},${y(inv[0])}`;
   for(let m=1;m<=M;m++){if(inv[m]!==inv[m-1])p+=`L${x(m)},${y(inv[m-1])}`;p+=`L${x(m)},${y(inv[m])}`}
@@ -202,7 +202,7 @@ function draw(){
   s+=`<path d="${vp}L${x(M)},${y(0)}L${x(0)},${y(0)}Z" fill="#C00000" opacity=".22"/>`;
   s+=`<path d="${p}" fill="none" stroke="#8e8e95" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   s+=`<path d="${vp}" fill="none" stroke="#ff2a3d" stroke-width="3"/>`;
-  if(isFinite(d.pay)&&d.pay<=12){const bx=x(d.pay),by=y(SETUP);s+=`<line x1="${bx}" x2="${bx}" y1="${pt}" y2="${H-pb}" stroke="#ff2a3d" stroke-dasharray="3 4"/><circle cx="${bx}" cy="${by}" r="5.5" fill="#1c1c1f" stroke="#ff2a3d" stroke-width="2.5"/><text x="${Math.min(bx+8,W-pr-120)}" y="${pt+12}" font-size="12" font-weight="600" fill="#ff2a3d">Inversión recuperada</text>`}
+  if(isFinite(d.pay)&&d.pay<=12){const bx=x(d.pay),by=y(SETUP);s+=`<line x1="${bx}" x2="${bx}" y1="${pt}" y2="${H-pb}" stroke="#ff2a3d" stroke-dasharray="3 4"/><circle cx="${bx}" cy="${by}" r="5.5" fill="#1c1c1f" stroke="#ff2a3d" stroke-width="2.5"/><text x="${Math.min(bx+8,W-pr-120)}" y="${pt+12}" font-size="12" font-weight="600" fill="#ffffff">Inversión recuperada</text>`}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
@@ -243,6 +243,8 @@ input[type=number]:hover{border-color:#55555c}
 .lg,.foot{color:var(--mut)}
 input:focus-visible,button:focus-visible{outline-color:var(--red-hi)}
 .chk input{accent-color:var(--red)}
+.row{align-items:end}
+label .lt small{font-size:12px;color:#8e8e95;white-space:nowrap}
 </style>
 </body>
 </html>
