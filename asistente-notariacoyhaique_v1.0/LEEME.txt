@@ -1,4 +1,4 @@
 Demo Notaría de Coyhaique con asistente virtual 24x7 (Rednet) - v1.0
 Base: asistente-notarias v4.0. Súbase tal cual a tu servidor.
 Necesita /comun/demo.css, /comun/demo.js en la raíz del dominio y config.js (URL del webhook n8n) en esta carpeta; no vienen incluidos.
-Textos y requisitos tomados de notariacoyhaique.cl (2024). noindex activado. Sin analítica ni cookies.
+Textos, logo y foto tomados de notariacoyhaique.cl. noindex activado. Sin analítica ni cookies.
