@@ -1,0 +1,113 @@
+id,nombre_es,nombre_en,grupo,subgrupo,musculos,nivel,equipo,progresion_anterior,progresion_siguiente,n_videos
+wall-pushup,Flexión en pared,Wall push-up,empuje,flexiones,pecho; tríceps; hombro,1,pared,,incline-pushup; knee-pushup,8
+incline-pushup,Flexión inclinada,Incline push-up,empuje,flexiones,pecho; tríceps; hombro,1,banco/silla,wall-pushup,pushup,8
+knee-pushup,Flexión de rodillas,Knee push-up,empuje,flexiones,pecho; tríceps; hombro,1,ninguno,wall-pushup,,8
+pushup,Flexión de brazos,Push-up,empuje,flexiones,pecho; tríceps; hombro; core,2,ninguno,incline-pushup,wide-pushup; diamond-pushup; decline-pushup; explosive-pushup; pseudo-planche-pushup; pike-pushup; burpee,7
+wide-pushup,Flexión abierta,Wide push-up,empuje,flexiones,pecho; hombro,2,ninguno,pushup,archer-pushup,7
+diamond-pushup,Flexión diamante,Diamond push-up,empuje,flexiones,tríceps; pecho,3,ninguno,pushup,,8
+decline-pushup,Flexión declinada,Decline push-up,empuje,flexiones,pecho superior; hombro,3,banco/silla,pushup,,8
+archer-pushup,Flexión arquero,Archer push-up,empuje,flexiones,pecho; tríceps,4,ninguno,wide-pushup,one-arm-pushup,8
+explosive-pushup,Flexión explosiva / con palmada,Clap push-up,empuje,flexiones,pecho; tríceps (potencia),4,ninguno,pushup,,8
+pseudo-planche-pushup,Flexión pseudo planche,Pseudo planche push-up,empuje,flexiones,hombro anterior; pecho; core,4,ninguno,pushup,tuck-planche,8
+one-arm-pushup,Flexión a una mano,One arm push-up,empuje,flexiones,pecho; tríceps; core,5,ninguno,archer-pushup,,8
+pike-pushup,Flexión pica,Pike push-up,empuje,hombros,hombro; tríceps,2,ninguno,pushup,elevated-pike-pushup; wall-handstand,8
+elevated-pike-pushup,Flexión pica con pies elevados,Elevated pike push-up,empuje,hombros,hombro; tríceps,3,banco/silla,pike-pushup,wall-hspu,7
+wall-hspu,Flexión de pino contra la pared,Wall handstand push-up,empuje,hombros,hombro; tríceps; trapecio,4,pared,elevated-pike-pushup,freestanding-hspu,8
+freestanding-hspu,Flexión de pino libre,Freestanding handstand push-up,empuje,hombros,hombro; tríceps; equilibrio,5,ninguno,wall-hspu,,7
+bench-dip,Fondos en banco,Bench dip,empuje,fondos,tríceps; hombro,1,banco/silla,,dip,8
+dip,Fondos en paralelas,Parallel bar dip,empuje,fondos,pecho inferior; tríceps,3,paralelas,bench-dip,straight-bar-dip; ring-dip,8
+straight-bar-dip,Fondos en barra recta,Straight bar dip,empuje,fondos,pecho; tríceps,3,barra,dip,korean-dip,8
+korean-dip,Fondo coreano,Korean dip,empuje,fondos,hombro; pecho; tríceps,4,barra,straight-bar-dip,,8
+ring-dip,Fondos en anillas,Ring dip,empuje,fondos,pecho; tríceps; estabilidad,4,anillas,dip,,8
+dead-hang,Colgarse (dead hang),Dead hang,tiron,dominadas,agarre; hombro,1,barra,,scapular-pullup; knee-raise-hanging,8
+scapular-pullup,Retracción escapular en barra,Scapular pull-up,tiron,dominadas,dorsal; trapecio inferior,1,barra,dead-hang,negative-pullup,8
+inverted-row,Remo invertido / australiano,Inverted row (Australian pull-up),tiron,remos,espalda; bíceps,1,barra baja/mesa,,,8
+negative-pullup,Dominada negativa,Negative pull-up,tiron,dominadas,dorsal; bíceps,2,barra,scapular-pullup,band-pullup; pullup; chinup,8
+band-pullup,Dominada asistida con banda,Band assisted pull-up,tiron,dominadas,dorsal; bíceps,2,"barra, banda",negative-pullup,,8
+pullup,Dominada prona,Pull-up,tiron,dominadas,dorsal; bíceps; core,3,barra,negative-pullup,wide-pullup; commando-pullup; l-sit-pullup; explosive-pullup,7
+chinup,Dominada supina (chin-up),Chin-up,tiron,dominadas,bíceps; dorsal,3,barra,negative-pullup,,8
+wide-pullup,Dominada abierta,Wide grip pull-up,tiron,dominadas,dorsal,3,barra,pullup,archer-pullup,8
+commando-pullup,Dominada comando,Commando pull-up,tiron,dominadas,dorsal; bíceps; core,3,barra,pullup,,8
+l-sit-pullup,Dominada en L,L-sit pull-up,tiron,dominadas,dorsal; abdomen,4,barra,pullup,,8
+explosive-pullup,Dominada explosiva,Explosive pull-up,tiron,dominadas,dorsal (potencia),4,barra,pullup,muscle-up,7
+archer-pullup,Dominada arquero,Archer pull-up,tiron,dominadas,dorsal; bíceps,4,barra,wide-pullup,typewriter-pullup; one-arm-pullup,8
+typewriter-pullup,Dominada máquina de escribir,Typewriter pull-up,tiron,dominadas,dorsal; bíceps,4,barra,archer-pullup,,8
+one-arm-pullup,Dominada a una mano,One arm pull-up,tiron,dominadas,dorsal; bíceps; agarre,5,barra,archer-pullup,,5
+muscle-up,Muscle up en barra,Bar muscle-up,tiron,muscle up,dorsal; pecho; tríceps,5,barra,explosive-pullup,ring-muscle-up,3
+ring-muscle-up,Muscle up en anillas,Ring muscle-up,tiron,muscle up,dorsal; pecho; tríceps,5,anillas,muscle-up,,6
+face-pull-band,Face pull con banda,Band face pull,tiron,remos,deltoide posterior; manguito,1,banda,,,6
+air-squat,Sentadilla libre,Bodyweight squat,piernas,sentadillas,cuádriceps; glúteo,1,ninguno,,jump-squat; sumo-squat; lunge; reverse-lunge; sissy-squat; deep-squat-hold,8
+wall-sit,Sentadilla isométrica en pared,Wall sit,piernas,sentadillas,cuádriceps,1,pared,,,8
+jump-squat,Sentadilla con salto,Jump squat,piernas,sentadillas,cuádriceps; glúteo (potencia),2,ninguno,air-squat,box-jump; broad-jump,7
+sumo-squat,Sentadilla sumo,Sumo squat,piernas,sentadillas,aductores; glúteo,1,ninguno,air-squat,cossack-squat,8
+cossack-squat,Sentadilla cosaca,Cossack squat,piernas,sentadillas,aductores; cuádriceps; movilidad,3,ninguno,sumo-squat,,8
+bulgarian-split-squat,Sentadilla búlgara,Bulgarian split squat,piernas,zancadas,cuádriceps; glúteo,3,banco/silla,lunge,assisted-pistol; shrimp-squat,8
+lunge,Zancada,Lunge,piernas,zancadas,cuádriceps; glúteo,1,ninguno,air-squat,bulgarian-split-squat; jump-lunge; skater-jump,8
+reverse-lunge,Zancada inversa,Reverse lunge,piernas,zancadas,glúteo; cuádriceps,1,ninguno,air-squat,,6
+jump-lunge,Zancada con salto,Jumping lunge,piernas,zancadas,piernas (potencia),3,ninguno,lunge,,8
+step-up,Subida al banco,Step-up,piernas,zancadas,cuádriceps; glúteo,1,banco/silla,,,8
+assisted-pistol,Pistol asistida,Assisted pistol squat,piernas,pistol,cuádriceps; glúteo; equilibrio,3,poste/banda,bulgarian-split-squat,pistol-squat,7
+pistol-squat,Sentadilla pistol,Pistol squat,piernas,pistol,cuádriceps; glúteo; equilibrio,4,ninguno,assisted-pistol,,7
+shrimp-squat,Sentadilla camarón,Shrimp squat,piernas,pistol,cuádriceps; glúteo,4,ninguno,bulgarian-split-squat,,8
+sissy-squat,Sentadilla sissy,Sissy squat,piernas,sentadillas,cuádriceps,4,ninguno,air-squat,,8
+glute-bridge,Puente de glúteo,Glute bridge,piernas,cadena posterior,glúteo; isquios,1,ninguno,,single-leg-glute-bridge; hip-thrust; sl-rdl; bridge-backbend,8
+single-leg-glute-bridge,Puente de glúteo a una pierna,Single leg glute bridge,piernas,cadena posterior,glúteo; isquios,2,ninguno,glute-bridge,,8
+hip-thrust,Hip thrust con peso corporal,Bodyweight hip thrust,piernas,cadena posterior,glúteo,2,banco/silla,glute-bridge,,4
+sl-rdl,Peso muerto rumano a una pierna,Single leg Romanian deadlift,piernas,cadena posterior,isquios; glúteo; equilibrio,2,ninguno,glute-bridge,nordic-curl,8
+nordic-curl,Curl nórdico,Nordic hamstring curl,piernas,cadena posterior,isquiotibiales,4,anclaje pies,sl-rdl,,6
+calf-raise,Elevación de talones,Calf raise,piernas,pantorrilla,gemelos,1,escalón,,single-leg-calf-raise,7
+single-leg-calf-raise,Elevación de talón a una pierna,Single leg calf raise,piernas,pantorrilla,gemelos,2,escalón,calf-raise,,6
+box-jump,Salto al cajón,Box jump,piernas,pliometría,piernas (potencia),3,cajón,jump-squat,,8
+broad-jump,Salto largo,Broad jump,piernas,pliometría,piernas (potencia),2,ninguno,jump-squat,,8
+plank,Plancha frontal,Plank,core,isométricos,abdomen; core,1,ninguno,,side-plank; hollow-hold; ab-wheel; mountain-climber; plank-shoulder-tap; bear-crawl,8
+side-plank,Plancha lateral,Side plank,core,isométricos,oblicuos,1,ninguno,plank,side-plank-hip-dip; side-plank-leg-raise; human-flag,8
+side-plank-hip-dip,Plancha lateral con elevación de cadera,Side plank hip dip,core,isométricos,oblicuos,2,ninguno,side-plank,,8
+side-plank-leg-raise,Plancha lateral con elevación de pierna,Side plank leg raise,core,isométricos,oblicuos; glúteo medio,3,ninguno,side-plank,,7
+hollow-hold,Hollow body hold,Hollow body hold,core,isométricos,abdomen,2,ninguno,plank,v-up; l-sit; dragon-flag,6
+arch-hold,Superman / arch hold,Superman hold,core,isométricos,lumbares; glúteo,1,ninguno,,,7
+dead-bug,Dead bug,Dead bug,core,control,abdomen profundo,1,ninguno,,lying-leg-raise,6
+bird-dog,Bird dog,Bird dog,core,control,lumbares; estabilidad,1,ninguno,,,5
+crunch,Crunch abdominal,Crunch,core,flexión,recto abdominal,1,ninguno,,bicycle-crunch; russian-twist,6
+bicycle-crunch,Crunch bicicleta,Bicycle crunch,core,rotación,oblicuos; abdomen,2,ninguno,crunch,,8
+russian-twist,Giro ruso,Russian twist,core,rotación,oblicuos,2,ninguno,crunch,,8
+lying-leg-raise,Elevación de piernas acostado,Lying leg raise,core,elevaciones,abdomen inferior,2,ninguno,dead-bug,,7
+v-up,V-up,V-up,core,flexión,abdomen,3,ninguno,hollow-hold,,7
+knee-raise-hanging,Elevación de rodillas colgado,Hanging knee raise,core,elevaciones,abdomen inferior; agarre,2,barra,dead-hang,hanging-leg-raise; skin-the-cat,7
+hanging-leg-raise,Elevación de piernas colgado,Hanging leg raise,core,elevaciones,abdomen; flexores de cadera,3,barra,knee-raise-hanging,toes-to-bar; tuck-front-lever,8
+toes-to-bar,Pies a la barra,Toes to bar,core,elevaciones,abdomen; dorsal,4,barra,hanging-leg-raise,windshield-wiper,5
+windshield-wiper,Limpiaparabrisas,Windshield wipers,core,rotación,oblicuos; abdomen,5,barra,toes-to-bar,,8
+l-sit,L-sit,L-sit,core,isométricos,abdomen; tríceps; flexores,3,paralelas/suelo,hollow-hold,v-sit,3
+v-sit,V-sit,V-sit,core,isométricos,abdomen; compresión,5,paralelas/suelo,l-sit,,4
+dragon-flag,Dragon flag,Dragon flag,core,flexión,abdomen completo,5,banco,hollow-hold,,5
+ab-wheel,Rueda abdominal,Ab wheel rollout,core,antiextensión,abdomen; dorsal,3,rueda,plank,,8
+mountain-climber,Escalador,Mountain climber,core,dinámico,core; cardio,1,ninguno,plank,,8
+plank-shoulder-tap,Plancha con toque de hombro,Plank shoulder tap,core,antirrotación,core; hombro,2,ninguno,plank,,7
+wall-handstand,Pino contra la pared,Wall handstand,habilidades,pino,hombro; equilibrio,2,pared,pike-pushup,freestanding-handstand,7
+crow-pose,Cuervo,Crow pose,habilidades,equilibrios,muñecas; core; equilibrio,2,ninguno,,elbow-lever,5
+frog-stand,Frog stand,Frog stand,habilidades,equilibrios,muñecas; hombro,2,ninguno,,,5
+freestanding-handstand,Pino libre,Freestanding handstand,habilidades,pino,hombro; equilibrio,4,ninguno,wall-handstand,,6
+tuck-planche,Tuck planche,Tuck planche,habilidades,planche,hombro anterior; core,4,paralelas/suelo,pseudo-planche-pushup,straddle-planche,3
+straddle-planche,Straddle planche,Straddle planche,habilidades,planche,hombro; core; cadena completa,5,paralelas/suelo,tuck-planche,full-planche,3
+full-planche,Planche completa,Full planche,habilidades,planche,cuerpo completo,5,paralelas/suelo,straddle-planche,,4
+tuck-front-lever,Tuck front lever,Tuck front lever,habilidades,front lever,dorsal; core,3,barra,hanging-leg-raise,front-lever,5
+front-lever,Front lever,Front lever,habilidades,front lever,dorsal; core,5,barra,tuck-front-lever,,4
+skin-the-cat,Skin the cat,Skin the cat,habilidades,back lever,hombro (movilidad); dorsal,3,barra/anillas,knee-raise-hanging,back-lever,5
+back-lever,Back lever,Back lever,habilidades,back lever,hombro; pecho; core,4,barra/anillas,skin-the-cat,,3
+human-flag,Bandera humana,Human flag,habilidades,bandera,oblicuos; hombro; dorsal,5,poste/espaldera,side-plank,,5
+elbow-lever,Elbow lever,Elbow lever,habilidades,equilibrios,core; muñecas,3,ninguno,crow-pose,,4
+jumping-jack,Jumping jacks / saltos de tijera,Jumping jacks,acondicionamiento,cardio,cuerpo completo,1,ninguno,,,8
+high-knees,Rodillas arriba,High knees,acondicionamiento,cardio,piernas; cardio,1,ninguno,,,8
+burpee,Burpee,Burpee,acondicionamiento,cardio,cuerpo completo,2,ninguno,pushup,,5
+bear-crawl,Caminata de oso,Bear crawl,acondicionamiento,locomoción,hombro; core,2,ninguno,plank,,8
+inchworm,Gusano (inchworm),Inchworm,acondicionamiento,locomoción,isquios; hombro; core,1,ninguno,,,4
+skater-jump,Salto de patinador,Skater jump,acondicionamiento,pliometría,piernas; equilibrio,2,ninguno,lunge,,8
+squat-thrust,Squat thrust,Squat thrust,acondicionamiento,cardio,cuerpo completo,1,ninguno,,,5
+jump-rope,Saltar la cuerda,Jump rope,acondicionamiento,cardio,pantorrilla; cardio,1,cuerda,,,5
+wrist-warmup,Calentamiento de muñecas,Wrist warm-up,movilidad,calentamiento,muñecas; antebrazo,1,ninguno,,,5
+shoulder-dislocates,Dislocaciones de hombro con banda,Shoulder dislocates,movilidad,calentamiento,hombro,1,banda/palo,,,8
+cat-cow,Gato-vaca,Cat cow,movilidad,columna,columna,1,ninguno,,,8
+deep-squat-hold,Sentadilla profunda sostenida,Deep squat hold,movilidad,cadera,cadera; tobillo,1,ninguno,air-squat,,8
+worlds-greatest-stretch,El mejor estiramiento del mundo,World's greatest stretch,movilidad,cadera,cadera; columna torácica,1,ninguno,,,8
+pike-stretch,Estiramiento en pica (compresión),Pike stretch,movilidad,flexibilidad,isquios; compresión,2,ninguno,,,7
+bridge-backbend,Puente (backbend),Bridge (backbend),movilidad,columna,columna; hombro,3,ninguno,glute-bridge,,4
+thoracic-rotation,Rotación torácica,Thoracic rotation,movilidad,columna,columna torácica,1,ninguno,,,8
