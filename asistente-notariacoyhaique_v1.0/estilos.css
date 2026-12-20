@@ -68,3 +68,5 @@ footer{background:#262626;color:#ccc;font-size:14px;padding:22px 0}footer .wrap{
 @media(max-width:860px){.grid-asis{grid-template-columns:1fr;padding:28px 22px}.tres .wrap{grid-template-columns:1fr}nav a:not(.nav-asis){display:none}.grafica{padding-bottom:40px}}
 @media(max-width:480px){.marca small{display:none}}
 @media(prefers-reduced-motion:reduce){.burbuja{animation:none;opacity:1;transform:none}.pastilla i,.pts i{animation:none}}
+
+.calcu{padding:28px 0 8px}.calc-caja{background:#1c1c1f;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}#rn-calc{display:block;width:100%;border:0;height:1100px}
