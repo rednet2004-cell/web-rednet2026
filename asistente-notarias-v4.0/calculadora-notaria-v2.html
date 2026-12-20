@@ -12,7 +12,7 @@
    PICTURE: tarjeta gris con el valor mensual + curva de 3 años con escalones en cada pago
    COLOUR and TYPE: blanco, rojo Rednet #C00000 como acento, gris #404040; Arial
    LAYOUT: compacta para insertar en una landing (iframe), 2 columnas que se apilan en móvil */
-:root{color-scheme:light;--bg:#ffffff;--ink:#404040;--mut:#5c5c5c;--line:#e2e2e2;--soft:#f6f6f6;--red:#C00000;--gray:#262626;--warn:#fff8e1}
+:root{color-scheme:dark;--bg:#1c1c1f;--ink:#f2f2f2;--mut:#a8a8ad;--line:#38383d;--soft:#232327;--card:#26262a;--red:#C00000;--red-hi:#ff2a3d;--gray:#2e2e33;--warn:#fff8e1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
 h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
@@ -127,7 +127,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
         </div>
         <div class="chartbox">
           <h3>Tres años: inversión vs. valor generado</h3>
-          <div class="lg"><span style="--c:#C00000">Valor generado</span><span style="--c:#8a8a8a">Inversión acumulada</span></div>
+          <div class="lg"><span style="--c:#ff2a3d">Valor generado</span><span style="--c:#8a8a8a">Inversión acumulada</span></div>
           <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Curva de 36 meses de inversión y valor generado"></svg></div>
         </div>
         <p class="foot" id="foot"></p>
@@ -193,16 +193,16 @@ function draw(){
   const small=W<420,pl=small?8:56,pr=12,pt=14,pb=26;
   const x=m=>pl+(W-pl-pr)*m/M, y=v=>pt+(H-pt-pb)*(1-v/max);
   let s='';
-  for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#ececec"/>`;if(!small)s+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#777">${v>=1e6?N1.format(v/1e6)+' M':N0.format(v/1e3)+' mil'}</text>`}
-  for(const m of [0,12,24,36])s+=`<text x="${x(m)}" y="${H-8}" text-anchor="${m===0?'start':m===36?'end':'middle'}" font-size="11" fill="#777">${m===0?'Inicio':'Año '+m/12}</text>`;
+  for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#34343a"/>`;if(!small)s+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#9a9aa0">${v>=1e6?N1.format(v/1e6)+' M':N0.format(v/1e3)+' mil'}</text>`}
+  for(const m of [0,12,24,36])s+=`<text x="${x(m)}" y="${H-8}" text-anchor="${m===0?'start':m===36?'end':'middle'}" font-size="11" fill="#9a9aa0">${m===0?'Inicio':'Año '+m/12}</text>`;
   // inversión en escalones
   let p=`M${x(0)},${y(inv[0])}`;
   for(let m=1;m<=M;m++){if(inv[m]!==inv[m-1])p+=`L${x(m)},${y(inv[m-1])}`;p+=`L${x(m)},${y(inv[m])}`}
   const vp=val.map((v,m)=>`${m?'L':'M'}${x(m).toFixed(1)},${y(v).toFixed(1)}`).join('');
-  s+=`<path d="${vp}L${x(M)},${y(0)}L${x(0)},${y(0)}Z" fill="#C00000" opacity=".08"/>`;
-  s+=`<path d="${p}" fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-dasharray="6 5"/>`;
-  s+=`<path d="${vp}" fill="none" stroke="#C00000" stroke-width="3"/>`;
-  if(isFinite(d.pay)&&d.pay<=12){const bx=x(d.pay),by=y(SETUP);s+=`<line x1="${bx}" x2="${bx}" y1="${pt}" y2="${H-pb}" stroke="#C00000" stroke-dasharray="3 4"/><circle cx="${bx}" cy="${by}" r="5.5" fill="#fff" stroke="#C00000" stroke-width="2.5"/><text x="${Math.min(bx+8,W-pr-120)}" y="${pt+12}" font-size="12" font-weight="600" fill="#C00000">Inversión recuperada</text>`}
+  s+=`<path d="${vp}L${x(M)},${y(0)}L${x(0)},${y(0)}Z" fill="#C00000" opacity=".22"/>`;
+  s+=`<path d="${p}" fill="none" stroke="#8e8e95" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  s+=`<path d="${vp}" fill="none" stroke="#ff2a3d" stroke-width="3"/>`;
+  if(isFinite(d.pay)&&d.pay<=12){const bx=x(d.pay),by=y(SETUP);s+=`<line x1="${bx}" x2="${bx}" y1="${pt}" y2="${H-pb}" stroke="#ff2a3d" stroke-dasharray="3 4"/><circle cx="${bx}" cy="${by}" r="5.5" fill="#1c1c1f" stroke="#ff2a3d" stroke-width="2.5"/><text x="${Math.min(bx+8,W-pr-120)}" y="${pt+12}" font-size="12" font-weight="600" fill="#ff2a3d">Inversión recuperada</text>`}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
@@ -216,5 +216,33 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 calc();
 }
 </script>
+
+<style>
+/* Tema oscuro tipo panel Rednet: barra superior en degradado rojo, tarjetas grafito */
+.calc{padding:0 0 clamp(16px,3vw,28px);max-width:none}
+.head{background:linear-gradient(120deg,#5a0008 0%,#9a0010 45%,#C00000 100%);color:#fff;padding:clamp(20px,3vw,30px) max(3vw,18px);position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 60%);pointer-events:none}
+.head h2{color:#fff}
+.head p{color:rgba(255,255,255,.86)}
+.grid{padding:0 max(3vw,18px)}
+fieldset{border-top-color:var(--red)}
+legend{color:#fff}
+label{color:var(--mut)}
+.tramo,.chk{color:var(--ink)}
+input[type=number]{background:var(--card);border-color:var(--line);color:#fff}
+input[type=number]:hover{border-color:#55555c}
+.hint{color:var(--mut)}
+.card{background:var(--card);border-color:var(--line)}
+.hero{background:linear-gradient(135deg,#34343a,#26262a)}
+.kpi{border-color:var(--line)!important}
+.kpi small{color:var(--mut)}
+.kpi b{color:#fff}
+.kpi.hl b{color:var(--red-hi)}
+.inv{background:var(--soft);border-color:var(--line)}
+.chartbox h3{color:#fff}
+.lg,.foot{color:var(--mut)}
+input:focus-visible,button:focus-visible{outline-color:var(--red-hi)}
+.chk input{accent-color:var(--red)}
+</style>
 </body>
 </html>
