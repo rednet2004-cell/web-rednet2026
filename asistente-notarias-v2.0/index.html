@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo · Asistente virtual para notarías · Rednet</title>
+<meta name="description" content="Demo del asistente virtual para notarías de Rednet SpA.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@n8n/chat@1.49.5/dist/style.css">
+<link rel="stylesheet" href="/comun/demo.css">
+<style>
+:root{
+  --rojo:#C00000; --rojo-h:#A00000; --texto:#404040; --gris:#888888; --linea:#CCCCCC; --fondo:#F2F2F2;
+  --gris-txt:#6b6b6b; /* gris #888 oscurecido solo para texto chico (contraste AA) */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --chat--color--primary:#C00000;
+  --chat--color--primary-shade-50:#A80000;
+  --chat--color--primary-shade-100:#900000;
+  --chat--color--secondary:#404040;
+  --chat--color--secondary-shade-50:#2e2e2e;
+  --chat--header--background:#C00000;
+  --chat--toggle--background:#C00000;
+  --chat--toggle--hover--background:#A80000;
+  --chat--toggle--active--background:#900000;
+  --chat--window--width:380px;
+  --chat--window--height:600px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--texto);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+
+/* barra superior */
+.top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.top img{height:34px;width:auto;display:block}
+.top .tag{font-size:13px;color:var(--gris-txt);border:1px solid var(--linea);border-radius:999px;padding:5px 14px}
+
+/* avisos: dos tarjetas siempre visibles */
+.avisos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.aviso{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:6px;font-size:15px;background:var(--fondo);border-left:4px solid var(--rojo)}
+.aviso svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--rojo);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aviso b{display:block;color:#222}
+
+/* hero */
+.hero{padding-block:88px 72px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(38px,6.2vw,76px);line-height:1.02;letter-spacing:-.025em;margin:0;color:#1e1e1e}
+.hero h1 .g{color:var(--gris)}
+.hero h1 .r{color:var(--rojo)}
+.hero .lado p{margin:0 0 26px;font-size:19px}
+.btn{display:inline-block;background:var(--rojo);color:#fff;text-decoration:none;font-weight:bold;padding:15px 28px;border-radius:4px;transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:var(--rojo-h)}
+.btn:active{transform:scale(.97)}
+.hint{margin:16px 0 0;font-size:14px;color:var(--gris-txt)}
+
+/* secciones */
+section{padding:72px 0;border-top:1px solid var(--linea)}
+section h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;color:#1e1e1e}
+section h2 .g{color:var(--gris)}
+.sub{margin:0 0 36px;max-width:58ch}
+
+.preguntas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.preguntas button{font:inherit;font-size:16px;color:var(--texto);background:#fff;border:1px solid var(--linea);border-radius:999px;padding:12px 22px;cursor:pointer;text-align:left;transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease)}
+.preguntas button:hover{border-color:var(--rojo);color:var(--rojo);background:#fff7f7}
+.preguntas button:active{transform:scale(.97)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+.grid .it{padding:32px 28px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea);margin:-0px;background:#fff;transition:background .25s var(--ease)}
+.grid .it:hover{background:var(--fondo)}
+.grid .it:nth-child(3n){border-right:0}
+.grid .it:nth-last-child(-n+3){border-bottom:0}
+.ico{width:34px;height:34px;stroke:var(--rojo);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;display:block}
+.it h3{margin:0 0 8px;font-size:19px;color:#1e1e1e}
+.it p{margin:0;font-size:15.5px}
+.it.no .ico{stroke:var(--gris)}
+
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:p}
+.pasos li{counter-increment:p;border-top:3px solid var(--rojo);padding-top:18px}
+.pasos li::before{content:counter(p);display:block;font-size:44px;font-weight:bold;line-height:1;color:var(--linea);margin-bottom:10px}
+.pasos h3{margin:0 0 6px;font-size:19px;color:#1e1e1e}
+.pasos p{margin:0;font-size:15.5px}
+
+dl.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0}
+dl.datos dt{font-size:14px;font-weight:bold;color:var(--rojo)}
+dl.datos dd{margin:4px 0 0;font-size:18px;color:#1e1e1e}
+
+footer{background:var(--fondo);border-top:1px solid var(--linea);padding:36px 0 130px;font-size:14px;color:var(--gris-txt)}
+footer p{margin:0 0 6px}
+
+/* aparición suave (solo si hay JS y no se pide menos movimiento) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:56px 48px}
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .it:nth-child(3n){border-right:1px solid var(--linea)}
+  .grid .it:nth-child(2n){border-right:0}
+  .grid .it:nth-last-child(-n+3){border-bottom:1px solid var(--linea)}
+  .grid .it:nth-last-child(-n+2){border-bottom:0}
+  .pasos,dl.datos{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .top .tag{display:none}
+  .avisos{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .grid .it,.grid .it:nth-child(n){border-right:0;border-bottom:1px solid var(--linea)}
+  .grid .it:last-child{border-bottom:0}
+  section{padding:52px 0}
+  footer{padding-bottom:110px}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="/comun/logo-rednet.png" alt="Rednet">
+    <span class="tag">Demo de asistente virtual</span>
+  </header>
+  <div class="avisos" role="note">
+    <div class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span><b>Demo</b>Notaría ficticia, datos de ejemplo.</span></div>
+    <div class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>Cuida tus datos</b>No ingrese su RUT ni datos de terceros.</span></div>
+  </div>
+</div>
+
+<main>
+<div class="wrap hero">
+  <h1>Tus trámites, <span class="g">explicados</span> <span class="r">a cualquier hora.</span></h1>
+  <div class="lado">
+    <p>Un asistente virtual que orienta sobre requisitos, horario y contacto de la notaría. Pruébalo: la burbuja está abajo a la derecha.</p>
+    <a class="btn" href="#preguntas">Probar con una pregunta</a>
+    <p class="hint">Si no sabe, ofrece enviar tu consulta a una persona.</p>
+  </div>
+</div>
+
+<section id="preguntas"><div class="wrap rv">
+  <h2>Parte con una <span class="g">pregunta.</span></h2>
+  <p class="sub">Pulsa una y el chat se abre y la envía solo.</p>
+  <ul class="preguntas"></ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">Qué hace, <span class="g">y qué no.</span></h2>
+  <p class="sub rv">Orienta con claridad y deriva a una persona cuando corresponde.</p>
+  <div class="grid rv">
+    <div class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9"/></svg><h3>Requisitos</h3><p>Orienta sobre los documentos que suelen pedirse en cada trámite.</p></div>
+    <div class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Horario</h3><p>Informa los días y las horas de atención de la notaría.</p></div>
+    <div class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><h3>Contacto</h3><p>Indica dónde y cómo comunicarse con el equipo.</p></div>
+    <div class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>Si no sabe</h3><p>Te ofrece enviar la consulta a una persona. En este demo llega al equipo de Rednet.</p></div>
+    <div class="it no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 8a4 4 0 0 0 6 0L5 7zM19 7l-3 8a4 4 0 0 0 6 0l-3-8z"/></svg><h3>No da asesoría legal</h3><p>Orienta, pero no reemplaza la opinión de un notario o abogado.</p></div>
+    <div class="it no"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><h3>No inventa precios</h3><p>No entrega valores que la notaría no haya confirmado.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">Así de <span class="g">simple.</span></h2>
+  <ol class="pasos rv" style="margin-top:36px">
+    <li><h3>Pregunta</h3><p>Escribe tu duda en la burbuja o elige una pregunta sugerida.</p></li>
+    <li><h3>Recibe orientación</h3><p>El asistente responde con requisitos, horario o contacto.</p></li>
+    <li><h3>Pasa con una persona</h3><p>Si no sabe, puede enviar tu consulta al equipo.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">Datos <span class="g">de ejemplo.</span></h2>
+  <dl class="datos rv" style="margin-top:36px">
+    <div><dt>Notaría</dt><dd>Notaría Demo (ficticia)</dd></div>
+    <div><dt>Horario</dt><dd>Lunes a viernes, 9:00 a 17:00 (ejemplo)</dd></div>
+    <div><dt>Contacto</dt><dd>Datos de ejemplo, no reales</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Demo: notaría ficticia, datos de ejemplo. No ingrese su RUT ni datos de terceros.</p>
+    <p>Rednet SpA · Asistente virtual para notarías</p>
+  </div>
+</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)})})();
+</script>
+<script src="config.js"></script>
+<script type="module" src="/comun/demo.js"></script>
+</body>
+</html>
