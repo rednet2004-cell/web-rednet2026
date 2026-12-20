@@ -67,6 +67,13 @@
 </div>
 </section>
 
+<!-- 3b Calculadora de ahorro (iframe, se ajusta solo de alto) -->
+<section class="calcu" id="calculadora" style="padding-top:0">
+<div class="wrap ancho">
+<div class="calc-caja" data-rv><iframe id="rn-calc" src="calculadora-notaria-v2.html" title="Calculadora de ahorro" loading="lazy"></iframe></div>
+</div>
+</section>
+
 <!-- 4 Cómo se comienza -->
 <section style="padding-top:0">
 <div class="wrap">
@@ -131,6 +138,7 @@ document.querySelectorAll('.hero-bg video').forEach(function(v){
   v.load();v.play().catch(function(){});
   new IntersectionObserver(function(en){en.forEach(function(e){e.isIntersecting?v.play().catch(function(){}):v.pause()})}).observe(v);
 });
+addEventListener('message',function(e){if(e.data&&e.data.type==='rn-calc-height'){var f=document.getElementById('rn-calc');if(f&&e.source===f.contentWindow)f.style.height=e.data.height+'px'}});
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('[data-rv]').forEach(function(el){io.observe(el)});
 document.querySelectorAll('.caja li,.pasos li').forEach(function(li){var i=[].indexOf.call(li.parentNode.children,li);li.style.setProperty('--i',i)});
