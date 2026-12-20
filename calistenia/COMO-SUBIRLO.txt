@@ -1,0 +1,6 @@
+Catálogo de calistenia - sitio estático
+1. Sube TODO el contenido de esta carpeta (index.html, catalogo.js, catalogo.json, img/) a cualquier hosting estático:
+   Netlify Drop (app.netlify.com/drop: arrastrar la carpeta), GitHub Pages, Vercel o tu hosting propio.
+2. Abre la URL: se ve igual que el artefacto. También funciona abriendo index.html con doble clic.
+3. Para otro agente: compártele la URL y dile que los datos están en <url>/catalogo.json
+   (estructura explicada en LEEME.md). Los CSV son las mismas tablas en formato planilla.
