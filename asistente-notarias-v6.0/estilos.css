@@ -1,0 +1,100 @@
+/* v6.0: la página es el hilo de una conversación. Arial, #C00000 como único acento, grises. */
+:root{--rojo:#C00000;--rojo-2:#A80000;--tinta:#262626;--gris:#404040;--gris-2:#626262;--linea:#CCCCCC;--fondo:#F2F2F2;--papel:#fff;--r:6px;
+--chat--color--primary:#C00000;--chat--color--primary-shade-50:#A80000;--chat--color--primary-shade-100:#900000;--chat--color--secondary:#404040;--chat--color--secondary-shade-50:#2e2e2e;--chat--header--background:#C00000;--chat--toggle--background:#C00000;--chat--toggle--hover--background:#A80000;--chat--toggle--active--background:#900000;--chat--window--width:380px;--chat--window--height:600px}
+@media (max-width:480px){:root{--chat--window--width:calc(100vw - 24px);--chat--window--height:calc(100svh - 110px)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-tap-highlight-color:rgba(192,0,0,.15);overflow-x:clip}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.55 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}p,li,summary{text-wrap:pretty}
+.wrap{max-width:720px;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.saltar{position:fixed;left:16px;top:-60px;z-index:100;background:var(--tinta);color:#fff;padding:10px 14px;text-decoration:none}.saltar:focus{top:12px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,7vw,44px)}
+section{padding-block:clamp(48px,10vw,88px)}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+/* cabecera */
+header{position:sticky;top:0;z-index:50;background:var(--fondo);border-bottom:1px solid transparent;transition:border-color .2s}
+header.solido{border-bottom-color:var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo img{display:block;height:34px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font:inherit;font-weight:700;text-decoration:none;border-radius:var(--r);border:2px solid var(--tinta);color:var(--tinta);background:transparent;transition:background .16s,color .16s,transform .16s}
+.btn-rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn-rojo:hover{background:var(--rojo-2);border-color:var(--rojo-2)}
+.btn-borde:hover{background:var(--tinta);color:#fff}
+.btn:active{transform:scale(.98)}
+.hdr-cta{min-height:40px;padding:0 14px;font-size:15px;border-color:var(--rojo);color:var(--rojo)}
+@media (max-width:380px){.hdr-cta{display:none}}
+/* primera pantalla: tres preguntas del cliente y una respuesta enorme */
+.hero{padding-top:clamp(28px,6vw,64px);padding-bottom:clamp(40px,8vw,72px)}
+h1{font-size:clamp(46px,14.5vw,104px);line-height:.96;letter-spacing:-.035em}
+h1 .cl{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-bottom:26px;font-size:clamp(17px,4.6vw,24px);font-weight:400;letter-spacing:0;line-height:1.3}
+h1 .cl small{font-size:13px;color:var(--gris-2);margin-bottom:2px}
+h1 .b{background:#E0E0E0;color:var(--gris);padding:10px 16px;border-radius:18px 18px 4px 18px;max-width:92%}
+h1 em{display:block;font-style:normal;color:var(--rojo);padding-left:14px;border-left:6px solid var(--rojo)}
+.bajada{font-size:clamp(18px,4.8vw,22px);color:var(--gris);margin:28px 0 26px;max-width:36em}
+.hero-nota{margin:14px 0 0;font-size:14.5px;color:var(--gris-2)}
+.avisos{display:grid;gap:8px;margin-top:30px}
+.aviso{padding:12px 14px;background:var(--papel);border-left:4px solid var(--gris);font-size:14.5px}
+.aviso b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris-2)}
+@media (min-width:700px){.avisos{grid-template-columns:1fr 1fr}}
+/* probar: las preguntas son lo que el cliente tocaría; el script llena el <ul> */
+.probar{background:var(--papel);border-block:1px solid var(--linea)}
+.sub{color:var(--gris);margin:14px 0 26px}
+.preguntas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.preguntas li{max-width:100%}
+.preguntas button{font:inherit;font-weight:700;text-align:left;color:var(--tinta);background:#E0E0E0;border:0;border-radius:18px 18px 4px 18px;padding:14px 18px;min-height:48px;cursor:pointer;overflow-wrap:anywhere;transition:background .16s,color .16s,transform .16s}
+@media (hover:hover){.preguntas button:hover{background:var(--rojo);color:#fff}}
+.preguntas button:active{transform:scale(.98)}
+.nota-rut{margin:24px 0 0;font-size:14.5px;color:var(--gris-2)}
+/* qué hace / qué no hace: respuestas del asistente */
+.limites .wrap{display:grid;gap:20px}
+.caja{background:var(--papel);border-left:6px solid var(--rojo);padding:22px 20px 24px}
+.caja.nohace{background:transparent;border-left-color:var(--gris);border-top:1px solid var(--linea);border-right:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.caja h2{font-size:clamp(24px,6vw,32px);margin-bottom:14px}
+.caja ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.caja li{display:flex;gap:12px;align-items:flex-start}
+.caja li i{flex:none;width:22px;height:22px;margin-top:2px}
+.caja li svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hace li i{color:var(--rojo)}.nohace li i{color:var(--gris-2)}
+.caja li span{overflow-wrap:anywhere}
+/* calculadora (iframe de alto automático) */
+.calcu{padding-top:0}
+.calc-caja{background:#1c1c1f;overflow:hidden;border-radius:var(--r)}
+.calc-caja iframe{display:block;width:100%;border:0;min-height:520px;color-scheme:dark}
+.wrap.ancho{max-width:1120px}
+/* pasos: una línea vertical que une los tres */
+.pasos{list-style:none;margin:30px 0 0;padding:0;counter-reset:p}
+.pasos li{position:relative;padding:0 0 28px 54px;counter-increment:p}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;border:2px solid var(--rojo);color:var(--rojo);border-radius:50%;font-weight:700;background:var(--fondo)}
+.pasos li::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--linea)}
+.pasos li:last-child::after{display:none}
+.pasos b{display:block;font-size:19px;line-height:1.3;margin-bottom:4px}
+.pasos span{color:var(--gris)}
+/* preguntas frecuentes */
+.faq h2{margin-bottom:22px}
+details{border-top:1px solid var(--linea)}details:last-of-type{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:24px;height:24px;color:var(--rojo);transition:transform .2s}
+summary svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+details[open] summary i{transform:rotate(45deg)}
+.resp{padding:0 0 20px;color:var(--gris);max-width:38em}.resp p{margin:0}
+/* cierre */
+.cierre{background:#262626;color:#fff}
+.cierre h2{color:#fff}
+.quien{color:#CCCCCC;margin:18px 0 26px}
+.contactos{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px}
+.contactos b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#CCCCCC;font-weight:400}
+.contactos a,.contactos span{font-size:clamp(20px,5.4vw,26px);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.contactos a{border-bottom:2px solid var(--rojo)}
+.acciones{display:grid;gap:12px}
+.cierre .btn-borde{border-color:#fff;color:#fff}.cierre .btn-borde:hover{background:#fff;color:var(--tinta)}
+@media (min-width:600px){.acciones{grid-template-columns:auto auto;justify-content:start}}
+footer{background:#262626;color:#CCCCCC;padding:36px 0 40px;border-top:1px solid #404040;font-size:14px}
+footer .wrap{display:grid;gap:14px}footer p{margin:0}
+footer .legal{display:grid;gap:6px}
+footer .logo{justify-self:start;background:#fff;padding:6px 10px;border-radius:4px}
+/* movimiento corto, solo transform y opacidad */
+[data-rv]{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.23,1,.32,1);transition-delay:calc(var(--i,0)*60ms)}
+[data-rv].visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}}
