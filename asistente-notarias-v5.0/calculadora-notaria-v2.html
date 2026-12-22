@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculadora de ahorro — Asistente virtual para notarías</title>
+<meta name="claude:search" content="Calculadora de retorno de inversión de un asistente virtual en línea para una notaría, con inversión fija de implementación y anualidad desde el segundo año. El visitante ajusta horario, costo de la persona y volumen de consultas, y ve horas liberadas, plazo de recuperación, retorno del primer año y una curva de tres años. Pensada para insertarse en una landing.">
+<style>
+/* VOICE: claro y confiable, para el notario que decide; sin jerga
+   IDEA: una hoja de cálculo amable — supuestos a la izquierda, "total" grande a la derecha
+   PICTURE: tarjeta gris con el valor mensual + curva de 3 años con escalones en cada pago
+   COLOUR and TYPE: blanco, rojo Rednet #C00000 como acento, gris #404040; Arial
+   LAYOUT: compacta para insertar en una landing (iframe), 2 columnas que se apilan en móvil */
+:root{color-scheme:dark;--bg:#1c1c1f;--ink:#f2f2f2;--mut:#a8a8ad;--line:#38383d;--soft:#232327;--card:#26262a;--red:#C00000;--red-hi:#ff2a3d;--gray:#2e2e33;--warn:#fff8e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+input,button{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.calc{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px)}
+.head h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.head p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:2px solid var(--red);margin:0 0 22px;padding:12px 0 0}
+legend{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:17px;padding-right:10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 16px;margin-top:6px}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut)}
+.u{white-space:nowrap}
+input[type=number]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.tramo{display:flex;gap:8px;align-items:center;color:var(--ink)}.tramo input{text-align:center}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.ing[hidden]{display:none}
+</style>
+<section class="calc">
+  <div class="head">
+    <h2>¿Cuánto le ahorra a su notaría un asistente virtual en línea?</h2>
+    <p>Funciona en su sitio web y en los canales de mensajería que use. Ajuste los valores a la realidad de su oficina: el cálculo se actualiza al instante.</p>
+  </div>
+  <div class="grid">
+    <form id="f" autocomplete="off">
+      <fieldset>
+        <legend>Su atención hoy</legend>
+        <div class="row">
+          <label>Horario de mañana
+            <span class="tramo"><input type="number" id="t1a" min="0" max="24" step="0.5" value="9" aria-label="Desde"> a <input type="number" id="t1b" min="0" max="24" step="0.5" value="14" aria-label="Hasta"></span></label>
+          <label>Horario de tarde
+            <span class="tramo"><input type="number" id="t2a" min="0" max="24" step="0.5" value="15" aria-label="Desde"> a <input type="number" id="t2b" min="0" max="24" step="0.5" value="17" aria-label="Hasta"></span></label>
+          <label>Días de atención por semana <input type="number" id="dias" min="1" max="7" step="1" value="5"></label>
+          <label><span class="lt">Costo por mes de la persona <small>(sueldo + cargas, CLP)</small></span><input type="number" id="costo" min="0" step="10000" value="900000"></label>
+        </div>
+        <p class="hint" id="hAt"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Consultas en línea</legend>
+        <div class="row">
+          <label>Consultas en línea por día <input type="number" id="cons" min="0" step="1" value="45"></label>
+          <label>Minutos promedio por consulta <input type="number" id="min" min="0" step="0.5" value="4"></label>
+          <label>% que el asistente responde solo <input type="number" id="auto" min="0" max="100" step="5" value="65"></label>
+        </div>
+        <p class="hint">Horarios, requisitos y valores de trámites, documentos necesarios, estado de una escritura. Lo que requiere criterio pasa a su equipo.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Consultas que hoy se pierden</legend>
+        <label class="chk"><input type="checkbox" id="incIng"> Incluir trámites recuperados</label>
+        <div class="row ing" id="ingBox" hidden>
+          <label>% sin respuesta o respondidas tarde <input type="number" id="perd" min="0" max="100" step="1" value="20"></label>
+          <label>% de esas que el asistente recupera <input type="number" id="recu" min="0" max="100" step="5" value="60"></label>
+          <label>% que termina en un trámite <input type="number" id="conv" min="0" max="100" step="1" value="25"></label>
+          <label><span class="lt">Ingreso promedio por trámite <small>(CLP)</small></span><input type="number" id="ticket" min="0" step="1000" value="25000"></label>
+        </div>
+        <p class="hint" id="hIng">Escenario conservador: solo se cuenta el tiempo liberado.</p>
+      </fieldset>
+    </form>
+
+<style>
+.res{position:sticky;top:12px}
+@media(max-width:860px){.res{position:static}}
+.card{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.hero{background:var(--gray);color:#fff;padding:20px 22px}
+.hero small{font-size:14px;opacity:.85}
+.big{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:clamp(36px,5vw,54px);line-height:1;margin:6px 0 4px;white-space:nowrap}
+.hero .sub{font-size:14px;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{padding:13px 18px;border-bottom:1.5px solid var(--line)}
+.kpi:nth-child(odd){border-right:1.5px solid var(--line)}
+.kpi small{display:block;font-size:13px;color:var(--mut)}
+.kpi b{font-family:Arial,Helvetica,sans-serif;font-size:clamp(21px,2.4vw,27px);white-space:nowrap}
+.kpi.hl b{color:var(--red)}
+.inv{padding:14px 18px;background:var(--soft);border-bottom:1.5px solid var(--line);font-size:14px}
+.inv table{width:100%;border-collapse:collapse}.inv td{padding:3px 0}.inv td.n{text-align:right;white-space:nowrap;font-weight:600}
+.chartbox{padding:8px 12px 12px}
+.chartbox h3{font-size:16px;padding:6px 6px 0}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--mut);padding:2px 6px 0;flex-wrap:wrap}
+.lg span::before{content:"";display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c)}
+.foot{font-size:12.5px;color:var(--mut);padding:0 18px 14px}
+</style>
+    <aside class="res" aria-live="polite">
+      <div class="card">
+        <div class="hero">
+          <small>Valor que el asistente genera cada mes</small>
+          <div class="big" id="rBen">—</div>
+          <div class="sub" id="rSub"></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Horas liberadas al mes</small><b id="rHoras">—</b></div>
+          <div class="kpi"><small>Atención disponible</small><b>24/7</b></div>
+          <div class="kpi hl"><small>La inversión se recupera en</small><b id="rPay">—</b></div>
+          <div class="kpi hl"><small>Beneficio neto en 3 años</small><b id="rNet3">—</b></div>
+        </div>
+        <div class="inv">
+          <table>
+            <tr><td>Implementación (pago único)</td><td class="n" id="iSetup"></td></tr>
+            <tr><td>Anualidad desde el 2.º año (precio fijo)</td><td class="n" id="iAnual"></td></tr>
+            <tr><td>Equivale a, desde el 2.º año</td><td class="n" id="iMes"></td></tr>
+          </table>
+        </div>
+        <div class="chartbox">
+          <h3>Tres años: inversión vs. valor generado</h3>
+          <div class="lg"><span style="--c:#ff2a3d">Valor generado</span><span style="--c:#8a8a8a">Inversión acumulada</span></div>
+          <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Curva de 36 meses de inversión y valor generado"></svg></div>
+        </div>
+        <p class="foot" id="foot"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+{
+/* Precios fijos de esta propuesta */
+const SETUP=600000, ANUAL=250000, IVA_TXT='+ IVA';
+
+const $=id=>document.getElementById(id);
+const CLP=new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+const N0=new Intl.NumberFormat('es-CL',{maximumFractionDigits:0});
+const N1=new Intl.NumberFormat('es-CL',{maximumFractionDigits:1});
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?Math.max(0,v):0};
+const span=(a,b)=>Math.max(0,b-a);
+const JORNADA=42; // horas semanales contratadas (Chile 2026)
+let d=null;
+
+$('iSetup').textContent=`${CLP.format(SETUP)} ${IVA_TXT}`;
+$('iAnual').textContent=`${CLP.format(ANUAL)} ${IVA_TXT}`;
+$('iMes').textContent=`${CLP.format(Math.round(ANUAL/12))} al mes`;
+
+function costAt(m){return SETUP+ANUAL*(m>=12?1:0)+ANUAL*(m>=24?1:0)}
+
+function calc(){
+  const hDia=span(num('t1a'),num('t1b'))+span(num('t2a'),num('t2b'));
+  const dias=Math.min(7,Math.max(1,num('dias')||5));
+  const hSem=hDia*dias, diasMes=dias*4.33;
+  const costoHora=num('costo')/(JORNADA*4.33);
+  const consMes=num('cons')*diasMes;
+  const horas=consMes*num('min')/60*num('auto')/100;
+  const vT=horas*costoHora;
+  const inc=$('incIng').checked;
+  const recup=consMes*num('perd')/100*num('recu')/100;
+  const vI=inc?recup*num('conv')/100*num('ticket'):0;
+  const ben=vT+vI;
+  const pay=ben>0?SETUP/ben:Infinity;
+  const net3=ben*36-costAt(35);
+  d={hDia,hSem,horas,vT,vI,inc,ben,pay,net3,costoHora};
+
+  $('hAt').textContent=`${N1.format(hDia)} h de atención al día · ${N1.format(hSem)} h de 168 posibles a la semana · costo por hora ${CLP.format(costoHora)}`;
+  $('ingBox').hidden=!inc;
+  $('hIng').textContent=inc?'Se suman los trámites que hoy se pierden por no responder a tiempo.':'Escenario conservador: solo se cuenta el tiempo liberado.';
+  $('rBen').textContent=CLP.format(ben);
+  $('rSub').textContent=inc?`${CLP.format(vT)} en tiempo liberado + ${CLP.format(vI)} en trámites recuperados`:`Tiempo liberado de su equipo, equivalente a ${N0.format(Math.min(100,horas/(JORNADA*4.33)*100))} % de una jornada`;
+  $('rHoras').textContent=`${N0.format(horas)} h`;
+  $('rPay').textContent=!isFinite(pay)?'—':pay<1?`${N0.format(Math.max(1,pay*4.33))} semanas`:`${N1.format(pay)} meses`;
+  $('rNet3').textContent=CLP.format(net3);
+  $('foot').textContent=`Inversión total en 3 años: ${CLP.format(costAt(35))} ${IVA_TXT}. Estimación según los valores ingresados; no constituye garantía de resultados.`;
+  draw();post();
+}
+
+const svg=$('svg'),fig=$('fig');
+function draw(){
+  if(!d)return;const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const M=36,inv=[],val=[];
+  for(let m=0;m<=M;m++){inv.push(costAt(m));val.push(d.ben*m)}
+  const max=Math.max(1,...inv,...val);
+  const small=W<420,pl=small?8:56,pr=12,pt=14,pb=26;
+  const x=m=>pl+(W-pl-pr)*m/M, y=v=>pt+(H-pt-pb)*(1-v/max);
+  let s='';
+  for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);s+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#34343a"/>`;if(!small)s+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#e6e6e6">${v>=1e6?N1.format(v/1e6)+' M':N0.format(v/1e3)+' mil'}</text>`}
+  for(const m of [0,12,24,36])s+=`<text x="${x(m)}" y="${H-8}" text-anchor="${m===0?'start':m===36?'end':'middle'}" font-size="11" fill="#e6e6e6">${m===0?'Inicio':'Año '+m/12}</text>`;
+  // inversión en escalones
+  let p=`M${x(0)},${y(inv[0])}`;
+  for(let m=1;m<=M;m++){if(inv[m]!==inv[m-1])p+=`L${x(m)},${y(inv[m-1])}`;p+=`L${x(m)},${y(inv[m])}`}
+  const vp=val.map((v,m)=>`${m?'L':'M'}${x(m).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  s+=`<path d="${vp}L${x(M)},${y(0)}L${x(0)},${y(0)}Z" fill="#C00000" opacity=".22"/>`;
+  s+=`<path d="${p}" fill="none" stroke="#8e8e95" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  s+=`<path d="${vp}" fill="none" stroke="#ff2a3d" stroke-width="3"/>`;
+  if(isFinite(d.pay)&&d.pay<=12){const bx=x(d.pay),by=y(SETUP);s+=`<line x1="${bx}" x2="${bx}" y1="${pt}" y2="${H-pb}" stroke="#ff2a3d" stroke-dasharray="3 4"/><circle cx="${bx}" cy="${by}" r="5.5" fill="#1c1c1f" stroke="#ff2a3d" stroke-width="2.5"/><text x="${Math.min(bx+8,W-pr-120)}" y="${pt+12}" font-size="12" font-weight="600" fill="#ffffff">Inversión recuperada</text>`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+/* Altura automática cuando se inserta en un iframe */
+function post(){try{if(window.parent!==window)window.parent.postMessage({type:'rn-calc-height',height:Math.ceil(document.querySelector('.calc').getBoundingClientRect().height)+4},'*')}catch(e){}}
+const roBody=new ResizeObserver(post);roBody.observe(document.body);
+
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+
+<style>
+/* Tema oscuro tipo panel Rednet: barra superior en degradado rojo, tarjetas grafito */
+.calc{padding:0 0 clamp(16px,3vw,28px);max-width:none}
+.head{background:linear-gradient(120deg,#5a0008 0%,#9a0010 45%,#C00000 100%);color:#fff;padding:clamp(20px,3vw,30px) max(3vw,18px);position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 60%);pointer-events:none}
+.head h2{color:#fff}
+.head p{color:rgba(255,255,255,.86)}
+.grid{padding:0 max(3vw,18px)}
+fieldset{border-top-color:var(--red)}
+legend{color:#fff}
+label{color:var(--mut)}
+.tramo,.chk{color:var(--ink)}
+input[type=number]{background:var(--card);border-color:var(--line);color:#fff}
+input[type=number]:hover{border-color:#55555c}
+.hint{color:var(--mut)}
+.card{background:var(--card);border-color:var(--line)}
+.hero{background:linear-gradient(135deg,#34343a,#26262a)}
+.kpi{border-color:var(--line)!important}
+.kpi small{color:var(--mut)}
+.kpi b{color:#fff}
+.kpi.hl b{color:var(--red-hi)}
+.inv{background:var(--soft);border-color:var(--line)}
+.chartbox h3{color:#fff}
+.lg,.foot{color:var(--mut)}
+input:focus-visible,button:focus-visible{outline-color:var(--red-hi)}
+.chk input{accent-color:var(--red)}
+.row{align-items:end}
+label .lt small{font-size:12px;color:#8e8e95;white-space:nowrap}
+</style>
+</body>
+</html>
