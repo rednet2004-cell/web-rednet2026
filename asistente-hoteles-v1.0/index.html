@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Asistente virtual para hoteles · Rednet</title>
+<meta name="description" content="Un asistente virtual que responde por WhatsApp las consultas de siempre de tu hotel o apart hotel y deja los datos de la reserva listos para recepción.">
+<meta name="theme-color" content="#F5B52E">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/rokkitt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+<a href="#inicio" class="logo" aria-label="Rednet, ir al inicio"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72"></a>
+<nav aria-label="Secciones"><a href="#noche">Una noche</a><a href="#hace">Qué hace</a><a href="#partir">Cómo se parte</a><a href="#preguntas">Preguntas</a></nav>
+<a class="btn btn-tinta chico" href="#contacto">Conversemos</a>
+</header>
+<main id="inicio">
+
+<!-- 1. Tablero de llaves: cada llave es una pregunta y muestra la respuesta -->
+<section class="tablero" id="contenido">
+<div class="titular">
+<h1>Son las 2:10 y tu huésped ya tiene respuesta.</h1>
+<p>Un asistente virtual que contesta por WhatsApp las consultas de siempre de tu hotel o apart hotel, 24x7 y en tu tono. Los datos de la reserva quedan listos para recepción.</p>
+<a class="btn btn-rojo" href="#contacto">Muéstrame cómo se vería en mi hotel</a>
+</div>
+<div class="casilla-chat">
+<div class="chat-cab"><b>Hotel Ejemplo</b><span>Conversación de ejemplo</span></div>
+<div class="chat" id="chat" aria-live="polite">
+<p class="m huesped">Hola, ¿tienen habitación para dos el viernes y sábado?<time>02:10</time></p>
+<p class="m hotel">Hola, gracias por escribir. La habitación doble cuesta $68.000 por noche, con desayuno. Dejé tus fechas anotadas para que recepción te confirme la disponibilidad a primera hora.<time>02:10</time></p>
+<p class="nota">Queda anotado para recepción</p>
+</div>
+</div>
+<div class="llaves">
+<p id="ayuda">Saca una llave y mira qué contesta</p>
+<ul aria-labelledby="ayuda"><li><button type="button" class="llave" data-q="tarifa" aria-pressed="true"><span class="gancho" aria-hidden="true"></span><span class="colgante"><svg class="metal" viewBox="0 0 40 74" aria-hidden="true"><circle cx="20" cy="13" r="10.5"/><path d="M16.500 30a8 8 0 1 1 7 0v31l-3.500 5-3.500-5v-4l4-2.500-4-3v-3.500l4-2.500-4-2.500z"/></svg><span class="llavero"><span>Tarifa</span></span></span></button></li><li><button type="button" class="llave" data-q="llegada" aria-pressed="false"><span class="gancho" aria-hidden="true"></span><span class="colgante"><svg class="metal" viewBox="0 0 40 74" aria-hidden="true"><circle cx="20" cy="13" r="10.5"/><path d="M16.500 30a8 8 0 1 1 7 0v31l-3.500 5-3.500-5v-4l4-2.500-4-3v-3.500l4-2.500-4-2.500z"/></svg><span class="llavero"><span>Llego tarde</span></span></span></button></li><li><button type="button" class="llave" data-q="auto" aria-pressed="false"><span class="gancho" aria-hidden="true"></span><span class="colgante"><svg class="metal" viewBox="0 0 40 74" aria-hidden="true"><circle cx="20" cy="13" r="10.5"/><path d="M16.500 30a8 8 0 1 1 7 0v31l-3.500 5-3.500-5v-4l4-2.500-4-3v-3.500l4-2.500-4-2.500z"/></svg><span class="llavero"><span>Estaciona&shy;miento</span></span></span></button></li><li><button type="button" class="llave" data-q="ruta" aria-pressed="false"><span class="gancho" aria-hidden="true"></span><span class="colgante"><svg class="metal" viewBox="0 0 40 74" aria-hidden="true"><circle cx="20" cy="13" r="10.5"/><path d="M16.500 30a8 8 0 1 1 7 0v31l-3.500 5-3.500-5v-4l4-2.500-4-3v-3.500l4-2.500-4-2.500z"/></svg><span class="llavero"><span>Cómo llegar</span></span></span></button></li><li><button type="button" class="llave" data-q="grupo" aria-pressed="false"><span class="gancho" aria-hidden="true"></span><span class="colgante"><svg class="metal" viewBox="0 0 40 74" aria-hidden="true"><circle cx="20" cy="13" r="10.5"/><path d="M16.500 30a8 8 0 1 1 7 0v31l-3.500 5-3.500-5v-4l4-2.500-4-3v-3.500l4-2.500-4-2.500z"/></svg><span class="llavero"><span>Grupos</span></span></span></button></li><li><button type="button" class="llave" data-q="perro" aria-pressed="false"><span class="gancho" aria-hidden="true"></span><span class="colgante"><svg class="metal" viewBox="0 0 40 74" aria-hidden="true"><circle cx="20" cy="13" r="10.5"/><path d="M16.500 30a8 8 0 1 1 7 0v31l-3.500 5-3.500-5v-4l4-2.500-4-3v-3.500l4-2.500-4-2.500z"/></svg><span class="llavero"><span>Algo raro</span></span></span></button></li></ul>
+</div>
+</section>
+
+<!-- 2. Libro de novedades -->
+<section class="noche" id="noche">
+<div class="lobby" aria-hidden="true"><video muted playsinline loop preload="none" poster="video/hero-poster.jpg" data-webm="video/hero.webm" data-mp4="video/hero.mp4"></video></div>
+<div class="noche-txt">
+<h2>A las 8:00, recepción encuentra la noche anotada.</h2>
+<p>Lo simple ya quedó contestado. Lo que necesita a una persona espera en la lista, con los datos tomados.</p>
+</div>
+<div class="libro">
+<div class="libro-cab"><h3>Libro de novedades</h3><span>Ejemplo de una noche en un hotel ficticio</span></div>
+<table>
+<thead><tr><th scope="col">Hora</th><th scope="col">Quién escribió</th><th scope="col">Qué preguntó</th><th scope="col">Asistente</th><th scope="col">Para recepción</th></tr></thead>
+<tbody><tr><td data-t="Hora" class="hora">22:40</td><td data-t="Quién escribió"><b>Pareja, dos noches</b></td><td data-t="Qué preguntó">Tarifa de la doble y estacionamiento</td><td data-t="Asistente"><span class="timbre ">Respondida</span></td><td data-t="Para recepción" class="tarea">Confirmar disponibilidad</td></tr><tr><td data-t="Hora" class="hora">02:10</td><td data-t="Quién escribió"><b>Huésped del viernes</b></td><td data-t="Qué preguntó">Si puede llegar a las 23:00</td><td data-t="Asistente"><span class="timbre ">Respondida</span></td><td data-t="Para recepción" class="nada">Nada pendiente</td></tr><tr><td data-t="Hora" class="hora">03:25</td><td data-t="Quién escribió"><b>Pasajero en el aeropuerto</b></td><td data-t="Qué preguntó">Cómo llegar al hotel</td><td data-t="Asistente"><span class="timbre ">Respondida</span></td><td data-t="Para recepción" class="nada">Nada pendiente</td></tr><tr><td data-t="Hora" class="hora">06:05</td><td data-t="Quién escribió"><b>Empresa, 14 personas</b></td><td data-t="Qué preguntó">Habitaciones y salón para una reunión</td><td data-t="Asistente"><span class="timbre der">Derivada</span></td><td data-t="Para recepción" class="tarea">Llamar para cotizar</td></tr><tr><td data-t="Hora" class="hora">07:15</td><td data-t="Quién escribió"><b>Familia con un gran danés</b></td><td data-t="Qué preguntó">Si aceptan perros grandes</td><td data-t="Asistente"><span class="timbre der">Derivada</span></td><td data-t="Para recepción" class="tarea">Decidir y contestar</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<!-- 3. Qué hace / qué no hace: colgadores de puerta -->
+<section class="puertas" id="hace">
+<h2>Cada uno en su puerta</h2>
+<div class="par">
+<article class="colgador si">
+<h3>De esto se encarga el asistente</h3>
+<ul>
+<li>Responde tarifas, horarios de entrada y salida, estacionamiento y cómo llegar.</li>
+<li>Toma fechas y número de personas, y los deja listos para recepción.</li>
+<li>Deriva a una persona para cerrar la reserva o resolver casos especiales.</li>
+</ul>
+</article>
+<article class="colgador no">
+<h3>Esto sigue siendo de tu equipo</h3>
+<ul>
+<li>Confirmar disponibilidad y cobrar, salvo que un proyecto incluya la conexión con tu sistema de reservas.</li>
+<li>Recibir al huésped. El asistente no reemplaza a recepción.</li>
+<li>Decidir los casos raros. Cuando no sabe algo, lo dice y te lo pasa.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<!-- 4. Cómo se parte -->
+<section class="partir" id="partir">
+<h2>Lo pruebas tú antes que cualquier huésped</h2>
+<ol>
+<li><b>Nos cuentas las cinco preguntas que más te hacen.</b><span>Por WhatsApp o en una llamada corta.</span></li>
+<li><b>Armamos el asistente con tus respuestas y tu tono.</b><span>Las tarifas, los horarios y las políticas los defines tú.</span></li>
+<li><b>Lo pruebas y recién ahí se activa.</b><span>Si algo no te convence, se ajusta antes.</span></li>
+</ol>
+</section>
+
+<!-- 5. Preguntas -->
+<section class="faq" id="preguntas">
+<h2>Lo que nos preguntan los hoteles</h2>
+<div><details><summary>¿Se conecta con mi motor de reservas?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Según tu sistema. Sin conexión, toma los datos de la consulta y se los pasa a recepción para cerrar la reserva. La conexión con un motor de reservas se revisa caso a caso y va en un proyecto que la incluya.</p></details><details><summary>¿Qué pasa con las consultas de grupos o eventos?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Toma los datos básicos (fechas, cuántas personas, qué necesitan) y deriva la conversación a la persona de tu equipo que ve esos casos.</p></details><details><summary>¿Funciona con el WhatsApp que ya publicamos?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Depende de cómo esté configurado hoy ese número. Lo revisamos contigo al partir y te explicamos las opciones antes de cambiar nada.</p></details><details><summary>¿Y si le preguntan algo que no sabe?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Lo dice y deriva a tu equipo. No inventa respuestas: contesta solo con la información que tú le entregas.</p></details></div>
+</section>
+
+<!-- 6. Ficha de ingreso -->
+<section class="contacto" id="contacto">
+<div class="contacto-txt">
+<h2>Te mostramos cómo se vería en tu hotel</h2>
+<p>Con las consultas reales de tus huéspedes y sin compromiso. Si te acomoda más, escríbenos directo.</p>
+<a class="btn btn-tinta" href="https://wa.me/56944696070?text=Hola%20Rednet%2C%20quiero%20ver%20c%C3%B3mo%20se%20ver%C3%ADa%20el%20asistente%20en%20mi%20hotel" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+<p class="datos"><span>+56 9 4469 6070</span><a href="mailto:conversemos@rednetspa.cl">conversemos@rednetspa.cl</a></p>
+</div>
+<form id="form" class="ficha" novalidate>
+<div class="ficha-cab"><h3>Ficha de ingreso</h3><span>Te toma un minuto</span></div>
+<div class="campo"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" autocomplete="name" required aria-describedby="eNombre"><small class="err" id="eNombre"></small></div>
+<div class="campo"><label for="fHotel">Nombre del hotel</label><input id="fHotel" name="hotel" autocomplete="organization" required aria-describedby="eHotel"><small class="err" id="eHotel"></small></div>
+<div class="campo"><label for="fContacto">WhatsApp o correo</label><input id="fContacto" name="contacto" spellcheck="false" autocapitalize="off" required aria-describedby="eContacto"><small class="err" id="eContacto"></small></div>
+<div class="campo"><label for="fPregunta">¿Qué es lo que más te preguntan? <i>Opcional</i></label><textarea id="fPregunta" name="pregunta" rows="2"></textarea></div>
+<button class="btn btn-rojo" type="submit">Muéstrame cómo se vería en mi hotel</button>
+<p class="estado" id="estado" role="status"></p>
+</form>
+</section>
+</main>
+<footer>
+<a href="#inicio" class="logo" aria-label="Rednet, volver arriba"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72" loading="lazy"></a>
+<p>Rednet SpA, servicios digitales para pymes en Chile: sitios web, hosting, soporte, asistentes y automatización.</p>
+<span>© 2026 Rednet SpA</span>
+</footer>
+<a class="btn btn-rojo barra" id="barra" href="#contacto">Muéstrame cómo se vería en mi hotel</a>
+<script src="app.js"></script>
+</body>
+</html>
