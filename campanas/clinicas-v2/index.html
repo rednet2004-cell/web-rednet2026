@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Asistente virtual para clínicas · Rednet</title>
+<meta name="description" content="Un asistente que responde a tus pacientes cuando la recepción ya cerró, deja la hora pedida y pasa a tu equipo lo que necesita una persona.">
+<meta name="theme-color" content="#0D4A5E">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+<a href="#top" class="logo" aria-label="Rednet, volver al inicio"><img src="img/logo-rednet.png" alt="Rednet" width="665" height="190"></a>
+<p class="reloj" aria-hidden="true"><b id="relojHora">19:00</b><span id="relojTxt">Recepción cerrada</span></p>
+<a class="btn btn-rojo btn-chico" href="#contacto">Conversemos</a>
+</header>
+
+<main id="top">
+
+<section class="noche hero" data-hora="19:00">
+<div class="ancho hero-grid" id="contenido">
+<div class="hero-txt">
+<h1>Tu recepción cierra a las 19:00. <em>Tus pacientes escriben a las 22:00.</em></h1>
+<p class="bajada">Un asistente virtual les responde al momento, en el tono de tu clínica, y deja la hora pedida para que recepción la confirme en la mañana.</p>
+<div class="acciones">
+<a class="btn btn-rojo" href="#contacto">Quiero verlo en mi clínica</a>
+<a class="enlace" href="#prueba">Probar una conversación</a>
+</div>
+</div>
+
+<figure class="agenda" aria-label="Agenda de ejemplo: durante la noche, tres pacientes piden hora por el asistente y quedan por confirmar">
+<figcaption><b>Agenda de mañana</b><span>Ejemplo</span></figcaption>
+<ol id="agenda">
+<li><time>9:00</time><div class="cita dia">Control</div></li>
+<li><time>9:30</time><div class="cita dia">Primera consulta</div></li>
+<li><time>10:00</time><div class="cita nocturna" data-msj="Hola, ¿cuánto sale una limpieza? ¿Tienen hora mañana?" data-h="21:48"><b>Limpieza</b><span>Pedida a las 21:48</span><i>Por confirmar</i></div></li>
+<li><time>10:30</time><div class="cita dia">Control</div></li>
+<li><time>11:00</time><div class="cita nocturna" data-msj="Necesito cambiar mi hora del jueves, ¿se puede?" data-h="22:40"><b>Cambio de hora</b><span>Pedido a las 22:40</span><i>Por confirmar</i></div></li>
+<li><time>11:30</time><div class="cita nocturna" data-msj="Buenas noches, quiero evaluarme para ortodoncia" data-h="23:15"><b>Evaluación</b><span>Pedida a las 23:15</span><i>Por confirmar</i></div></li>
+<li><time>12:00</time><div class="cita dia">Primera consulta</div></li>
+</ol>
+<div class="entrante" id="entrante" aria-hidden="true" hidden><time></time><p></p></div>
+</figure>
+</div>
+</section>
+
+<section class="noche prueba" id="prueba" data-hora="22:40">
+<div class="ancho">
+<div class="prueba-cab">
+<h2>Escríbele como si fueras tu paciente</h2>
+<div class="tipos" role="group" aria-label="Tipo de clínica">
+<button type="button" data-tipo="dental" aria-pressed="true">Clínica dental</button>
+<button type="button" data-tipo="medico" aria-pressed="false">Centro médico</button>
+<button type="button" data-tipo="radio" aria-pressed="false">Radiología</button>
+</div>
+</div>
+
+<div class="mesa">
+<div class="chat">
+<p class="chat-top"><b id="chatNombre">Clínica Ejemplo</b><span>Asistente virtual</span></p>
+<div class="msjs" id="msjs" role="log" aria-label="Conversación de ejemplo" tabindex="0">
+<p class="m bot">Hola, soy el asistente de Clínica Ejemplo. La recepción abre a las 9:00, pero puedo ayudarte ahora. ¿Qué necesitas?</p>
+</div>
+<div class="preguntas" id="preguntas" role="group" aria-label="Elige una pregunta"></div>
+</div>
+
+<div class="informe">
+<h3>Lo que encuentra tu recepción a las 9:00</h3>
+<ul id="informe" aria-live="polite"></ul>
+<p class="vacio" id="vacio">Elige una pregunta en el chat y mira cómo queda anotada aquí.</p>
+</div>
+</div>
+<p class="nota">Conversación simulada, con valores y horarios de ejemplo. El tuyo responde solo con la información que tú apruebas.</p>
+</div>
+</section>
+
+<div class="amanecer" aria-hidden="true"></div>
+
+<section class="manana reparto" data-hora="7:30">
+<div class="ancho">
+<h2><span>Responde lo que se repite.</span> <span>Lo clínico se lo deja a tu equipo.</span></h2>
+<div class="tabla">
+<div class="col">
+<h3>Lo contesta el asistente</h3>
+<ul>
+<li><q>¿Cuánto vale una limpieza?</q><span>Entrega los valores que tú definiste.</span></li>
+<li><q>¿Atienden con mi isapre?</q><span>Explica tus convenios y horarios.</span></li>
+<li><q>¿Cómo llego?</q><span>Da la dirección y las indicaciones.</span></li>
+<li><q>¿Tienen hora mañana?</q><span>Toma la solicitud para recepción, o agenda directo si tu sistema lo permite.</span></li>
+</ul>
+</div>
+<div class="col persona">
+<h3>Lo pasa a una persona</h3>
+<ul>
+<li><q>Me duele mucho, ¿qué tomo?</q><span>No diagnostica ni da indicaciones clínicas. Avisa a tu equipo.</span></li>
+<li><q>¿Qué significa mi informe?</q><span>No interpreta exámenes. Lo deja para el profesional.</span></li>
+<li><q>Una pregunta que nadie le enseñó</q><span>Dice que no lo sabe y deriva. No inventa respuestas.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="manana apertura" data-hora="9:00">
+<div class="ancho apertura-grid">
+<div class="toma"><video id="toma" muted playsinline loop preload="none" poster="video/hero-poster.jpg" width="960" height="540" aria-label="Box de atención dental antes de abrir"></video></div>
+<div class="apertura-txt">
+<h2>A las 9:00 tu equipo parte atendiendo, no poniéndose al día</h2>
+<p>El asistente no reemplaza a tu recepción: le quita las preguntas repetidas y le deja ordenado lo que llegó en la noche.</p>
+</div>
+</div>
+</section>
+
+<section class="manana partir" data-hora="9:30">
+<div class="ancho">
+<h2>Tres pasos y lo pruebas antes que tus pacientes</h2>
+<ol class="pasos">
+<li><b>Nos cuentas las cinco preguntas que más te hacen</b><span>Por WhatsApp o en una llamada corta.</span></li>
+<li><b>Armamos el asistente con tus respuestas y tu tono</b><span>Valores, horarios y convenios los defines tú.</span></li>
+<li><b>Lo revisas y pides los ajustes que quieras</b><span>No le contesta a ningún paciente hasta que estés conforme.</span></li>
+</ol>
+<div class="oferta">
+<p><b>Pruébalo 7 días en la web de tu clínica, con tus cinco preguntas.</b> Si también lo quieres en WhatsApp, lo vemos aparte, porque depende de cómo tengas tu número.</p>
+<a class="btn btn-rojo" href="#contacto">Pedir la prueba</a>
+</div>
+</div>
+</section>
+
+<section class="manana faq" data-hora="10:00">
+<div class="ancho faq-grid">
+<h2>Lo que preguntan las clínicas</h2>
+<div>
+<details><summary>¿Se conecta con mi agenda?</summary><p>Según tu sistema. Puede dejar la solicitud lista para que recepción la confirme, o agendar directo si tu agenda lo permite, por ejemplo Reservo, AgendaPro o Google Calendar. Lo confirmamos al revisar tu caso.</p></details>
+<details><summary>¿Funciona con mi número de WhatsApp actual?</summary><p>Depende de cómo lo tengas configurado hoy. Lo revisamos contigo al partir y te explicamos las opciones antes de cambiar nada.</p></details>
+<details><summary>¿Qué pasa si no sabe la respuesta?</summary><p>Lo dice y pasa la conversación a recepción, con lo que el paciente ya escribió. No inventa respuestas.</p></details>
+<details><summary>¿Quién ve las conversaciones?</summary><p>Las personas de tu clínica que tú definas. Antes de activarlo revisamos contigo qué datos pide el asistente y quién de tu equipo los recibe.</p></details>
+</div>
+</div>
+</section>
+
+<section class="noche contacto" id="contacto" data-hora="10:30">
+<div class="ancho contacto-grid">
+<div>
+<h2>Te lo mostramos con las preguntas de tu clínica</h2>
+<p class="bajada">Déjanos tus datos y te escribimos para armar la demostración. Sin compromiso.</p>
+<ul class="vias">
+<li><span>WhatsApp</span><a href="https://wa.me/56944696070?text=Hola%20Rednet%2C%20quiero%20ver%20el%20asistente%20virtual%20para%20mi%20cl%C3%ADnica" target="_blank" rel="noopener">+56 9 4469 6070</a></li>
+<li><span>Correo</span><a href="mailto:conversemos@rednetspa.cl?subject=Asistente%20virtual%20para%20cl%C3%ADnicas">conversemos@rednetspa.cl</a></li>
+</ul>
+</div>
+<form id="form" novalidate>
+<label for="fNombre">Tu nombre</label>
+<input id="fNombre" name="nombre" autocomplete="name" required>
+<label for="fClinica">Nombre de la clínica</label>
+<input id="fClinica" name="clinica" autocomplete="organization" required>
+<label for="fContacto">WhatsApp o correo</label>
+<input id="fContacto" name="contacto" spellcheck="false" autocapitalize="off" required>
+<p class="error" id="fError" role="alert" hidden></p>
+<button class="btn btn-rojo" type="submit">Quiero verlo en mi clínica</button>
+<p class="listo" id="fOk" role="status" hidden>Listo, recibimos tus datos. Te escribimos para coordinar la demostración.</p>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="ancho pie">
+<img src="img/logo-rednet.png" alt="Rednet" width="665" height="190" loading="lazy">
+<p>Rednet SpA. Sitios web, hosting, soporte, asistentes y automatización para pymes en Chile.</p>
+<p>© 2026 Rednet SpA</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
