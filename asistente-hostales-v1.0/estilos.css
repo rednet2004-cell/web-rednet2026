@@ -3,10 +3,8 @@
 @font-face{font-family:Albert;src:url(fonts/albert.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --rosa:#F9B4C0; --rosa-c:#FDE3E7; --verde:#0F3B2E; --verde-2:#1C6B50; --gris:#456157;
-  --madera:#E8BC87; --madera-o:#B77F47; --madera-c:#F6DDBB; --rojo:#C8101A; --rojo-h:#A50B14; --blanco:#fff; --lampara:#FFE08A;
+  --madera:#6B4128; --madera-o:#B58A6B; --madera-c:#F3E4D7; --rojo:#C8101A; --rojo-h:#A50B14; --blanco:#fff; --lampara:#FFE08A;
   --borde:clamp(20px,5vw,72px); --sale:cubic-bezier(.16,1,.3,1);
-  /* canto de terciado: capas de la madera */
-  --canto:repeating-linear-gradient(180deg,#E8BC87 0 3px,#C48F57 3px 5px,#F0CD9F 5px 8px,#B77F47 8px 10px);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
@@ -26,7 +24,7 @@ a{color:inherit;text-underline-offset:.2em}
 .btn-rojo{background:var(--rojo);color:#fff}
 .btn-verde{background:var(--verde);color:#fff}
 .chico{min-height:46px;padding:10px 20px;font-size:1rem}
-@media(hover:hover){.btn-rojo:hover{background:var(--rojo-h)}.btn-verde:hover{background:var(--verde-2)}}
+@media(hover:hover){.btn-rojo:hover{background:var(--rojo-h)}.btn-verde:hover{background:var(--verde-2)}.contacto .btn-verde:hover{background:#fff}}
 .btn[aria-busy=true]{opacity:.65;cursor:progress}
 
 /* Cabecera */
@@ -58,38 +56,33 @@ h1{font-size:clamp(2.7rem,5.6vw,5.75rem);line-height:.92;letter-spacing:-.04em;f
 .entra{animation:entra .45s var(--sale)}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}}
 
-/* Literas de terciado */
+/* Literas de nogal y acero */
 .mueble{grid-column:1/-1}
 .mueble>p{padding:0 var(--borde) 12px;font-weight:700}
-.mueble ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;padding:0 18px;background:var(--madera);border-top:10px solid;border-image:var(--canto) 10}
-.litera{position:relative;display:block;width:100%;height:clamp(142px,17.500vh,196px);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.litera:focus-visible{outline-offset:-5px;z-index:2}
+.mueble ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;padding:0 18px;background:var(--madera);border-top:8px solid #1C1E1D}
+.litera{position:relative;display:block;width:100%;height:clamp(226px,19vw,330px);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.litera:focus-visible{outline-color:#fff;outline-offset:-5px;z-index:2}
 .hueco,.cortina{position:absolute;left:0;right:0;top:14px;bottom:44px;border-radius:14px 14px 0 0}
-.hueco{overflow:hidden;background:radial-gradient(ellipse 60% 120% at 34% 40%,var(--lampara) 0,#D9A94C 26%,#5B6B3B 58%,#17493A 100%);box-shadow:inset 0 12px 14px -6px rgba(30,16,0,.5)}
-/* el colchón cruza toda la litera, aunque el dibujo sea más angosto */
-.hueco::before{content:"";position:absolute;left:0;right:0;bottom:0;height:20.24%;background:linear-gradient(#fff 63.6%,#CFE3D8 0)}
-.viajero{position:absolute;left:0;bottom:0;width:100%;height:92%}
-.luz{animation:luz 3.2s infinite ease-in-out}
-@keyframes luz{50%{opacity:.6}}
-.prenda{position:absolute;right:5%;top:0;height:62%;width:auto;fill:none;stroke:#0F3B2E;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 0}
-.prenda .r{fill:var(--madera-c)}
+.hueco{overflow:hidden;background:#2A1A10}
+.hueco::after{content:"";position:absolute;inset:0;box-shadow:inset 0 14px 16px -8px rgba(20,8,0,.6)}
+.hueco img{display:block;width:100%;height:100%;object-fit:cover;scale:1.06;transition:scale 1.1s var(--sale)}
+.litera[aria-pressed=true] img{scale:1}
 .cortina{overflow:hidden;transform-origin:0 0;transform:scaleX(1);transition:transform .7s var(--sale);
   background:repeating-linear-gradient(90deg,#1C6B50 0 12px,#247D5F 16px 24px,#175A43 32px 36px);box-shadow:inset 0 10px 10px -4px rgba(0,20,10,.4)}
-.litera[aria-pressed=true] .cortina{transform:scaleX(.1)}
-.litera[aria-pressed=true] .prenda{animation:cuelga 1.4s var(--sale) .1s both}
-@keyframes cuelga{0%{rotate:16deg}30%{rotate:-10deg}58%{rotate:5deg}80%{rotate:-2deg}100%{rotate:0deg}}
+.litera[aria-pressed=true] .cortina{transform:scaleX(.06)}
 @media(hover:hover){.litera:not([aria-pressed=true]):hover .cortina{transform:scaleX(.86)}}
 .litera:not([aria-pressed=true]):active .cortina{transform:scaleX(.8)}
-.placa{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;padding:0 4px;font:760 1.125rem/1 Anybody,sans-serif;font-stretch:96%;letter-spacing:-.01em;text-align:left}
+.placa{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;padding:0 4px;font:760 1.125rem/1 Anybody,sans-serif;font-stretch:96%;letter-spacing:-.01em;text-align:left;color:#fff}
 .placa::after{content:"";margin-left:auto;width:14px;height:14px;border-radius:50%;background:var(--madera-o);transition:background-color .3s,box-shadow .3s}
 .litera[aria-pressed=true] .placa::after{background:#FFF6D0;box-shadow:0 0 0 4px var(--rojo)}
-.mueble li:nth-child(n+4){border-top:10px solid;border-image:var(--canto) 10}
+.mueble li:nth-child(n+4){border-top:8px solid #1C1E1D}
 
 /* 2. La mañana */
 .manana{overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:48px clamp(32px,6vw,104px);background:var(--verde);color:#fff;padding:clamp(72px,8vw,120px) var(--borde) 0}
 .manana-txt{position:sticky;top:clamp(48px,14vh,140px);align-self:start;padding-bottom:clamp(48px,8vw,120px)}
 .manana-txt p{margin-top:22px;max-width:30em;font-size:1.1875rem}
 .manana-txt .aclara{font-size:1rem;color:#C5DDD2}
+.manana-txt img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:72% 50%;margin-top:32px;border-radius:14px}
 .refri{color:var(--verde);filter:drop-shadow(0 -6px 50px rgba(0,0,0,.35))}
 .puerta{position:relative;padding:30px 34px 38px 78px;background:linear-gradient(100deg,#fff 40%,#E9F1ED)}
 .puerta::before{content:"";position:absolute;left:28px;width:16px;border-radius:8px;background:linear-gradient(90deg,#8FA39A,#F4F8F6 45%,#A3B5AD);box-shadow:4px 5px 8px rgba(15,59,46,.28)}
@@ -114,13 +107,14 @@ h1{font-size:clamp(2.7rem,5.6vw,5.75rem);line-height:.92;letter-spacing:-.04em;f
 .hostal{padding:clamp(80px,9vw,140px) var(--borde)}
 .hostal h2{max-width:11em;font-size:clamp(2.6rem,7vw,6.25rem);letter-spacing:-.04em;line-height:.94}
 .bajada{margin-top:22px;max-width:32em;font-size:1.1875rem}
+.comun{display:block;width:calc(100% + 2*var(--borde));max-width:none;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 72%;margin:clamp(40px,5vw,72px) calc(-1*var(--borde)) 0}
 dl{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4.500vw,64px) clamp(32px,7vw,120px)}
 dt{font-size:clamp(1.5rem,2.3vw,2.05rem);line-height:1.05;max-width:13em}
 dd{margin:12px 0 0;max-width:34em;color:var(--gris);font-size:1.0938rem}
 
 /* 4. Letrero */
 .reglas{padding:0 var(--borde) clamp(80px,9vw,140px)}
-.letrero{padding:clamp(30px,5vw,72px);background:var(--madera-c);border:12px solid;border-image:var(--canto) 10;box-shadow:0 26px 40px -24px rgba(90,52,10,.6)}
+.letrero{padding:clamp(30px,5vw,72px);background:var(--madera-c);border:10px solid #1C1E1D;box-shadow:0 26px 40px -24px rgba(90,52,10,.6)}
 .letrero h2{max-width:12em}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px)}
 .cols h3{font-size:1.75rem}
@@ -151,10 +145,12 @@ details[open] summary svg{transform:rotate(45deg)}
 details p{padding:0 44px 24px 0;max-width:62ch;color:var(--gris)}
 
 /* 7. Contacto */
-.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px clamp(32px,6vw,96px);align-items:center;padding:clamp(72px,8vw,120px) var(--borde);background:var(--rosa)}
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px clamp(32px,6vw,96px);align-items:center;padding:clamp(80px,10vw,150px) var(--borde);color:#fff;background:linear-gradient(90deg,rgba(9,28,22,.86),rgba(9,28,22,.62) 55%,rgba(9,28,22,.3)),var(--verde) url(img/fachada-noche.webp) 40% 45%/cover}
+.contacto .btn-verde{background:var(--rosa);color:var(--verde)}
+.contacto a:focus-visible{outline-color:#fff}
 .contacto-txt p{margin:20px 0 28px;max-width:32em;font-size:1.125rem}
 .contacto-txt .datos{display:flex;flex-wrap:wrap;gap:6px 24px;margin:22px 0 0;font-weight:650;font-size:1.0625rem}
-.ficha{background:#fff;border-radius:28px;padding:clamp(24px,3vw,44px)}
+.ficha{color:var(--verde);background:#fff;border-radius:28px;padding:clamp(24px,3vw,44px)}
 .campo{padding-top:18px}
 .campo label{display:block;font-weight:650;font-size:1rem;margin-bottom:6px}
 .campo i{font-style:normal;font-weight:400;color:var(--gris)}
@@ -173,7 +169,7 @@ footer p{flex:1 1 340px}
 @media(max-width:1080px){
   .cab nav{display:none}.cab .btn{margin-left:auto}
   .manana{grid-template-columns:minmax(0,1fr)}
-  .manana-txt{position:static;padding-bottom:0}
+  .manana-txt{position:static;padding-bottom:0}.manana-txt img{aspect-ratio:16/9}
   .refri{width:100%;max-width:680px;margin:0 auto}
 }
 @media(max-width:860px){
@@ -183,9 +179,9 @@ footer p{flex:1 1 340px}
   .titular .btn{width:100%}
   .mueble{order:2}
   .charla{order:3;min-height:400px;justify-content:flex-start;padding:22px var(--borde) 32px}
-  .mueble ul{grid-template-columns:1fr 1fr;gap:0 10px;padding:0 10px;border-bottom:10px solid;border-image:var(--canto) 10}
-  .mueble li:nth-child(3){border-top:10px solid;border-image:var(--canto) 10}
-  .litera{height:138px}
+  .mueble ul{grid-template-columns:1fr 1fr;gap:0 10px;padding:0 10px;border-bottom:8px solid #1C1E1D}
+  .mueble li:nth-child(3){border-top:8px solid #1C1E1D}
+  .litera{height:clamp(150px,27vw,230px)}
   .hueco,.cortina{top:10px;bottom:40px}
   .placa{height:40px;font-size:1rem}
   dl,.cols,.partir ol,.faq,.contacto{grid-template-columns:minmax(0,1fr)}
@@ -198,6 +194,7 @@ footer p{flex:1 1 340px}
   footer{padding-bottom:40px}
 }
 @media(max-width:560px){
+  .comun{aspect-ratio:4/3;object-position:24% 50%}
   .manana{padding-left:12px;padding-right:12px}.manana-txt{padding:0 8px}
   .puerta{padding:26px 20px 34px 52px}.puerta::before{left:18px;width:13px}
   .puerta ul{grid-template-columns:1fr}
