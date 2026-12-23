@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Asistente virtual para hostales · Rednet</title>
+<meta name="description" content="Un asistente virtual que responde por WhatsApp las consultas de siempre de tu hostal: camas, baño, cocina y hora de llegada. Tú confirmas en la mañana.">
+<meta name="theme-color" content="#F9B4C0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%23C8101A' stroke-width='4' d='M5 3v26M27 3v26M5 13h22M5 25h22'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab">
+<a href="#inicio" class="logo" aria-label="Rednet, ir al inicio"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72"></a>
+<nav aria-label="Secciones"><a href="#manana">En la mañana</a><a href="#hostal">Hecho para hostales</a><a href="#reglas">Reglas</a><a href="#preguntas">Preguntas</a></nav>
+<a class="btn btn-verde chico" href="#contacto">Conversemos</a>
+</header>
+<main id="inicio">
+
+<!-- 1. Muro de literas: cada cortina es una pregunta -->
+<section class="pieza" id="contenido">
+<div class="titular">
+<h1>Tú duermes.<br>Tu hostal contesta.</h1>
+<p>Un asistente virtual que responde por WhatsApp lo que siempre te preguntan: camas, baño, cocina, hora de llegada. Atiende 24x7, en tu tono, y en la mañana tú confirmas.</p>
+<a class="btn btn-rojo" href="#contacto">Muéstrame cómo se vería en mi hostal</a>
+</div>
+<div class="charla">
+<p class="charla-cab"><b>Hostal Ejemplo</b><span>Conversación de ejemplo</span></p>
+<div class="chat" id="chat" aria-live="polite">
+<p class="m huesped">Hola, ¿les queda una cama para mañana? Voy sola.<time>00:20</time></p>
+<p class="m hostal-r">Hola, gracias por escribir. La cama en pieza compartida cuesta $16.000 por noche. Hay una pieza mixta y otra solo de mujeres, ¿cuál prefieres? Anoto tu fecha para que te confirmen el cupo en la mañana.<time>00:20</time></p>
+<p class="aviso">Queda anotado para ti</p>
+</div>
+</div>
+<div class="mueble">
+<p id="ayuda">Corre una cortina y mira qué le contesta</p>
+<ul aria-labelledby="ayuda">
+<li><button type="button" class="litera" data-q="cama" aria-pressed="true" style="--pelo:#4A2B1B;--piel:#F3C7A5;--manta:#E4572E">
+<span class="hueco" aria-hidden="true">
+<svg class="prenda" viewBox="-20 -16 40 46"><path d="M0-14v7"/><path class="r" d="M-9 24V3a9 9 0 0 1 18 0v21z"/><path d="M-9 12H9M-4 24v-7h8v7"/></svg>
+<svg class="viajero" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff" d="M0 78h300v22H0z"/><path fill="#CFE3D8" d="M0 92h300v8H0z"/><rect x="12" y="56" width="74" height="26" rx="12" fill="#fff"/><path fill="var(--manta)" d="M92 88c0-26 18-38 46-38 34 0 48 10 78 8 22-2 34-12 48-6 12 5 16 22 16 36z"/><path fill="rgba(0,0,0,.14)" d="M92 88c0-26 18-38 46-38-20 8-30 20-30 38z"/><circle cx="66" cy="50" r="20" fill="var(--piel)"/><path fill="var(--pelo)" d="M46 58c-8-22 6-34 22-33 12 1 19 8 18 14-12-2-22 0-26 8-2 6-4 12-14 11z"/><path fill="none" stroke="var(--piel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M112 66l8-24-10-9"/><path fill="#0F3B2E" d="M98 14l7-2 9 26-7 2z"/><path class="luz" fill="#FFF3C4" d="M97 15l-3 1 9 25 3-1z"/></svg>
+</span>
+<span class="cortina" aria-hidden="true"></span>
+<span class="placa">Cama compartida</span></button></li>
+<li><button type="button" class="litera" data-q="bano" aria-pressed="false" style="--pelo:#1D1A1A;--piel:#C98F66;--manta:#F4B63F">
+<span class="hueco" aria-hidden="true">
+<svg class="prenda" viewBox="-20 -16 40 46"><path d="M0-14v7M-12-6h24"/><path class="r" d="M-9-6H9v30H-9z"/><path d="M-9 17H9M-9 13H9"/></svg>
+<svg class="viajero" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff" d="M0 78h300v22H0z"/><path fill="#CFE3D8" d="M0 92h300v8H0z"/><rect x="12" y="56" width="74" height="26" rx="12" fill="#fff"/><path fill="var(--manta)" d="M92 88c0-26 18-38 46-38 34 0 48 10 78 8 22-2 34-12 48-6 12 5 16 22 16 36z"/><path fill="rgba(0,0,0,.14)" d="M92 88c0-26 18-38 46-38-20 8-30 20-30 38z"/><circle cx="66" cy="50" r="20" fill="var(--piel)"/><path fill="var(--pelo)" d="M46 58c-8-22 6-34 22-33 12 1 19 8 18 14-12-2-22 0-26 8-2 6-4 12-14 11z"/><path fill="none" stroke="var(--piel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M112 66l8-24-10-9"/><path fill="#0F3B2E" d="M98 14l7-2 9 26-7 2z"/><path class="luz" fill="#FFF3C4" d="M97 15l-3 1 9 25 3-1z"/></svg>
+</span>
+<span class="cortina" aria-hidden="true"></span>
+<span class="placa">Baño</span></button></li>
+<li><button type="button" class="litera" data-q="tarde" aria-pressed="false" style="--pelo:#8C3B1C;--piel:#F0C2A0;--manta:#3E7CB1">
+<span class="hueco" aria-hidden="true">
+<svg class="prenda" viewBox="-20 -16 40 46"><path d="M0-14v5"/><circle class="r" cy="6" r="13"/><path d="M0-2v8l5 4"/></svg>
+<svg class="viajero" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff" d="M0 78h300v22H0z"/><path fill="#CFE3D8" d="M0 92h300v8H0z"/><rect x="12" y="56" width="74" height="26" rx="12" fill="#fff"/><path fill="var(--manta)" d="M92 88c0-26 18-38 46-38 34 0 48 10 78 8 22-2 34-12 48-6 12 5 16 22 16 36z"/><path fill="rgba(0,0,0,.14)" d="M92 88c0-26 18-38 46-38-20 8-30 20-30 38z"/><circle cx="66" cy="50" r="20" fill="var(--piel)"/><path fill="var(--pelo)" d="M46 58c-8-22 6-34 22-33 12 1 19 8 18 14-12-2-22 0-26 8-2 6-4 12-14 11z"/><path fill="none" stroke="var(--piel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M112 66l8-24-10-9"/><path fill="#0F3B2E" d="M98 14l7-2 9 26-7 2z"/><path class="luz" fill="#FFF3C4" d="M97 15l-3 1 9 25 3-1z"/></svg>
+</span>
+<span class="cortina" aria-hidden="true"></span>
+<span class="placa">Llego tarde</span></button></li>
+<li><button type="button" class="litera" data-q="cocina" aria-pressed="false" style="--pelo:#1D1A1A;--piel:#8A5A3C;--manta:#F28DA2">
+<span class="hueco" aria-hidden="true">
+<svg class="prenda" viewBox="-20 -16 40 46"><path d="M0-14v5"/><path class="r" d="M-4-9h8l-1 17h-6z"/><circle class="r" cy="15" r="10"/></svg>
+<svg class="viajero" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff" d="M0 78h300v22H0z"/><path fill="#CFE3D8" d="M0 92h300v8H0z"/><rect x="12" y="56" width="74" height="26" rx="12" fill="#fff"/><path fill="var(--manta)" d="M92 88c0-26 18-38 46-38 34 0 48 10 78 8 22-2 34-12 48-6 12 5 16 22 16 36z"/><path fill="rgba(0,0,0,.14)" d="M92 88c0-26 18-38 46-38-20 8-30 20-30 38z"/><circle cx="66" cy="50" r="20" fill="var(--piel)"/><path fill="var(--pelo)" d="M46 58c-8-22 6-34 22-33 12 1 19 8 18 14-12-2-22 0-26 8-2 6-4 12-14 11z"/><path fill="none" stroke="var(--piel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M112 66l8-24-10-9"/><path fill="#0F3B2E" d="M98 14l7-2 9 26-7 2z"/><path class="luz" fill="#FFF3C4" d="M97 15l-3 1 9 25 3-1z"/></svg>
+</span>
+<span class="cortina" aria-hidden="true"></span>
+<span class="placa">Cocina</span></button></li>
+<li><button type="button" class="litera" data-q="cuadrilla" aria-pressed="false" style="--pelo:#3A2A20;--piel:#D9A47C;--manta:#F4B63F">
+<span class="hueco" aria-hidden="true">
+<svg class="prenda" viewBox="-20 -16 40 46"><path d="M0-14v5"/><path class="r" d="M-13 11a13 15 0 0 1 26 0z"/><path d="M-17 11h34M0-4v9"/></svg>
+<svg class="viajero" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff" d="M0 78h300v22H0z"/><path fill="#CFE3D8" d="M0 92h300v8H0z"/><rect x="12" y="56" width="74" height="26" rx="12" fill="#fff"/><path fill="var(--manta)" d="M92 88c0-26 18-38 46-38 34 0 48 10 78 8 22-2 34-12 48-6 12 5 16 22 16 36z"/><path fill="rgba(0,0,0,.14)" d="M92 88c0-26 18-38 46-38-20 8-30 20-30 38z"/><circle cx="66" cy="50" r="20" fill="var(--piel)"/><path fill="var(--pelo)" d="M46 58c-8-22 6-34 22-33 12 1 19 8 18 14-12-2-22 0-26 8-2 6-4 12-14 11z"/><path fill="none" stroke="var(--piel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M112 66l8-24-10-9"/><path fill="#0F3B2E" d="M98 14l7-2 9 26-7 2z"/><path class="luz" fill="#FFF3C4" d="M97 15l-3 1 9 25 3-1z"/></svg>
+</span>
+<span class="cortina" aria-hidden="true"></span>
+<span class="placa">Cuadrilla</span></button></li>
+<li><button type="button" class="litera" data-q="raro" aria-pressed="false" style="--pelo:#D9A441;--piel:#F3C7A5;--manta:#E4572E">
+<span class="hueco" aria-hidden="true">
+<svg class="prenda" viewBox="-20 -16 40 46"><path d="M0-14v21"/><path class="r" d="M0 3c6 0 6 5 4 8 7 4 5 15-4 15s-11-11-4-15c-2-3-2-8 4-8z"/><circle cy="15" r="2.500"/></svg>
+<svg class="viajero" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax meet"><path fill="#fff" d="M0 78h300v22H0z"/><path fill="#CFE3D8" d="M0 92h300v8H0z"/><rect x="12" y="56" width="74" height="26" rx="12" fill="#fff"/><path fill="var(--manta)" d="M92 88c0-26 18-38 46-38 34 0 48 10 78 8 22-2 34-12 48-6 12 5 16 22 16 36z"/><path fill="rgba(0,0,0,.14)" d="M92 88c0-26 18-38 46-38-20 8-30 20-30 38z"/><circle cx="66" cy="50" r="20" fill="var(--piel)"/><path fill="var(--pelo)" d="M46 58c-8-22 6-34 22-33 12 1 19 8 18 14-12-2-22 0-26 8-2 6-4 12-14 11z"/><path fill="none" stroke="var(--piel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M112 66l8-24-10-9"/><path fill="#0F3B2E" d="M98 14l7-2 9 26-7 2z"/><path class="luz" fill="#FFF3C4" d="M97 15l-3 1 9 25 3-1z"/></svg>
+</span>
+<span class="cortina" aria-hidden="true"></span>
+<span class="placa">Algo raro</span></button></li>
+</ul>
+</div>
+</section>
+
+<!-- 2. El refrigerador: arriba lo resuelto, abajo lo que espera al dueño -->
+<section class="manana" id="manana">
+<div class="manana-txt">
+<h2>Pones la tetera y lees la noche.</h2>
+<p>En un hostal no hay turno de noche que entregue novedades. El asistente te las deja separadas: lo que ya contestó y lo que te está esperando.</p>
+<p class="aclara">Ejemplo de una noche en un hostal ficticio.</p>
+</div>
+<div class="refri">
+<div class="puerta arriba"><h3>Ya contestado</h3><ul><li class="nota" style="--i:0"><time>22:35</time><h4>Pieza para dos</h4><p>Preguntó por el baño. Ya tiene los dos precios, privado y compartido.</p></li><li class="nota" style="--i:1"><time>01:15</time><h4>Quiere cocinar</h4><p>Preguntó por la cocina y los casilleros. Quedó con las reglas claras.</p></li></ul></div>
+<div class="puerta abajo"><h3>Te espera a ti</h3><ul><li class="nota" style="--i:2"><time>23:50</time><h4>Llega en bus de noche</h4><p>Sabe que el ingreso es con aviso.</p><b>Mandar instrucciones</b></li><li class="nota" style="--i:2"><time>00:20</time><h4>Una cama, mañana</h4><p>Viaja sola y prefiere la pieza de mujeres.</p><b>Confirmar el cupo</b></li><li class="nota" style="--i:3"><time>06:40</time><h4>Cuadrilla de 8, tres semanas</h4><p>Piden factura y salir a las 6:30.</p><b>Llamar y cotizar</b></li><li class="nota" style="--i:4"><time>07:05</time><h4>Pagar con trabajo</h4><p>Ofrece ayudar en recepción por la estadía.</p><b>Decidir y contestar</b></li></ul></div>
+</div>
+</section>
+
+<!-- 3. Por qué un hostal no es un hotel -->
+<section class="hostal" id="hostal">
+<h2>Un hostal no es un hotel chico</h2>
+<p class="bajada">Las preguntas son otras, así que las respuestas también se arman de otra manera.</p>
+<dl>
+<div><dt>Vendes camas, además de piezas</dt><dd>Distingue cama en pieza compartida, pieza privada, baño privado y baño compartido, cada una con su precio.</dd></div>
+<div><dt>Compartir tiene reglas</dt><dd>Cocina, casilleros, silencio, visitas. Las explica antes de la reserva y así nadie se entera al llegar.</dd></div>
+<div><dt>La puerta se cierra de noche</dt><dd>Avisa cómo es el ingreso fuera de horario y anota a qué hora llega cada uno.</dd></div>
+<div><dt>Llega gente de paseo y gente de trabajo</dt><dd>Al mochilero le responde al tiro. A la cuadrilla que viene por semanas le toma los datos y te la pasa para cotizar.</dd></div>
+</dl>
+</section>
+
+<!-- 4. Reglas de la casa -->
+<section class="reglas" id="reglas">
+<div class="letrero">
+<h2>Reglas de la casa para el asistente</h2>
+<div class="cols">
+<div class="si"><h3>Puede</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Contar qué camas y piezas tienes, y a qué precio.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Explicar baño, cocina, casilleros y horas de silencio.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Anotar fechas, personas y hora de llegada.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Pasarte la conversación cuando hace falta una persona.</span></li></ul></div>
+<div class="no"><h3>No puede</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Confirmar un cupo o cobrar, salvo que un proyecto incluya la conexión con tu sistema de reservas.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Entregar la clave de la puerta.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Aceptar grupos largos, canjes o excepciones. Eso lo decides tú.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Inventar. Si no sabe, lo dice.</span></li></ul></div>
+</div>
+</div>
+</section>
+
+<!-- 5. Cómo se parte -->
+<section class="partir" id="partir">
+<h2>Lo pruebas tú antes que cualquier huésped</h2>
+<ol>
+<li><b>Nos cuentas qué te preguntan siempre</b><span>Por WhatsApp o en una llamada corta. Con cinco preguntas ya se puede partir.</span></li>
+<li><b>Lo armamos con tus precios y tus reglas</b><span>Y con tu manera de hablarle a la gente.</span></li>
+<li><b>Le escribes como si fueras huésped</b><span>Si algo no te convence, se ajusta. Recién después se activa.</span></li>
+</ol>
+</section>
+
+<!-- 6. Preguntas -->
+<section class="faq" id="preguntas">
+<h2>Lo que nos preguntan los hostales</h2>
+<div><details><summary>¿Se conecta con Booking, Hostelworld o mi calendario?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Depende de lo que uses hoy. Sin conexión, el asistente toma fechas, personas y tipo de cama, y tú confirmas el cupo. Si quieres conectarlo a tu sistema, lo revisamos caso a caso y va en un proyecto que lo incluya.</p></details><details><summary>Somos dos personas y voluntarios. ¿Quién lo mantiene?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Tú nos avisas qué cambió (un precio, una regla, la temporada) y se actualiza. Al partir acordamos contigo cómo se piden esos cambios.</p></details><details><summary>¿Funciona con el WhatsApp que ya publicamos?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Depende de cómo esté configurado hoy ese número. Lo revisamos contigo al partir y te explicamos las opciones antes de cambiar nada.</p></details><details><summary>¿Puede mandar la clave de la puerta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No lo recomendamos. El asistente explica cómo es el ingreso y anota la hora de llegada. La clave la entrega una persona a quien ya tiene su reserva confirmada.</p></details><details><summary>¿Y si le preguntan algo que no sabe?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Lo dice y te pasa la conversación. Contesta solo con la información que tú le entregas.</p></details></div>
+</section>
+
+<!-- 7. Contacto -->
+<section class="contacto" id="contacto">
+<div class="contacto-txt">
+<h2>Te mostramos cómo se vería en tu hostal</h2>
+<p>Con las preguntas reales de tus huéspedes y sin compromiso. Si te acomoda más, escríbenos directo.</p>
+<a class="btn btn-verde" href="https://wa.me/56944696070?text=Hola%20Rednet%2C%20quiero%20ver%20c%C3%B3mo%20se%20ver%C3%ADa%20el%20asistente%20en%20mi%20hostal" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+<p class="datos"><span>+56 9 4469 6070</span><a href="mailto:conversemos@rednetspa.cl">conversemos@rednetspa.cl</a></p>
+</div>
+<form id="form" class="ficha" novalidate>
+<h3>Déjanos tus datos</h3>
+<div class="campo"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" autocomplete="name" required aria-describedby="eNombre"><small class="err" id="eNombre"></small></div>
+<div class="campo"><label for="fHostal">Nombre del hostal</label><input id="fHostal" name="hostal" autocomplete="organization" required aria-describedby="eHostal"><small class="err" id="eHostal"></small></div>
+<div class="campo"><label for="fContacto">WhatsApp o correo</label><input id="fContacto" name="contacto" spellcheck="false" autocapitalize="off" required aria-describedby="eContacto"><small class="err" id="eContacto"></small></div>
+<div class="campo"><label for="fPregunta">¿Qué es lo que más te preguntan? <i>Opcional</i></label><textarea id="fPregunta" name="pregunta" rows="2"></textarea></div>
+<button class="btn btn-rojo" type="submit">Muéstrame cómo se vería en mi hostal</button>
+<p class="estado" id="estado" role="status"></p>
+</form>
+</section>
+</main>
+<footer>
+<a href="#inicio" class="logo" aria-label="Rednet, volver arriba"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72" loading="lazy"></a>
+<p>Rednet SpA, servicios digitales para pymes en Chile: sitios web, hosting, soporte, asistentes y automatización.</p>
+<span>© 2026 Rednet SpA</span>
+</footer>
+<a class="btn btn-rojo barra" id="barra" href="#contacto">Muéstrame cómo se vería en mi hostal</a>
+<script src="app.js"></script>
+</body>
+</html>
