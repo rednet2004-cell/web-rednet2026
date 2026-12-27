@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Landing para oficina contable con asistente · Demo Rednet</title>
+<meta name="description" content="Demo de landing para una oficina de contadores que capta emprendimientos: contabilidad ordenada, mes tributario claro y un asistente que responde las dudas de siempre.">
+<meta name="theme-color" content="#14372B">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="aviso">Demo de Rednet: oficina contable ficticia, respuestas de ejemplo.</p>
+<header class="cab">
+<a href="#inicio" class="marca" aria-label="Oficina Contable Ejemplo, ir al inicio"><span class="sello" aria-hidden="true">OC</span><span>Oficina Contable<br>Ejemplo</span></a>
+<nav aria-label="Secciones"><a href="#mes">Tu mes</a><a href="#para-quien">Para quién</a><a href="#partir">Cómo partimos</a><a href="#preguntas">Preguntas</a></nav>
+<a class="btn btn-rojo chico" href="#contacto">Hablemos</a>
+</header>
+<main id="inicio">
+
+<section class="portada" id="contenido">
+<div class="titular">
+<p class="ojo">Contabilidad para emprendimientos</p>
+<h1>Emprende tranquilo: <em>tus números</em> al día.</h1>
+<p class="baja">Inicio de actividades, facturas, declaraciones mensuales y renta anual, explicados en simple y a cargo de contadores. Y mientras nos escribes, un asistente te responde las dudas de siempre, a cualquier hora.</p>
+<a class="btn btn-rojo" href="#contacto">Quiero ordenar mi emprendimiento</a>
+<p class="mini">Sin compromiso. Primero conversamos, después cotizamos.</p>
+</div>
+<div class="asistente" role="region" aria-label="Asistente de consultas">
+<div class="as-cab"><span class="punto" aria-hidden="true"></span><b>Asistente de la oficina</b><span>Respuestas de ejemplo</span></div>
+<div class="chat" id="chat" aria-live="polite">
+<p class="m bot">Hola, soy el asistente de la oficina. Cuéntame qué estás partiendo o elige una duda, y te oriento.</p>
+</div>
+<ul class="chips" aria-label="Preguntas frecuentes">
+<li><button type="button" data-q="inicio">¿Cómo inicio actividades?</button></li>
+<li><button type="button" data-q="boleta">¿Boleta o factura?</button></li>
+<li><button type="button" data-q="f29">¿Qué es el F29?</button></li>
+<li><button type="button" data-q="honorarios">Soy freelance</button></li>
+<li><button type="button" data-q="sociedad">¿Persona o empresa?</button></li>
+<li><button type="button" data-q="costo">¿Cuánto cuesta?</button></li>
+</ul>
+<form class="escribe" id="libre" autocomplete="off">
+<label class="oculto" for="txt">Escribe tu consulta</label>
+<input id="txt" name="txt" placeholder="Escribe tu duda aquí…" maxlength="200">
+<button type="submit" aria-label="Enviar consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/></svg></button>
+</form>
+</div>
+</section>
+
+<section class="mes" id="mes">
+<div class="mes-txt">
+<h2>Cada mes tiene su orden. Nosotros lo llevamos.</h2>
+<p>Lo que para ti es “el papeleo” es una rutina que se repite. La dejamos armada para que no se te pase nada y sepas qué viene.</p>
+</div>
+<ol class="tira">
+<li><span class="num">1</span><b>Registramos tus ventas y compras</b><span>Facturas y boletas ordenadas, sin cajas de papeles.</span></li>
+<li><span class="num">2</span><b>Preparamos tu declaración mensual</b><span>Te avisamos antes del vencimiento y cuánto toca pagar.</span></li>
+<li><span class="num">3</span><b>Remuneraciones, si tienes equipo</b><span>Liquidaciones e imposiciones al día.</span></li>
+<li><span class="num">4</span><b>Te contamos cómo vas</b><span>Un resumen simple, sin jerga, para decidir mejor.</span></li>
+<li><span class="num">5</span><b>Renta anual en su fecha</b><span>La preparamos contigo, con todo el año ya ordenado.</span></li>
+</ol>
+</section>
+
+<section class="quien" id="para-quien">
+<h2>Parte hoy, como estés partiendo</h2>
+<div class="cartas">
+<article><h3>Recién empiezas</h3><p>Todavía no tienes ni giro. Te ayudamos a decidir cómo partir y a hacer el inicio de actividades bien desde el principio.</p></article>
+<article><h3>Vendes por redes o tienda online</h3><p>Ya tienes clientes, pero las boletas y los impuestos te desordenan. Lo ordenamos sin frenar tus ventas.</p></article>
+<article><h3>Trabajas con honorarios</h3><p>Evaluamos si te conviene seguir así o formalizar una empresa, con números de tu caso.</p></article>
+<article><h3>Ya tienes equipo</h3><p>Contratos, liquidaciones e imposiciones, junto con tu contabilidad mensual.</p></article>
+</div>
+</section>
+
+<section class="honesto">
+<div class="col si">
+<h3>Qué hace la oficina</h3>
+<ul>
+<li>Lleva tu contabilidad y prepara tus declaraciones.</li>
+<li>Te explica en simple cada paso y cada pago.</li>
+<li>Te avisa con tiempo lo que viene.</li>
+</ul>
+</div>
+<div class="col no">
+<h3>Qué hace el asistente</h3>
+<ul>
+<li>Responde las dudas generales a cualquier hora.</li>
+<li>Toma tus datos y los deja listos para un contador.</li>
+<li>No da asesoría tributaria personalizada: cuando tu caso lo requiere, te deriva a una persona.</li>
+</ul>
+</div>
+</section>
+
+<section class="partir" id="partir">
+<h2>Cómo partimos</h2>
+<ol>
+<li><b>Conversamos 20 minutos.</b><span>Cuéntanos qué haces y qué te preocupa. Puede ser por WhatsApp o llamada.</span></li>
+<li><b>Te proponemos un plan a tu medida.</b><span>Qué incluye, cuánto cuesta y desde cuándo. Sin letra chica.</span></li>
+<li><b>Ordenamos y partimos.</b><span>Tú te enfocas en vender; nosotros en que todo esté en regla.</span></li>
+</ol>
+</section>
+
+<section class="faq" id="preguntas">
+<h2>Lo que nos preguntan los emprendedores</h2>
+<div>
+<details><summary>¿Atienden si recién estoy partiendo?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. De hecho es el mejor momento para ordenar las cosas: se parte bien y se evitan correcciones después.</p></details>
+<details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Depende de cuántos movimientos tienes al mes y si hay remuneraciones. Te cotizamos sin compromiso después de conversar.</p></details>
+<details><summary>¿Quién me responde: el asistente o una persona?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>El asistente contesta las dudas generales. Todo lo que depende de tu caso lo ve un contador de la oficina.</p></details>
+<details><summary>¿Y si ya tengo contador?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Podemos hacer una revisión de cómo estás hoy y, si te conviene, tomar tu contabilidad con el orden al día.</p></details>
+<details><summary>¿Mis datos están seguros?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Solo pedimos lo necesario para ayudarte. No necesitas escribir tu clave del SII ni datos bancarios en este chat.</p></details>
+</div>
+</section>
+
+<section class="contacto" id="contacto">
+<div class="contacto-txt">
+<h2>Cuéntanos de tu emprendimiento</h2>
+<p>Te escribimos para conversar tu caso, sin compromiso.</p>
+<a class="btn btn-claro" href="https://wa.me/56944696070?text=Hola%2C%20quiero%20ordenar%20la%20contabilidad%20de%20mi%20emprendimiento" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+</div>
+<form id="form" class="ficha" novalidate>
+<div class="campo"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" autocomplete="name" required aria-describedby="eNombre"><small class="err" id="eNombre"></small></div>
+<div class="campo"><label for="fContacto">WhatsApp o correo</label><input id="fContacto" name="contacto" spellcheck="false" autocapitalize="off" required aria-describedby="eContacto"><small class="err" id="eContacto"></small></div>
+<div class="campo"><label for="fEtapa">¿En qué etapa estás?</label><select id="fEtapa" name="etapa"><option>Recién estoy pensando en partir</option><option>Ya vendo, sin iniciar actividades</option><option>Tengo inicio de actividades</option><option>Quiero cambiar de contador</option></select></div>
+<div class="campo"><label for="fMsg">¿Qué te preocupa? <i>Opcional</i></label><textarea id="fMsg" name="mensaje" rows="2"></textarea></div>
+<button class="btn btn-rojo" type="submit">Quiero que me contacten</button>
+<p class="estado" id="estado" role="status"></p>
+</form>
+</section>
+</main>
+<footer>
+<a href="https://rednet2004-cell.github.io/web-rednet2026/" class="logo" aria-label="Rednet"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72" loading="lazy"></a>
+<p>Demo creada por Rednet SpA para oficinas contables. Nombre, textos y respuestas del asistente son de ejemplo.</p>
+</footer>
+<a class="btn btn-rojo barra" id="barra" href="#contacto">Quiero ordenar mi emprendimiento</a>
+<script src="app.js"></script>
+</body>
+</html>
