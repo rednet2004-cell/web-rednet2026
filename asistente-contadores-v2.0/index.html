@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Contabilidad para emprendimientos con asistente · Demo Rednet</title>
+<meta name="description" content="Demo de landing para una oficina contable que capta emprendimientos: planes, cursos y un asistente que responde las dudas de siempre.">
+<meta name="theme-color" content="#262E3F">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="barra-sup"><div class="ancho"><a href="mailto:conversemos@rednetspa.cl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><b>Email</b> conversemos@rednetspa.cl</a><a href="https://wa.me/56944696070" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l3 4-2 2a12 12 0 0 0 8 8l2-2 4 3-2 3C10 22 2 14 3 5z"/></svg><b>WSP</b> +56 9 4469 6070</a></div></div>
+<header class="cab"><div class="ancho">
+<a href="#inicio" class="logo" aria-label="Oficina Contable Ejemplo, inicio"><span>oficina<b>contable</b></span><svg viewBox="0 0 40 64" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M13 36q0 6 3 8h8q3-2 3-8M15 50h10M16 56h8M14 14q6 8 0 16"/></svg></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+<nav id="nav" aria-label="Secciones"><a href="#inicio" class="on">Inicio</a><a href="#asistente">Asistente</a><a href="#planes">Planes</a><a href="#cursos">Cursos</a><a href="#preguntas">Preguntas</a><a class="btn btn-teal" href="#contacto">Consulta tu Plan</a></nav>
+</div></header>
+<main id="inicio">
+<section class="hero" id="contenido">
+<div class="hero-in">
+<h1>¿Partimos?</h1>
+<p>Formaliza tu pyme, nace, crece y emprende con nosotros. La solución contable, laboral y legal a tu medida.</p>
+<a class="btn btn-amarillo" href="#asistente">Pregúntale al asistente</a>
+</div>
+<p class="demo">Demo de Rednet · oficina ficticia · respuestas de ejemplo</p>
+</section>
+
+<section class="asist" id="asistente">
+<div class="ancho dos">
+<div class="asist-txt">
+<p class="sobre">Asistente de consultas</p>
+<h2>Resuelve tus dudas ahora, sin esperar a la oficina</h2>
+<p>Pregunta lo básico de partir una empresa, facturar o declarar impuestos. Si tu caso necesita a un contador, el asistente toma tus datos y lo deriva.</p>
+<ul class="ticks"><li>Atiende a cualquier hora</li><li>Respuestas simples, sin jerga</li><li>Nunca pide claves del SII ni datos bancarios</li></ul>
+</div>
+<div class="asistente" role="region" aria-label="Asistente de consultas">
+<div class="as-cab"><span class="punto" aria-hidden="true"></span><b>Asistente de la oficina</b><span>Respuestas de ejemplo</span></div>
+<div class="chat" id="chat" aria-live="polite"><p class="m bot">Hola, soy el asistente de la oficina. Cuéntame qué estás partiendo o elige una duda, y te oriento.</p></div>
+<ul class="chips" aria-label="Preguntas frecuentes">
+<li><button type="button" data-q="inicio">¿Cómo inicio actividades?</button></li>
+<li><button type="button" data-q="boleta">¿Boleta o factura?</button></li>
+<li><button type="button" data-q="f29">¿Qué es el F29?</button></li>
+<li><button type="button" data-q="honorarios">Soy freelance</button></li>
+<li><button type="button" data-q="sociedad">¿Persona o empresa?</button></li>
+<li><button type="button" data-q="costo">¿Cuánto cuesta?</button></li>
+</ul>
+<form class="escribe" id="libre" autocomplete="off"><label class="oculto" for="txt">Escribe tu consulta</label><input id="txt" name="txt" placeholder="Escribe tu duda aquí…" maxlength="200"><button type="submit" aria-label="Enviar consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 17-3-7z"/></svg></button></form>
+</div>
+</div>
+</section>
+
+<section class="planes" id="planes">
+<div class="ancho">
+<p class="sobre">Planes</p>
+<h2>Elige cómo quieres partir</h2>
+<div class="plan-grid">
+<article class="plan">
+<div class="tile t-azul"><h3>Plan Nace</h3><p class="strip">Cotiza en línea tu plan</p></div>
+<div class="plan-txt"><h3>Plan Nace</h3>
+<ul class="check"><li>Constitución de empresa y asesoramiento</li><li>Obtención de RUT</li><li>Inicio de actividades y obtención de claves</li><li>Instalación de certificado y facturación electrónica</li><li>Acreditación de domicilio y actividad</li></ul>
+<p class="nota">Incluye orientación de contador y abogado. Valor: se cotiza sin compromiso.</p>
+<a class="btn btn-teal" href="#contacto">Consulta este plan</a></div>
+</article>
+<article class="plan">
+<div class="tile t-azul"><h3>Plan Crece con tu Contador</h3><p class="strip">Cobro mensual de contabilidad, F29, orientación tributaria y libros electrónicos</p></div>
+<div class="plan-txt"><h3>Plan Crece con tu Contador</h3>
+<ul class="check"><li>Contabilidad mensual de ingresos y gastos</li><li>Declaración y pago del Formulario 29</li><li>Libros electrónicos de compras y ventas</li><li>Remuneraciones y retención de honorarios</li><li>Orientación tributaria durante el año</li></ul>
+<p class="nota">Valor mensual según tus movimientos. Se cotiza sin compromiso.</p>
+<a class="btn btn-teal" href="#contacto">Consulta este plan</a></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="cursos" id="cursos">
+<div class="ancho">
+<p class="sobre">Cursos disponibles</p>
+<h2>Aprende lo esencial de tu negocio</h2>
+<div class="curso-grid">
+<article><span class="tag">Cursos disponibles</span><h3>Contabilidad para Emprendedores</h3><p class="sub">Contabilidad, remuneraciones, IVA y estados de resultados</p><p class="meta">Modalidad: online, clases grabadas</p><p>Para entender la contabilidad de tu negocio e interpretar tus resultados.</p><a class="btn btn-teal chico" href="#contacto">Consulta →</a></article>
+<article><span class="tag">Cursos disponibles</span><h3>IVA para Emprendedores</h3><p class="sub">Declaración del Formulario 29 y gestión del IVA</p><p class="meta">Modalidad: online, clases grabadas</p><p>Aprende a declarar y a usar con seguridad la plataforma del SII.</p><a class="btn btn-teal chico" href="#contacto">Consulta →</a></article>
+<article><span class="tag">Cursos disponibles</span><h3>Tributación para Emprendedores</h3><p class="sub">IVA, renta y decisiones tributarias</p><p class="meta">Modalidad: online, clases grabadas</p><p>Cumple tus obligaciones y decide con información clara.</p><a class="btn btn-teal chico" href="#contacto">Consulta →</a></article>
+</div>
+</div>
+</section>
+
+<section class="faq" id="preguntas">
+<div class="ancho dos">
+<div><p class="sobre">Preguntas</p><h2>Lo que nos preguntan los emprendedores</h2></div>
+<div>
+<details><summary>¿Atienden si recién estoy partiendo?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. Es el mejor momento para ordenar las cosas: se parte bien y se evitan correcciones después.</p></details>
+<details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Depende del plan y de tus movimientos al mes. Te cotizamos sin compromiso después de conversar.</p></details>
+<details><summary>¿Quién me responde: el asistente o una persona?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>El asistente contesta las dudas generales. Todo lo que depende de tu caso lo ve un contador de la oficina.</p></details>
+<details><summary>¿Y si ya tengo contador?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Podemos revisar cómo estás hoy y, si te conviene, tomar tu contabilidad con el orden al día.</p></details>
+<details><summary>¿Mis datos están seguros?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Solo pedimos lo necesario. No necesitas escribir tu clave del SII ni datos bancarios en este chat.</p></details>
+</div>
+</div>
+</section>
+
+<section class="contacto" id="contacto">
+<div class="ancho dos">
+<div class="contacto-txt"><p class="sobre">Consulta tu plan</p><h2>Cuéntanos de tu emprendimiento</h2><p>Te escribimos para conversar tu caso, sin compromiso.</p><a class="btn btn-wsp" href="https://wa.me/56944696070?text=Hola%2C%20quiero%20consultar%20un%20plan%20contable%20para%20mi%20emprendimiento" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
+<form id="form" class="ficha" novalidate>
+<div class="campo"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" autocomplete="name" required aria-describedby="eNombre"><small class="err" id="eNombre"></small></div>
+<div class="campo"><label for="fContacto">WhatsApp o correo</label><input id="fContacto" name="contacto" spellcheck="false" autocapitalize="off" required aria-describedby="eContacto"><small class="err" id="eContacto"></small></div>
+<div class="campo"><label for="fEtapa">¿Qué plan te interesa?</label><select id="fEtapa" name="plan"><option>Plan Nace (partir mi empresa)</option><option>Plan Crece con tu Contador</option><option>Un curso</option><option>Aún no sé, necesito orientación</option></select></div>
+<div class="campo"><label for="fMsg">¿Qué te preocupa? <i>Opcional</i></label><textarea id="fMsg" name="mensaje" rows="2"></textarea></div>
+<button class="btn btn-teal" type="submit">Consulta tu Plan</button>
+<p class="estado" id="estado" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer><div class="ancho"><a href="https://rednet2004-cell.github.io/web-rednet2026/" class="rn" aria-label="Rednet"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72" loading="lazy"></a><p>Demo creada por Rednet SpA para oficinas contables. Nombre, planes, textos y respuestas del asistente son de ejemplo.</p></div></footer>
+<a class="wsp" href="https://wa.me/56944696070" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3zm4.500 12.300c-.2.600-1.200 1.100-1.700 1.100-.4 0-1 .2-3.200-.7-2.700-1.100-4.300-3.800-4.500-4-.1-.2-1-1.300-1-2.500s.6-1.800.9-2c.2-.2.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.4.600c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.8-.9c.2-.3.400-.2.600-.1l1.900.9c.3.100.4.200.5.300.1.200.1.800-.1 1.300z"/></svg></a>
+<script src="app.js"></script>
+<script>const mb=document.querySelector('.menu-btn'),nv=document.getElementById('nav');mb.addEventListener('click',()=>{const o=nv.classList.toggle('abre');mb.setAttribute('aria-expanded',o)});nv.addEventListener('click',e=>{if(e.target.tagName==='A'){nv.classList.remove('abre');mb.setAttribute('aria-expanded',false)}})</script>
+</body>
+</html>
