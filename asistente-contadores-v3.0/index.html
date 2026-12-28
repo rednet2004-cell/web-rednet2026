@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Contadores para emprendimientos, con asistente 24 horas · Demo Rednet</title>
+<meta name="description" content="Demo de landing para una oficina contable que acompaña emprendimientos: escribe el nombre de tu negocio, resuelve tus dudas con el asistente y parte con los papeles en orden.">
+<meta name="theme-color" content="#16213F">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="fonts/spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="tira"><div class="ancho"><span>Demo de Rednet con una oficina ficticia</span><span class="tira-datos"><a href="mailto:conversemos@rednetspa.cl">conversemos@rednetspa.cl</a><a href="https://wa.me/56944696070" target="_blank" rel="noopener">WhatsApp +56 9 4469 6070</a></span></div></div>
+<header class="cab"><div class="ancho">
+<a class="marca" href="#inicio" aria-label="Tu Oficina Contable, ir al inicio"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#17756F" d="M6 18h32v20H6z"/><path fill="#fff" d="M11 23h12v9H11zM27 23h7v15h-7z"/><path fill="#16213F" d="M4 3h36l3 11H1z"/><path fill="#FFE234" d="M1 14h10.500a5.250 5.250 0 0 1-10.500 0zM22 14h10.500a5.250 5.250 0 0 1-10.500 0z"/><path fill="#16213F" d="M11.500 14H22a5.250 5.250 0 0 1-10.500 0zM32.500 14H43a5.250 5.250 0 0 1-10.500 0z"/></svg><span>Tu Oficina Contable</span></a>
+<nav id="nav" aria-label="Secciones"><a href="#apertura">Abrir tu empresa</a><a href="#mes">Mes a mes</a><a href="#legal">Legal y cursos</a><a href="#preguntas">Preguntas</a><a class="solo-cel" href="#contacto">Consulta tu plan</a></nav>
+<a class="btn btn-teal chico" href="#contacto">Consulta tu plan</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="oculto">Menú</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+</div></header>
+
+<main id="inicio">
+<!-- 1. La fachada: el visitante pone el nombre y el asistente atiende en la vitrina -->
+<section class="portada" id="contenido">
+<div class="ancho calle">
+<div class="titular">
+<h1>Ponle nombre. Del papeleo nos encargamos nosotros.</h1>
+<p>Contadores para emprendimientos que están partiendo. Pregunta lo que quieras en la vitrina: el asistente atiende a toda hora.</p>
+<form id="bautizo" class="bautizo" autocomplete="off">
+<label for="negocio">¿Cómo se llama tu emprendimiento?</label>
+<div><input id="negocio" maxlength="22" placeholder="Ej: Pan de Barrio" spellcheck="false" enterkeyhint="go"><button class="btn btn-amarillo" type="submit">Abrir mi local</button></div>
+</form>
+</div>
+
+<div class="local" id="local">
+<div class="letrero" aria-hidden="true"><span id="letrero">Tu negocio</span></div>
+<div class="toldo" aria-hidden="true"></div>
+<div class="muro">
+<div class="vitrina" role="region" aria-label="Asistente de consultas">
+<div class="lamparas" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Conversación con el asistente">
+<p class="m bot">Hola, soy el asistente de la oficina. Toca un papel de la puerta o escríbeme tu duda.</p>
+</div>
+<form class="escribe" id="libre" autocomplete="off"><label class="oculto" for="txt">Escribe tu duda</label><input id="txt" maxlength="200" placeholder="Escribe tu duda" enterkeyhint="send"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<div class="cortina" aria-hidden="true"></div>
+</div>
+<div class="puerta">
+<ul class="papeles" aria-label="Preguntas frecuentes">
+<li><button type="button" data-q="constituir">Crear la empresa</button></li>
+<li><button type="button" data-q="inicio">Inicio de actividades</button></li>
+<li><button type="button" data-q="boleta">Boleta o factura</button></li>
+<li><button type="button" data-q="f29">Qué es el F29</button></li>
+<li><button type="button" data-q="patente">Patente municipal</button></li>
+<li><button type="button" data-q="costo">Cuánto cuesta</button></li>
+</ul>
+<span class="manilla" aria-hidden="true"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="vereda" aria-hidden="true"></div>
+</section>
+
+<!-- 2. Plan Apertura -->
+<section class="apertura" id="apertura">
+<div class="ancho">
+<div class="cabeza">
+<h2>Cinco papeles para levantar la cortina</h2>
+<p>El <b>Plan Apertura</b> los saca en orden contigo. Esto pones tú y esto ponemos nosotros.</p>
+</div>
+<ol class="pasos">
+<li><h3>Constituir la empresa</h3><p><b>Tú</b>Decides el giro, los socios y firmas.</p><p><b>Nosotros</b>Te orientamos sobre el tipo de sociedad y preparamos la escritura.</p></li>
+<li><h3>RUT de la empresa</h3><p><b>Tú</b>Lo recibes y lo guardas.</p><p><b>Nosotros</b>Revisamos que los datos hayan quedado bien.</p></li>
+<li><h3>Inicio de actividades</h3><p><b>Tú</b>Nos cuentas dónde y cómo vas a trabajar.</p><p><b>Nosotros</b>Hacemos el trámite en el SII con los códigos que te corresponden.</p></li>
+<li><h3>Boleta y factura electrónica</h3><p><b>Tú</b>Emites la primera con nosotros al lado.</p><p><b>Nosotros</b>Dejamos instalado el certificado y la facturación andando.</p></li>
+<li><h3>Patente municipal</h3><p><b>Tú</b>Reúnes los papeles de tu local.</p><p><b>Nosotros</b>Vemos qué pide tu municipalidad y armamos la carpeta.</p></li>
+</ol>
+<a class="btn btn-teal" href="#contacto" data-plan="Plan Apertura">Cotizar el Plan Apertura</a>
+</div>
+</section>
+
+<!-- 3. Plan Mes a Mes -->
+<section class="mes" id="mes">
+<div class="ancho">
+<div class="mes-txt">
+<h2>Tres fechas que ya no tienes que recordar</h2>
+<p>Con el <b>Plan Mes a Mes</b> preparamos tu declaración mensual, el Formulario 29, y te avisamos cuánto pagar antes de que venza.</p>
+<ul>
+<li>Registro de tus ventas y compras</li>
+<li>Formulario 29 preparado y con aviso</li>
+<li>Sueldos y cotizaciones, si tienes equipo</li>
+<li>Un resumen del mes en palabras simples</li>
+<li>Renta anual con el año ya ordenado</li>
+</ul>
+<a class="btn btn-noche" href="#contacto" data-plan="Plan Mes a Mes">Cotizar el Plan Mes a Mes</a>
+</div>
+<div class="almanaque">
+<div class="hoja" aria-hidden="true" id="hoja"></div>
+<dl>
+<div><dt>12</dt><dd>Vence el F29, como regla general.</dd></div>
+<div><dt>20</dt><dd>Vence si declaras y pagas por internet y emites documentos electrónicos.</dd></div>
+<div><dt>28</dt><dd>Vence si declaras por internet un mes sin movimiento o sin pago.</dd></div>
+</dl>
+<p class="fuente">Plazos generales publicados por el <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">SII</a>. Un contador confirma cuál es el tuyo.</p>
+</div>
+</div>
+</section>
+
+<!-- 4. Legal y cursos -->
+<section class="legal" id="legal">
+<div class="ancho">
+<div class="abogado">
+<h2>Y si el papel lo tiene que leer un abogado, también está</h2>
+<p>El <b>Plan Respaldo Legal</b> suma a un abogado para revisar contratos, dudas con trabajadores, sociedades y registro de tu marca.</p>
+<a class="btn btn-amarillo" href="#contacto" data-plan="Plan Respaldo Legal">Cotizar el Respaldo Legal</a>
+</div>
+<div class="cursos">
+<h2>Cursos para entender tus números</h2>
+<ul>
+<li><div><h3>Contabilidad para emprendedores</h3><p>Leer un estado de resultados y saber si ganaste o perdiste.</p></div><a href="#contacto" data-plan="Un curso" data-curso="Contabilidad para emprendedores">Pedir información<span class="oculto"> de Contabilidad para emprendedores</span></a></li>
+<li><div><h3>IVA y Formulario 29</h3><p>Qué se declara, qué se descuenta y cómo moverte en el sitio del SII.</p></div><a href="#contacto" data-plan="Un curso" data-curso="IVA y Formulario 29">Pedir información<span class="oculto"> de IVA y Formulario 29</span></a></li>
+<li><div><h3>Impuestos para tomar decisiones</h3><p>Renta, retiros y qué cambia cuando creces.</p></div><a href="#contacto" data-plan="Un curso" data-curso="Impuestos para tomar decisiones">Pedir información<span class="oculto"> de Impuestos para tomar decisiones</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- 5. Preguntas -->
+<section class="faq" id="preguntas">
+<div class="ancho">
+<h2>Lo que se pregunta antes de partir</h2>
+<div>
+<details open><summary>¿Me responde una persona o el asistente?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>El asistente contesta dudas generales a cualquier hora. No da asesoría sobre tu caso: eso lo ve un contador, que te escribe cuando dejas tus datos.</p></details>
+<details><summary>¿Cuánto cuesta?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Depende del plan, de cuántas ventas y compras haces al mes y de si tienes trabajadores. Te cotizamos sin compromiso después de conversar.</p></details>
+<details><summary>Ya tengo contador, ¿me puedo cambiar?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. Primero revisamos cómo está tu contabilidad hoy y qué falta, y con eso acordamos desde qué mes la tomamos.</p></details>
+<details><summary>¿Tengo que dar mi clave del SII en el chat?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Nunca escribas claves, RUT ni datos bancarios en el chat. Si hace falta un acceso, lo coordinas directo con tu contador.</p></details>
+</div>
+</div>
+</section>
+
+<!-- 6. Contacto -->
+<section class="contacto" id="contacto">
+<div class="ancho">
+<div class="contacto-txt">
+<h2>Cuéntanos en qué vas y abrimos juntos</h2>
+<p>Te escribe un contador para conversar tu caso, sin compromiso. Si te acomoda más, <a id="wsp" href="https://wa.me/56944696070?text=Hola%2C%20quiero%20cotizar%20un%20plan%20para%20mi%20emprendimiento" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
+<div class="colgante" id="colgante" aria-hidden="true"><div><span>Por abrir</span><span>Abierto</span></div></div>
+</div>
+<form id="form" class="ficha" novalidate>
+<div class="campo"><label for="fNombre">Tu nombre</label><input id="fNombre" name="nombre" autocomplete="name" required aria-describedby="eNombre"><small class="err" id="eNombre"></small></div>
+<div class="campo"><label for="fContacto">WhatsApp o correo</label><input id="fContacto" name="contacto" spellcheck="false" autocapitalize="off" required aria-describedby="eContacto"><small class="err" id="eContacto"></small></div>
+<div class="campo"><label for="fNegocio">Nombre del emprendimiento <i>Opcional</i></label><input id="fNegocio" name="emprendimiento" maxlength="60"></div>
+<div class="campo"><label for="fPlan">¿Qué necesitas?</label><select id="fPlan" name="plan"><option>Aún no sé, quiero orientación</option><option>Plan Apertura</option><option>Plan Mes a Mes</option><option>Plan Respaldo Legal</option><option>Un curso</option></select></div>
+<div class="campo todo"><label for="fMsg">Cuéntanos un poco más <i>Opcional</i></label><textarea id="fMsg" name="mensaje" rows="3"></textarea></div>
+<button class="btn btn-noche" type="submit">Pedir que me escriban</button>
+<p class="estado" id="estado" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer><div class="ancho"><a href="https://rednet2004-cell.github.io/web-rednet2026/v5/" aria-label="Rednet"><img src="img/logo-rednet.png" alt="Rednet" width="250" height="72"></a><p>Demo creada por Rednet SpA. La oficina, los planes, los cursos y las respuestas del asistente son de ejemplo.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
